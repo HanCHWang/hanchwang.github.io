@@ -6,7 +6,17 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://hanchwang.github.io/zh/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
     <loc>https://hanchwang.github.io/research/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hanchwang.github.io/zh/research/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -16,7 +26,17 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://hanchwang.github.io/zh/publications/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://hanchwang.github.io/supervision/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hanchwang.github.io/zh/supervision/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -26,7 +46,17 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://hanchwang.github.io/zh/blog/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://hanchwang.github.io/blog/why-hanchwang/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hanchwang.github.io/zh/blog/why-hanchwang/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -36,7 +66,17 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://hanchwang.github.io/zh/misc/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://hanchwang.github.io/research/safe-control/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hanchwang.github.io/zh/research/safe-control/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -46,7 +86,17 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://hanchwang.github.io/zh/research/certified-learning/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://hanchwang.github.io/research/practical-autonomy/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hanchwang.github.io/zh/research/practical-autonomy/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
