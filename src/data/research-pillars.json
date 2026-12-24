@@ -34,7 +34,9 @@
               "title": "Synthesis of Safety Certificates for Discrete-Time Uncertain Systems via Convex Optimization",
               "href": "/publications"
             }
-          ]
+          ],
+          "titleZh": "控制障碍函数设计",
+          "descriptionZh": "控制障碍函数（CBF）可以用来证明安全集的前向不变性。但如果需要同时设计障碍函数和控制器，问题通常是非凸的。输入约束、高相对阶或混合相对阶约束以及模型不确定性，都会增加求解难度。针对带输入约束的线性系统，我提出了联合设计 CBF 和状态反馈控制器的凸优化方法，并将其推广到混合相对阶安全约束。我还利用凸优化与平方和规划，为不确定系统和离散时间系统构造安全证书并验证安全性。"
         },
         {
           "title": "Compatibility of Safety and Optimality",
@@ -64,10 +66,23 @@
               "title": "Distributed safe control design and probabilistic safety verification for multi-agent systems",
               "href": "https://doi.org/10.1016/j.automatica.2025.112393"
             }
-          ]
+          ],
+          "titleZh": "安全性与最优性的相容性",
+          "descriptionZh": "在模型预测控制（MPC）中，是否需要在整个预测时域内施加所有约束？我的研究引入了约束时域，允许安全与性能约束在不同的时域内生效，以改善优化问题的可行性并保证约束得到满足。我进一步研究了多约束时域，并利用预测控制障碍函数将 MPC 的规划能力与 CBF 的安全保证结合起来。相关工作还包括利用障碍函数与李雅普诺夫函数的松弛相容条件设计安全稳定滤波器，以及基于 Koopman 双线性实现的非线性系统数据驱动预测控制。"
         }
       ],
-      "topics": ["Control barrier functions", "Safety verification", "Constrained control"]
+      "topics": [
+        "Control barrier functions",
+        "Safety verification",
+        "Constrained control"
+      ],
+      "titleZh": "安全控制",
+      "summaryZh": "研究如何验证动力系统的安全性，并设计满足安全约束的控制器。",
+      "topicsZh": [
+        "控制障碍函数",
+        "安全性验证",
+        "约束控制"
+      ]
     },
     {
       "id": "certified-learning",
@@ -87,7 +102,9 @@
               "title": "Opt-ODENet: Neural ODE Controller Design with Differentiable Optimization Layers for Safety and Stability",
               "href": "/publications"
             }
-          ]
+          ],
+          "titleZh": "带投影层的学习",
+          "descriptionZh": "如何让神经控制器在训练和部署时都满足安全约束？在 Opt-ODENet 中，我们将可微二次规划层嵌入神经常微分方程控制器，在端到端训练中将控制障碍函数条件作为硬约束。训练目标中的控制李雅普诺夫函数条件用于促进闭环稳定性，投影层则实时修正控制输入以保证安全。"
         },
         {
           "title": "Learning with Certified Parameterizations",
@@ -97,7 +114,9 @@
               "title": "Learning Koopman Representations with Controllability Guarantees",
               "href": "/publications"
             }
-          ]
+          ],
+          "titleZh": "具备理论保证的参数化方法",
+          "descriptionZh": "学习 Koopman 表示时，我们既要准确预测潜在空间中的动力学，也要保证模型的可控性。为此，我们采用保持可控性的规范形对 Koopman 近似模型进行参数化。这样，学到的模型从结构上就具备可控性，便于进一步设计模型预测控制器。"
         },
         {
           "title": "Learning with Neural Certificates and Verification",
@@ -107,10 +126,23 @@
               "title": "Learning Neural Controllers with Optimality and Stability Guarantees Using Input-Output Dissipativity",
               "href": "/publications"
             }
-          ]
+          ],
+          "titleZh": "神经网络证书与验证",
+          "descriptionZh": "我们研究如何同时训练神经控制器和用于验证稳定性、最优性的证书。在基于输入输出耗散性的工作中，我们用神经网络表示储能函数与供给率函数，并用它们验证闭环性质。耗散性理论推广了李雅普诺夫稳定性理论，也与最优控制密切相关，因此可以在同一框架下研究神经控制器的稳定性与最优性。"
         }
       ],
-      "topics": ["Neural control", "Koopman learning", "Dissipativity"]
+      "topics": [
+        "Neural control",
+        "Koopman learning",
+        "Dissipativity"
+      ],
+      "titleZh": "可验证学习",
+      "summaryZh": "研究如何让机器学习模型严格满足约束，并为闭环系统提供可验证的性能保证。",
+      "topicsZh": [
+        "神经网络控制",
+        "Koopman 学习",
+        "耗散性"
+      ]
     },
     {
       "id": "practical-autonomy",
@@ -139,7 +171,9 @@
               "title": "HiCRISP: An LLM-Based Hierarchical Closed-Loop Robotic Intelligent Self-Correction Planner",
               "href": "https://doi.org/10.1109/CAC63892.2024.10865457"
             }
-          ]
+          ],
+          "titleZh": "机器人",
+          "descriptionZh": "我研究如何把安全关键控制融入机器人的决策和运动规划。相关工作涵盖为机械臂在线构造控制障碍函数、为核电站等高风险受限环境中的巡检机器人设计考虑安全约束的最优控制方法，以及利用大语言模型进行具备闭环自纠错能力的分层规划。我们的目标是让从高层任务规划到底层运动控制的每个环节都考虑安全性。"
         },
         {
           "title": "Power Systems",
@@ -149,14 +183,29 @@
               "title": "Model-Free Power System Stability Enhancement with Dissipativity-Based Neural Control",
               "href": "/publications"
             }
-          ]
+          ],
+          "titleZh": "电力系统",
+          "descriptionZh": "我研究如何通过学习控制提高大规模电网的稳定性和鲁棒性。在基于耗散性神经控制的无模型方法中，我们将系统理论中的稳定性证书引入控制器训练，使控制器在适应电网运行变化的同时，保留可验证的闭环稳定性保证。"
         },
         {
           "title": "Large-Scale Scientific Infrastructure",
-          "description": "In collaboration with Diamond Light Source, I studied electron beam stabilization for next-generation synchrotron operation, where fast orbit feedback must coordinate hundreds of sensors and actuators under bandwidth and actuator limitations. The proposed mid-ranging control method redesigns internal-model-based actuator coordination for systems with zero direct-current-gain actuators, derives closed-loop stability conditions, and validates the method on the Diamond-II beam stabilization problem. This work reflects a broader goal of bringing rigorous control design to high-performance autonomous infrastructure, where safety, reliability, and implementability are all essential."
+          "description": "In collaboration with Diamond Light Source, I studied electron beam stabilization for next-generation synchrotron operation, where fast orbit feedback must coordinate hundreds of sensors and actuators under bandwidth and actuator limitations. The proposed mid-ranging control method redesigns internal-model-based actuator coordination for systems with zero direct-current-gain actuators, derives closed-loop stability conditions, and validates the method on the Diamond-II beam stabilization problem. This work reflects a broader goal of bringing rigorous control design to high-performance autonomous infrastructure, where safety, reliability, and implementability are all essential.",
+          "titleZh": "大型科研基础设施",
+          "descriptionZh": "在与英国钻石光源（Diamond Light Source）的合作中，我研究了下一代同步辐射光源的电子束稳定控制。快速轨道反馈系统需要在带宽和执行器受限的条件下协调数百个传感器与执行器。针对直流增益为零的执行器，我们重新设计了基于内模的执行器协调策略，推导了闭环稳定性条件，并在 Diamond-II 电子束稳定控制问题上验证了这一中程控制方法。"
         }
       ],
-      "topics": ["Robotics", "Adaptive control", "Power systems"]
+      "topics": [
+        "Robotics",
+        "Adaptive control",
+        "Power systems"
+      ],
+      "titleZh": "自主系统应用",
+      "summaryZh": "面向真实环境中的不确定性，为自主系统开发优化与学习方法。",
+      "topicsZh": [
+        "机器人",
+        "自适应控制",
+        "电力系统"
+      ]
     }
   ]
 }

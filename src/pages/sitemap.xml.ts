@@ -17,7 +17,7 @@ const researchPages = researchPillars.items.map((pillar) => ({
   priority: "0.8",
 }));
 
-const pages = [...staticPages, ...researchPages];
+const pages = [...staticPages, ...researchPages].flatMap(item => [item, { ...item, path: "/zh" + item.path }]);
 
 export function GET() {
   const body = `<?xml version="1.0" encoding="UTF-8"?>

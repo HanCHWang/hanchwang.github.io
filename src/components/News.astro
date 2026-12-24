@@ -1,0 +1,34 @@
+---
+import { locale } from "../i18n";
+import news from "../data/news.json";
+const { t, lang } = locale(Astro.url);
+const dateFormat = new Intl.DateTimeFormat(lang, {month:"short", year:"numeric", timeZone:"UTC"});
+const format = (date: string) => date.length === 4 ? t(date, date + "年") : dateFormat.format(new Date(date));
+const highlight = /(上海交通大学自动化与感知学院|长聘教轨副教授|上海交通大学|Shanghai Jiao Tong University|tenure-track Associate Professor|2027 European Control Conference|Automatica|EuroGNC 2026|IEEE Transactions on Automatic Control|ICLR 2026|European Control Conference|IEEE Control Systems Letters)/g;
+---
+<section class="section" id="news">
+  <div class="section-line">
+    <h2>{t("News","最新动态")}</h2>
+    {news.items.length > 5 && <button class="text-link" aria-expanded="false" aria-controls="updates" hidden>{t("All news","全部动态")}</button>}
+  </div>
+  <ol class="updates" id="updates">
+    {news.items.map(item => (
+      <li>
+        <time datetime={item.date}>{format(item.date)}</time>
+        <span>{t(item.text, item.zh ?? item.text).split(highlight).map((s,i) => i % 2 ? <strong>{s}</strong> : s)}</span>
+      </li>
+    ))}
+  </ol>
+</section>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("#news button");
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.onclick = () => {
+      const expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      toggle.textContent = document.documentElement.lang === "zh-Hans"
+        ? (expanded ? "全部动态" : "收起") : (expanded ? "All news" : "Show less");
+    };
+  }
+</script>

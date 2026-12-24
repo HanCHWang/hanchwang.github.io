@@ -7,60 +7,95 @@
           "name": "Yifei Wang",
           "role": "Master Student",
           "project": "Model-Free Power System Stability Enhancement with Dissipativity-Based Neural Control",
-          "with": ["K. Zhuang", "K. Moffat", "Florian Dörfler"],
+          "with": [
+            "K. Zhuang",
+            "K. Moffat",
+            "Florian Dörfler"
+          ],
           "period": "Spring 2025",
-          "outcome": "Journal paper"
+          "outcome": "Journal paper",
+          "zh": "基于耗散性神经控制的无模型电力系统稳定性提升"
         },
         {
           "name": "Xian Li",
           "role": "Master Student",
           "project": "Gradient Flow for Online Semi-definite Programming",
-          "with": ["J. Eising", "Florian Dörfler"],
-          "period": "Fall 2025"
+          "with": [
+            "J. Eising",
+            "Florian Dörfler"
+          ],
+          "period": "Fall 2025",
+          "zh": "在线半定规划的梯度流方法"
         },
         {
           "name": "Papa Kwabena Nyameskye Odum",
           "role": "Master Student",
           "project": "Remote Monitoring and Control of Medium Voltage Cells at the 90kV Cimencam Cement Plant Electrical Inlet Station",
-          "with": ["V. Häberle", "Florian Dörfler"],
-          "period": "Fall 2025"
+          "with": [
+            "V. Häberle",
+            "Florian Dörfler"
+          ],
+          "period": "Fall 2025",
+          "zh": "Cimencam 水泥厂 90 kV 进线站中压开关柜的远程监测与控制"
         },
         {
           "name": "Emmanuel Korankye",
           "role": "Master Student",
           "project": "Direct Adaptive Control for Racing Cars",
-          "with": ["F. Zhao", "Florian Dörfler"],
-          "period": "Fall 2025"
+          "with": [
+            "F. Zhao",
+            "Florian Dörfler"
+          ],
+          "period": "Fall 2025",
+          "zh": "赛车的直接自适应控制"
         },
         {
           "name": "Marius Baumann",
           "role": "Master Student",
           "project": "Enhancing Stability of Large-Scale Power Systems via Learning Dissipativity",
-          "with": ["T. Nakanto", "V. Häberle", "Florian Dörfler"],
-          "period": "Spring 2026"
+          "with": [
+            "T. Nakanto",
+            "V. Häberle",
+            "Florian Dörfler"
+          ],
+          "period": "Spring 2026",
+          "zh": "基于耗散性学习的大规模电力系统稳定性提升"
         },
         {
           "name": "Lorenzo Pasini",
           "role": "Visiting Ph.D. Student from University of Padova",
           "project": "Adaptive Policy Gradient Control for Nonlinear Systems",
-          "with": ["F. Zhao", "Florian Dörfler"],
-          "period": "Spring 2026"
+          "with": [
+            "F. Zhao",
+            "Florian Dörfler"
+          ],
+          "period": "Spring 2026",
+          "zh": "非线性系统的自适应策略梯度控制"
         },
         {
           "name": "Anshuman Barnwal",
           "role": "Master Student",
           "project": "Safe Manipulation in Complex Environment",
-          "with": ["P. Stocco", "L. Lindemann"],
-          "period": "Spring 2026"
+          "with": [
+            "P. Stocco",
+            "L. Lindemann"
+          ],
+          "period": "Spring 2026",
+          "zh": "复杂环境中的安全机器人操作"
         },
         {
           "name": "Nilesh Balu",
           "role": "Master Student",
           "project": "Safe Flow Matching Using Control Barrier Functions",
-          "with": ["K. Miao (University of Oxford)", "L. Lindemann"],
-          "period": "Spring 2026"
+          "with": [
+            "K. Miao (University of Oxford)",
+            "L. Lindemann"
+          ],
+          "period": "Spring 2026",
+          "zh": "基于控制障碍函数的安全流匹配"
         }
-      ]
+      ],
+      "zh": "苏黎世联邦理工学院"
     },
     {
       "label": "At University of Oxford",
@@ -69,10 +104,14 @@
           "name": "Jacob Holmes",
           "role": "Master Student",
           "project": "Safe Motion Planning for Racing Drones",
-          "with": ["Antonis Papachristodoulou"],
-          "period": "Spring 2023"
+          "with": [
+            "Antonis Papachristodoulou"
+          ],
+          "period": "Spring 2023",
+          "zh": "竞速无人机的安全运动规划"
         }
-      ]
+      ],
+      "zh": "牛津大学"
     }
   ]
 }

@@ -1,5 +1,7 @@
 ---
+import { locale } from "../../i18n";
 import MainLayout from "../../layouts/MainLayout.astro";
+const { zh, t, page } = locale(Astro.url);
 
 const description =
   "Personal notes from Han Wang on names, research, places, and the small stories behind the work.";
@@ -8,7 +10,7 @@ const blogJsonLd = {
   "@type": "Blog",
   name: "Blog by Han Wang",
   description,
-  url: "https://hanchwang.github.io/blog/",
+  url: new URL(page("/blog/"), Astro.site).href,
   author: {
     "@type": "Person",
     name: "Han Wang",
@@ -17,31 +19,31 @@ const blogJsonLd = {
     "@type": "BlogPosting",
     headline: "Why I Use “HanCHWang” Everywhere",
     datePublished: "2026-08-12",
-    url: "https://hanchwang.github.io/blog/why-hanchwang/",
+    url: new URL(page("/blog/why-hanchwang/"), Astro.site).href,
   },
 };
 ---
 
 <MainLayout
-  title="Blog | Han Wang"
-  description={description}
+  title={t("Blog | Han Wang", "随笔 | 王汉")}
+  description={t(description,"关于名字、研究和生活的随笔。")}
   canonicalPath="/blog/"
   jsonLd={blogJsonLd}
 >
   <section class="page-intro blog-intro">
-    <h1>Blog</h1>
+    <h1>{t("Blog","随笔")}</h1>
   </section>
 
-  <section class="blog-list" aria-label="Blog posts">
+  <section class="blog-list" aria-label={t("Blog posts", "文章列表")}>
     <article class="blog-card">
-      <time datetime="2026-08-12">August 12, 2026</time>
-      <h2><a href="/blog/why-hanchwang/">Why I Use “HanCHWang” Everywhere</a></h2>
+      <time datetime="2026-08-12">{t("August 12, 2026","2026 年 8 月 12 日")}</time>
+      <h2><a href={page("/blog/why-hanchwang/")}>{t("Why I Use “HanCHWang” Everywhere","为什么我总用 HanCHWang 这个名字？")}</a></h2>
       <p>
-        The story behind the “CH” in <em>hanchwang</em>—and why it is neither a reference to
-        Switzerland nor an arbitrary username.
+        {zh ? <>我在网上一直用 <em>hanchwang</em> 这个名字。里面的“CH”和瑞士有什么关系？其实，答案藏在我的原名里。</> : <>The story behind the “CH” in <em>hanchwang</em>—and why it is neither a reference to
+        Switzerland nor an arbitrary username.</>}
       </p>
-      <a class="blog-card-link" href="/blog/why-hanchwang/" aria-label="Read Why I Use HanCHWang Everywhere">
-        Read essay <span aria-hidden="true">→</span>
+      <a class="blog-card-link" href={page("/blog/why-hanchwang/")} aria-label={t("Read Why I Use HanCHWang Everywhere", "阅读《为什么我总用 HanCHWang 这个名字？》")}>
+        {t("Read essay","阅读全文")} <span aria-hidden="true">→</span>
       </a>
     </article>
   </section>

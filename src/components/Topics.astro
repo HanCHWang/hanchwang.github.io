@@ -1,0 +1,32 @@
+---
+import { locale } from "../i18n";
+import researchPillars from "../data/research-pillars.json";
+const { path, zh, t, page } = locale(Astro.url);
+const Heading = path === "/" ? "h3" : "h2";
+---
+  <section class="research-pillar-grid" aria-label={t("Research topics","研究方向")}>
+    {researchPillars.items.map((pillar) => (
+      <article id={pillar.id} class="research-pillar-card">
+        <div class="research-pillar-media">
+          {pillar.media?.type === "video" ? (
+            <video
+              src={pillar.media.src}
+              poster={pillar.media.poster}
+              controls muted loop playsinline
+              preload="metadata"
+              aria-label={t(pillar.title,pillar.titleZh)}
+            ></video>
+          ) : (
+            <a href={page(`/research/${pillar.slug}/`)} aria-label={t(pillar.title,pillar.titleZh)}>
+              <img src={pillar.media.src} alt="" loading="lazy" />
+            </a>
+          )}
+        </div>
+        <div class="topic-copy">
+          <Heading><a href={page(`/research/${pillar.slug}/`)}>{t(pillar.title,pillar.titleZh)}</a></Heading>
+          <p>{t(pillar.summary,pillar.summaryZh)}</p>
+          <small>{(zh ? pillar.topicsZh : pillar.topics).join(" · ")}</small>
+        </div>
+      </article>
+    ))}
+  </section>

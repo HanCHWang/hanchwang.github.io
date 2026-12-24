@@ -1,0 +1,30 @@
+---
+import { locale } from "../i18n";
+const { t } = locale(Astro.url);
+const year = new Date().getFullYear();
+---
+<footer class="mountain">
+  <img src="/mountain.webp" alt="" loading="lazy" width="1440" height="810" />
+  <div>
+    <p id="snow" hidden></p>
+    <a class="contact" href="mailto:hanwang1@ethz.ch">{t("Get in touch","联系我")} ↗</a>
+    <p class="credit">© {year} {t("Han Wang · Template by","王汉 · 模板作者")} <a href="https://github.com/w-r-s/w-r-s.github.io">Rongsheng Wang</a> · <a href="#top">{t("Back to top","回到顶部")} ↑</a></p>
+  </div>
+</footer>
+<script>
+  function countdown() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const today = Date.UTC(year,now.getMonth(),now.getDate());
+    const start = Date.UTC(year,11,1);
+    const next = today > start ? Date.UTC(year+1,11,1) : start;
+    const days = (next - today) / 86400000;
+    const snow = document.getElementById("snow")!;
+    snow.textContent = document.documentElement.lang === "zh-Hans"
+      ? (days ? `距离瑞士下个雪季还有 ${days} 天` : "瑞士雪季今天开始")
+      : days ? days + (days === 1 ? " day" : " days") + " until the next Swiss snow season" : "Swiss snow season starts today";
+    snow.hidden = false;
+  }
+  countdown();
+  setInterval(countdown,3600000);
+</script>

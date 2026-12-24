@@ -1,43 +1,27 @@
-# Astro Starter Kit: Minimal
+# Han Wang · Academic homepage
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Astro static site for [hanchwang.github.io](https://hanchwang.github.io/).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Development
 
-## 🚀 Project Structure
+- Install dependencies with `npm ci` using Node.js 20.3 or newer on an Astro 5 supported release.
+- Run `npm run dev` to work locally or `npm run build` for the production files in `dist/`.
+- Run `npm run preview:offline` and open `offline/index.html` for a local file preview. Keep the preview folder together. Use `dist/` for HTTP hosting.
+- The existing Pages workflow builds on pushes to main or master. A regular build uses the checked-in publication data.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Languages
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+English uses the existing URLs. Chinese pages use the same components under `/zh/`, with routes in `src/pages/zh/[...path].astro`. The local Chinese preview starts at `offline/zh.html`. When adding a news item, include its date, English text in `text` and Chinese text in `zh`. Paper titles and citations remain in the original language.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Editing content
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- Profile, email and social links live in `src/components/Profile.astro`. The footer has a separate email link. Check the structured data and experience section in `src/pages/index.astro` when updating affiliations.
+- Edit `src/data/news.json`, `research-pillars.json` and `supervision.json` for their respective sections.
+- See [publication data](src/data/publications.README.md) for the ORCID refresh command and manual edits. The selected IDs in `src/pages/index.astro` refer to the same merged data as the publication list.
+- The skiing and climbing animation in `public/alpine.js` respects reduced motion and pauses when the page is hidden. Its desktop margins match the 800px reading column in `src/styles/global.css`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Credits
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The layout, glass styling and mountain footer are adapted from
+[Rongsheng Wang’s homepage](https://github.com/w-r-s/w-r-s.github.io).
+The locally hosted Outfit fonts are distributed with their [OFL license](public/fonts/Outfit-OFL.txt).

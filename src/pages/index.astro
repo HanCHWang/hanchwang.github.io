@@ -1,10 +1,19 @@
 ---
+import { locale } from "../i18n";
 import MainLayout from "../layouts/MainLayout.astro";
-import news from "../data/news.json";
-import researchPillars from "../data/research-pillars.json";
+import Profile from "../components/Profile.astro";
+import News from "../components/News.astro";
+import Topics from "../components/Topics.astro";
+import Paper from "../components/Paper.astro";
+import { publications } from "../data/publications";
+const { t, page } = locale(Astro.url);
 
-const latestNews = news.items.slice(0, 3);
-const earlierNews = news.items.slice(3);
+const selectedIds = [
+  "doi:10.1109/tac.2025.3638061",
+  "orcid:214806114",
+  "doi:10.1016/j.automatica.2025.112393",
+];
+const selected = publications.filter(p => selectedIds.includes(p.id));
 const description =
   "Han Wang is a postdoctoral researcher at ETH Zurich developing safety-critical control and certified learning methods for autonomous systems.";
 const personJsonLd = {
@@ -48,111 +57,59 @@ const personJsonLd = {
 };
 ---
 
-<MainLayout title="Han Wang | Safety-Critical Control and Certified Learning" description={description} canonicalPath="/" image="/profile.jpg" jsonLd={personJsonLd}>
-  <section class="home-shell">
-    <div>
-      <section class="home-hero">
-        <div class="home-hero-copy">
-          <h1>
-            Han Wang
-            <span>王汉</span>
-          </h1>
-          <p class="home-lede">
-            My research develops safety-critical control and certified learning
-            methods for autonomous systems, with the goal of building
-            intelligent robots and infrastructure that can operate reliably
-            under constraints, uncertainty, and real-world complexity.
-          </p>
-
-          <nav class="pillar-tags" aria-label="Research pillars">
-            {researchPillars.items.map((pillar) => (
-              <a href={`/research#${pillar.id}`}>
-                <span>{pillar.title}</span>
-              </a>
-            ))}
-          </nav>
-
-          <nav class="profile-text-links" aria-label="Academic profile links">
-            <a href="https://scholar.google.com/citations?user=iUn9IvYAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
-            <a href="https://control.ee.ethz.ch/people/profile.han-wang.html" target="_blank" rel="noreferrer">ETH Page</a>
-            <a href="mailto:hanwang1@ethz.ch">Email</a>
-            <a href="/cv.pdf" target="_blank" rel="noreferrer">CV</a>
-          </nav>
-        </div>
-
-        <aside class="home-portrait-panel" aria-label="Profile portrait">
-          <img class="home-portrait" src="/profile.jpg" alt="Portrait of Han Wang" />
-        </aside>
-      </section>
-
-      <section class="home-section bio-section home-academic-upfront" aria-labelledby="academic-path">
-        <div class="academic-layout">
-          <div class="academic-copy">
-            <div class="home-section-heading">
-              <h2 id="academic-path">Education &amp; Experience</h2>
-            </div>
-
-            <p>
-              I am currently a Postdoctoral Researcher at ETH Zürich, hosted by
-              <a href="https://dorfler.ethz.ch/" target="_blank" rel="noreferrer">Florian Dörfler</a>.
-              I received my Ph.D. in Control Engineering from the University of Oxford,
-              advised by
-              <a href="https://eng.ox.ac.uk/people/antonis-papachristodoulou/" target="_blank" rel="noreferrer">Antonis Papachristodoulou</a>
-              and
-              <a href="https://eng.ox.ac.uk/people/kostas-margellos" target="_blank" rel="noreferrer">Kostas Margellos</a>,
-              and my B.S. in Cyber Security from Shanghai Jiao Tong University, advised by
-              <a href="https://iwin-fins.com/sciencex_teams/jianping-he/" target="_blank" rel="noreferrer">Jianping He</a>.
-            </p>
-          </div>
-
-          <ol class="academic-timeline">
-            <li>
-              <time>2025 - present</time>
-              <span>Postdoctoral Researcher, ETH Zürich</span>
-            </li>
-            <li>
-              <time>2020 - 2024</time>
-              <span>Ph.D. in Control Engineering, University of Oxford</span>
-            </li>
-            <li>
-              <time>2016 - 2020</time>
-              <span>B.S. in Cyber Security, Shanghai Jiao Tong University</span>
-            </li>
-          </ol>
-        </div>
-
-      </section>
+<MainLayout title={t("Han Wang | Safety-Critical Control and Certified Learning", "王汉 | 安全关键控制与可验证学习")} description={t(description,"王汉，苏黎世联邦理工学院博士后，研究方向为安全关键控制与可验证学习。")} canonicalPath="/" image="/profile.jpg" jsonLd={personJsonLd}>
+  <Profile />
+  <News />
+  <section class="section" id="publications">
+    <div class="section-line">
+      <h2>{t("Selected Publications", "代表性论文")}</h2>
+      <a href={page("/publications/")}>{t("All publications", "全部论文")} ↗</a>
     </div>
+    <ol>{selected.map(publication => <li><Paper publication={publication} /></li>)}</ol>
   </section>
-
-  <section class="home-section news-home-section" aria-labelledby="home-news">
-    <div class="home-section-heading">
-      <h2 id="home-news">Latest News</h2>
+  <section class="section" id="research">
+    <div class="section-line">
+      <h2>{t("Research", "研究方向")}</h2>
+      <a href={page("/research/")}>{t("All topics", "全部方向")} ↗</a>
     </div>
-
-    <div class="news-column">
-      <ol class="compact-news-list">
-        {latestNews.map((item) => (
-          <li>
-            <time>{item.date}</time>
-            <span>{item.text}</span>
-          </li>
-        ))}
-      </ol>
-
-      {earlierNews.length > 0 && (
-        <details class="earlier-news">
-          <summary>Earlier News</summary>
-          <ol class="compact-news-list">
-            {earlierNews.map((item) => (
-              <li>
-                <time>{item.date}</time>
-                <span>{item.text}</span>
-              </li>
-            ))}
-          </ol>
-        </details>
-      )}
+    <Topics />
+  </section>
+  <section class="section" id="experience">
+    <div class="section-line">
+      <h2>{t("Experience & Education", "工作与教育经历")}</h2>
+      <a href={page("/cv.pdf")}>{t("CV ↗", "简历 ↗")}</a>
     </div>
+    <ol class="experience">
+      <li>
+        <time>{t("2025 – present", "2025 – 至今")}</time>
+        <div>
+          <h3><a href="https://ethz.ch/">{t("ETH Zürich", "苏黎世联邦理工学院")}</a></h3>
+          {t("Postdoctoral Researcher · Automatic Control Laboratory", "自动控制实验室 · 博士后")}
+          <p>{t("Host ·", "合作导师 ·")} <a href="https://dorfler.ethz.ch/">Florian Dörfler</a></p>
+        </div>
+      </li>
+      <li>
+        <time>2020 – 2024</time>
+        <div>
+          <h3><a href="https://www.ox.ac.uk/">{t("University of Oxford", "牛津大学")}</a></h3>
+          {t("Ph.D. in Control Engineering", "控制工程博士")}
+          <p>{t("Supervisors ·", "导师 ·")} <a href="https://eng.ox.ac.uk/people/antonis-papachristodoulou/">Antonis Papachristodoulou</a>
+            {t("and","和")} <a href="https://eng.ox.ac.uk/people/kostas-margellos">Kostas Margellos</a></p>
+        </div>
+      </li>
+      <li>
+        <time>2016 – 2020</time>
+        <div>
+          <h3><a href="https://en.sjtu.edu.cn/">{t("Shanghai Jiao Tong University", "上海交通大学")}</a></h3>
+          {t("B.S. in Cyber Security", "信息安全学士")}
+          <p>{t("Advisor ·", "导师 ·")} <a href="https://iwin-fins.com/sciencex_teams/jianping-he/">{t("Jianping He", "何建平")}</a></p>
+        </div>
+      </li>
+    </ol>
+    <nav class="more-pages" aria-label={t("Other pages", "其他页面")}>
+      <a href={page("/supervision/")}>{t("Supervision ↗", "学生指导 ↗")}</a>
+      <a href={page("/blog/")}>{t("Blog ↗", "随笔 ↗")}</a>
+      <a href={page("/misc/")}>{t("Academic service ↗", "学术服务 ↗")}</a>
+    </nav>
   </section>
 </MainLayout>

@@ -1,63 +1,66 @@
 ---
+import { locale } from "../../i18n";
 import MainLayout from "../../layouts/MainLayout.astro";
+const { zh, t, page, lang } = locale(Astro.url);
 
-const title = "Why I Use “HanCHWang” Everywhere | Han Wang";
+const headline = t("Why I Use “HanCHWang” Everywhere","为什么我总用 HanCHWang 这个名字？");
+const title = headline + t(" | Han Wang"," | 王汉");
 const description =
   "The personal story behind Han Wang's online ID, hanchwang, and the CH carried forward from his birth name, Han-Cheng Wang.";
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  headline: "Why I Use “HanCHWang” Everywhere",
+  headline,
   description,
   datePublished: "2026-08-12",
   dateModified: "2026-08-12",
-  inLanguage: "en",
+  inLanguage: lang,
   author: {
     "@type": "Person",
     name: "Han Wang",
     url: "https://hanchwang.github.io/",
   },
-  mainEntityOfPage: "https://hanchwang.github.io/blog/why-hanchwang/",
+  mainEntityOfPage: new URL(page("/blog/why-hanchwang/"), Astro.site).href,
 };
 ---
 
 <MainLayout
   title={title}
-  description={description}
+  description={t(description,"我的网名 hanchwang 和原名王汉成之间的故事。")}
   canonicalPath="/blog/why-hanchwang/"
   type="article"
   jsonLd={articleJsonLd}
 >
-  <a class="blog-back" href="/blog/"><span aria-hidden="true">←</span> Blog</a>
+  <a class="blog-back" href={page("/blog/")}><span aria-hidden="true">←</span> {t("Blog","随笔")}</a>
 
   <article class="blog-article">
     <header class="blog-article-header">
-      <p class="blog-meta">Personal note · <time datetime="2026-08-12">August 12, 2026</time></p>
-      <h1>Why I Use “HanCHWang” Everywhere</h1>
-      <p class="blog-article-lede">
+      <p class="blog-meta">{t("Personal note","个人随笔")} · <time datetime="2026-08-12">{t("August 12, 2026","2026 年 8 月 12 日")}</time></p>
+      <h1>{headline}</h1>
+      <p class="blog-article-lede">{zh ? <>这两个字母，留住了我名字里的一小段往事。</> : <>
         The short answer is that those two letters carry a small piece of my own history.
-      </p>
+      </>}</p>
     </header>
 
     <div class="blog-article-body">
-      <p>
+      <p>{zh ? <>你可能注意到了，我在网上很多地方都用 <strong>hanchwang</strong>，就连这个网站的网址也是 <a href="https://hanchwang.github.io/">hanchwang.github.io</a>。</> : <>
         You may have noticed that I use <strong>hanchwang</strong> in many places online, including
         the address of this website: <a href="https://hanchwang.github.io/">hanchwang.github.io</a>.
-      </p>
+      </>}</p>
 
-      <p>
+      <p>{zh ? <>我现在住在苏黎世，也在这里工作，所以很多人一看到“CH”，就会想到瑞士的国家代码。其实，这两个字母取自“成”的拼音 <em>Cheng</em>。</> : <>
         The “CH” is not a reference to Switzerland. It is easy to read it as the Swiss country code,
         especially now that I live and work in Zürich, but that is not where it came from. It comes
         from <em>Cheng</em>, the romanization of the Chinese character <span class="inline-hanzi" lang="zh-Hans">成</span>.
-      </p>
+      </>}</p>
 
-      <p>
+      <p>{zh ? <>我出生时叫<strong>王汉成</strong>，英文写作 <strong>Han-Cheng Wang</strong>。后来改名为<strong>王汉</strong>，英文也就成了 <strong>Han Wang</strong>。</> : <>
         When I was born, my name was <span class="inline-hanzi" lang="zh-Hans">王汉成</span>, written in English as
         <strong>Han-Cheng Wang</strong>. Later, my name was changed to <span class="inline-hanzi" lang="zh-Hans">王汉</span>, or
         <strong>Han Wang</strong>.
-      </p>
+      </>}</p>
 
-      <aside class="name-history" aria-label="The history of my name">
+      <aside class="name-history" aria-label={t("The history of my name", "我的名字变迁")}>
         <div class="name-history-row">
           <span class="hanzi" lang="zh-Hans">王汉成</span>
           <span class="name-arrow" aria-hidden="true">→</span>
@@ -70,17 +73,17 @@ const articleJsonLd = {
         </div>
       </aside>
 
-      <p>
+      <p>{zh ? <>如今，我的名字里已经没有“成”字了，但我一直把“CH”留在网名里。它就这样把我出生时的名字和现在的名字连在了一起。</> : <>
         The character <span class="inline-hanzi" lang="zh-Hans">成</span> no longer appears in my current name, but the
         “CH” stayed with me online. It became a quiet link between the name I was given at birth and
         the name I use today.
-      </p>
+      </>}</p>
 
-      <p>
+      <p>{zh ? <>所以，注册账号或给项目署名时，我经常用 <strong>HanCH Wang</strong>，或者干脆写成小写的 <strong>hanchwang</strong>。对我来说，这两个字母是一路带到今天的一点儿纪念。</> : <>
         That is why I often use <strong>HanCH Wang</strong>—or simply <strong>hanchwang</strong>—as my ID across websites,
         accounts, and projects. It is not a country code or a random set of letters. It is a small
         personal trace that I have carried forward.
-      </p>
+      </>}</p>
     </div>
   </article>
 </MainLayout>

@@ -1,6 +1,8 @@
 ---
+import { locale } from "../i18n";
 import MainLayout from "../layouts/MainLayout.astro";
 import supervision from "../data/supervision.json";
+const { t } = locale(Astro.url);
 
 const projects = supervision.groups.flatMap((group) => group.items);
 const masterCount = projects.filter((item) => item.role.includes("Master")).length;
@@ -8,39 +10,29 @@ const visitingCount = projects.filter((item) => item.role.includes("Visiting")).
 const description =
   "Student supervision by Han Wang at ETH Zurich and the University of Oxford in safe learning, adaptive control, optimization, and autonomous systems.";
 
-const institutionLogos = {
-  "At ETH Zürich": {
-    src: "https://upload.wikimedia.org/wikipedia/commons/9/99/ETH_Z%C3%BCrich_Logo_black.svg",
-    alt: "ETH Zürich logo",
-  },
-  "At University of Oxford": {
-    src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/University_of_Oxford.svg",
-    alt: "University of Oxford logo",
-  },
-};
 ---
 
-<MainLayout title="Supervision | Han Wang" description={description} canonicalPath="/supervision/">
+<MainLayout title={t("Supervision | Han Wang", "学生指导 | 王汉")} description={t(description,"王汉在苏黎世联邦理工学院及牛津大学指导的研究项目。")} canonicalPath="/supervision/">
   <section class="page-intro">
-    <h1>Supervision</h1>
+    <h1>{t("Supervision","学生指导")}</h1>
     <p class="intro">
-      I supervise master theses in safe learning, adaptive control, optimization
-      and autonomy applications.
+      {t("I supervise master’s theses in safe learning, adaptive control, optimization and autonomy applications.",
+        "我指导的硕士课题涵盖安全学习、自适应控制、优化方法及其在自主系统中的应用。")}
     </p>
   </section>
 
-  <section class="supervision-overview" aria-label="Supervision overview">
+  <section class="supervision-overview" aria-label={t("Supervision overview", "指导概况")}>
     <div>
       <span class="overview-number">{projects.length}</span>
-      <span class="overview-label">current and recent projects</span>
+      <span class="overview-label">{t("current and recent projects", "在研及近期项目")}</span>
     </div>
     <div>
       <span class="overview-number">{masterCount}</span>
-      <span class="overview-label">master students</span>
+      <span class="overview-label">{t("master students", "硕士生")}</span>
     </div>
     <div>
       <span class="overview-number">{visitingCount}</span>
-      <span class="overview-label">visiting Ph.D. student</span>
+      <span class="overview-label">{t("visiting Ph.D. student", "访问博士生")}</span>
     </div>
   </section>
 
@@ -48,14 +40,7 @@ const institutionLogos = {
     {supervision.groups.map((group) => (
       <section class="supervision-section" aria-labelledby={`supervision-${group.label.toLowerCase().replaceAll(" ", "-")}`}>
         <div class="supervision-section-head">
-          {institutionLogos[group.label] && (
-            <img
-              class="supervision-institution-logo"
-              src={institutionLogos[group.label].src}
-              alt={institutionLogos[group.label].alt}
-            />
-          )}
-          <h2 id={`supervision-${group.label.toLowerCase().replaceAll(" ", "-")}`}>{group.label}</h2>
+          <h2 id={`supervision-${group.label.toLowerCase().replaceAll(" ", "-")}`}>{t(group.label,group.zh)}</h2>
         </div>
 
         <ol>
@@ -63,19 +48,19 @@ const institutionLogos = {
             <li class="supervision-item">
               <article>
                 <div class="supervision-meta">
-                  <span class="supervision-role">{item.role}</span>
-                  {item.period && <time>{item.period}</time>}
+                  <span class="supervision-role">{t(item.role,item.role.includes("Master") ? "硕士生" : "访问博士生（帕多瓦大学）")}</span>
+                  {item.period && <time>{t(item.period,item.period.replace(/(Spring|Fall) (\d+)/, (_, season, year) => year + " 年" + (season === "Spring" ? "春季" : "秋季")))}</time>}
                 </div>
 
                 <div class="supervision-body">
                   <h3>{item.name}</h3>
-                  <p class="supervision-project">{item.project}</p>
+                  <p class="supervision-project">{t(item.project,item.zh ?? item.project)}</p>
 
                   {item.with && item.with.length > 0 && (
-                    <p class="supervision-with">Co-supervised with {item.with.join(", ")}</p>
+                    <p class="supervision-with">{t("Co-supervised with ", "共同指导教师 · ")}{item.with.join(t(", ","、")).replace("(University of Oxford)",t("(University of Oxford)","（牛津大学）"))}</p>
                   )}
 
-                  {item.outcome && <p class="supervision-outcome">{item.outcome}</p>}
+                  {item.outcome && <p class="supervision-outcome">{t(item.outcome,"期刊论文")}</p>}
                 </div>
               </article>
             </li>

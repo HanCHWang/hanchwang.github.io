@@ -1,0 +1,29 @@
+---
+import Home from "../index.astro";
+import Publications from "../publications.astro";
+import Research from "../research.astro";
+import Topic from "../research/[slug].astro";
+import Students from "../supervision.astro";
+import Blog from "../blog/index.astro";
+import Story from "../blog/why-hanchwang.astro";
+import Misc from "../misc.astro";
+import CV from "../cv.astro";
+import research from "../../data/research-pillars.json";
+
+export function getStaticPaths() {
+  const pages = {
+    "": Home, publications: Publications, research: Research, supervision: Students,
+    blog: Blog, "blog/why-hanchwang": Story, misc: Misc, cv: CV,
+  };
+  return [
+    ...Object.entries(pages).map(([path, Page]) => ({
+      params: { path: path || undefined }, props: { Page },
+    })),
+    ...research.items.map(pillar => ({
+      params: { path: `research/${pillar.slug}` }, props: { Page: Topic, pillar },
+    })),
+  ];
+}
+const { Page, ...props } = Astro.props;
+---
+<Page {...props} />

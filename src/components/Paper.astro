@@ -1,0 +1,66 @@
+---
+import { locale } from "../i18n";
+import type { Publication } from "../data/publications";
+import config from "../data/publications.config.json";
+const { t } = locale(Astro.url);
+
+interface Props { publication: Publication }
+const { publication } = Astro.props;
+
+function compact(parts: Array<string | undefined>) {
+  return parts.filter(Boolean).join(", ");
+}
+
+function formatVenue(publication: Publication) {
+  const volumeIssue =
+    publication.volume && publication.issue
+      ? `vol. ${publication.volume}, no. ${publication.issue}`
+      : publication.volume
+        ? `vol. ${publication.volume}`
+        : publication.issue
+          ? `no. ${publication.issue}`
+          : "";
+
+  return compact([
+    publication.venue,
+    publication.publisher,
+    volumeIssue,
+    publication.pages ? `pp. ${publication.pages}` : "",
+    publication.year,
+  ]);
+}
+
+function getLinks(publication: Publication) {
+  const links = publication.links || {};
+  const doi = links.doi?.split("doi.org/").pop()?.toLowerCase();
+  const duplicate = doi && links.url?.toLowerCase().endsWith(doi);
+  return [
+    { label: "DOI", href: links.doi },
+    { label: "arXiv", href: links.arxiv },
+    { label: "PDF", href: links.pdf },
+    { label: t("Code","代码"), href: links.code },
+    { label: t("Link","链接"), href: duplicate ? undefined : links.url },
+  ].filter((link) => link.href);
+}
+
+const links = getLinks(publication);
+const venue = formatVenue(publication);
+const notes: Record<string,string> = { "Accepted":"已接收", "Under review":"在审", "DPhil thesis":"博士学位论文" };
+---
+<article class="paper">
+  <h3 lang="en">
+    {links.length ? <a href={links[0].href} target="_blank" rel="noreferrer">{publication.title}</a> : publication.title}
+  </h3>
+  {publication.authors?.length && (
+    <p class="publication-authors">
+      {publication.authors.map((author, index) => (
+        <>{index > 0 && ", "}<span class:list={{ "author-self": author.toLowerCase().includes(config.profileName.toLowerCase()) }}>{author}</span></>
+      ))}
+    </p>
+  )}
+  <div class="publication-meta">
+    {venue && <span>{venue}</span>}
+    {publication.note && <span class="publication-note">{t(publication.note,notes[publication.note] ?? publication.note)}</span>}
+    {links.map(link => <a href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>)}
+  </div>
+</article>

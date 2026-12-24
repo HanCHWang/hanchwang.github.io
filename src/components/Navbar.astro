@@ -1,106 +1,111 @@
 ---
-const links = [
-  { href: "/", label: "About" },
-  { href: "/publications", label: "Publications" },
-  { href: "/research", label: "Research" },
-  { href: "/supervision", label: "Supervision" },
-  { href: "/blog", label: "Blog" },
-  { href: "/misc", label: "Misc" },
+import Loop from "./Loop.astro";
+import { locale } from "../i18n";
+const { t, path, zh, page } = locale(Astro.url);
+const home = path === "/";
+const sections = [
+  { label: t("About", "简介"), href: "/#about" },
+  { label: t("Publications", "论文"), href: home ? "/#publications" : "/publications/" },
+  { label: t("Research", "研究"), href: home ? "/#research" : "/research/" },
+  { label: t("Experience", "经历"), href: "/#experience" },
 ];
+const pages = [
+  [t("All publications", "全部论文"), "/publications/"],
+  [t("Research topics", "研究方向"), "/research/"],
+  [t("Supervision", "学生指导"), "/supervision/"],
+  [t("Blog", "随笔"), "/blog/"],
+  [t("Misc", "其他"), "/misc/"],
+  [t("CV", "简历"), "/cv.pdf"],
+];
+const active = home ? sections[0] : sections.find(({ href }) => path.startsWith(href));
 ---
-
-<header class="site-header">
-  <nav class="nav" aria-label="Primary navigation">
-    <div class="nav-identity">
-      <a class="eth-logo" href="https://ethz.ch/" target="_blank" rel="noreferrer" aria-label="ETH Zürich">
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/9/99/ETH_Z%C3%BCrich_Logo_black.svg"
-          alt="ETH Zürich"
-        />
-      </a>
-      <a class="nav-avatar" href="/" aria-label="Han Wang home">
-        <img src="/profile.jpg" alt="Portrait of Han Wang" />
-      </a>
-      <a href="/" class="brand">
-        <span>Han Wang</span>
-        <span class="brand-cn">王汉</span>
-      </a>
-    </div>
-
-    <div class="nav-right">
-      <div class="nav-links">
-        {links.map((link) => (
-          <a href={link.href} class="nav-link">{link.label}</a>
-        ))}
+<div class="reading-progress" aria-hidden="true"></div>
+<header class="glass-header">
+  <Loop />
+  <nav class="glass-nav" aria-label={t("Main navigation", "主导航")}>
+    {sections.map(({label, href}) => (
+      <a href={page(href)} aria-current={href === active?.href ? (home ? "location" : "page") : undefined}>{label}</a>
+    ))}
+    <details class="more">
+      <summary class:list={{ current: !active }} aria-label={t("More pages", "更多页面")}>
+        <span>{t("More","更多")}</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <circle cx="3" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="13" cy="8" r="1.4"/>
+        </svg>
+      </summary>
+      <div class="more-links">
+        <a class="mobile-experience" href={page("/#experience")}>{t("Experience", "经历")}</a>
+        {pages.map(([label, href]) => <a href={page(href)} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</a>)}
       </div>
-
-      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" type="button">
-        <span class="theme-option theme-option-light" aria-hidden="true">☀</span>
-        <span class="theme-option theme-option-dark" aria-hidden="true">☾</span>
-      </button>
-    </div>
-
-    <aside class="snow-countdown" aria-label="Swiss snow season countdown">
-      <img src="/swiss-snow-season.svg" alt="Swiss snow season" />
-      <div class="snow-countdown-copy">
-        <span class="snow-countdown-label">Swiss snow season</span>
-        <span class="snow-countdown-time">
-          <strong id="snow-countdown-days">--</strong>
-          <span id="snow-countdown-unit">days</span>
-        </span>
-      </div>
-    </aside>
+    </details>
   </nav>
+  <div class="preferences">
+    <a class="language" href={zh ? path : "/zh" + path} lang={t("zh-Hans","en")}
+       hreflang={t("zh-Hans","en")} aria-label={t("切换到中文", "Switch to English")}>{t("中文","EN")}</a>
+  <button class="theme-toggle" aria-label="Switch theme" type="button">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M17.6 6.4 19 5M5 19l1.4-1.4"/></svg>
+  </button>
+  </div>
 </header>
-
-<script is:inline>
-  const button = document.getElementById("theme-toggle");
+<script>
   const root = document.documentElement;
-
-  function updateIcon(theme) {
-    button?.setAttribute("data-theme-state", theme);
-    button?.setAttribute(
-      "aria-label",
-      theme === "dark" ? "Switch to light theme" : "Switch to dark theme",
-    );
+  const language = document.querySelector<HTMLAnchorElement>(".language")!;
+  const chinese = root.lang === "zh-Hans";
+  function updateLanguageLink() {
+    language.hash = location.hash;
+    language.search = location.search;
   }
-
-  function applyTheme(theme) {
-    root.dataset.theme = theme;
-    root.style.colorScheme = theme;
-    localStorage.setItem("theme", theme);
-    updateIcon(theme);
+  updateLanguageLink();
+  window.addEventListener("hashchange", updateLanguageLink);
+  const theme = document.querySelector<HTMLButtonElement>(".theme-toggle")!;
+  function label() {
+    const dark = root.dataset.theme === "dark";
+    theme.setAttribute("aria-label", chinese
+      ? (dark ? "切换到浅色模式" : "切换到深色模式")
+      : (dark ? "Switch to light theme" : "Switch to dark theme"));
   }
+  label();
+  theme.onclick = () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.style.colorScheme = root.dataset.theme = next;
+    label();
+    try { localStorage.setItem("theme", next); } catch {}
+  };
 
-  const currentTheme = root.dataset.theme || localStorage.getItem("theme") || "light";
-  root.dataset.theme = currentTheme;
-  root.style.colorScheme = currentTheme;
-  updateIcon(currentTheme);
-
-  button?.addEventListener("click", () => {
-    const current = root.dataset.theme || "light";
-    const next = current === "dark" ? "light" : "dark";
-    applyTheme(next);
+  const menu = document.querySelector<HTMLDetailsElement>(".more")!;
+  document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target as Node)) menu.open = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    }
+  });
+  document.addEventListener("focusin", (e) => {
+    if (!menu.contains(e.target as Node)) menu.open = false;
   });
 
-  const countdownDays = document.getElementById("snow-countdown-days");
-  const countdownUnit = document.getElementById("snow-countdown-unit");
-
-  function updateSnowCountdown() {
-    if (!countdownDays || !countdownUnit) return;
-
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const currentYearStart = new Date(today.getFullYear(), 11, 1);
-    const target =
-      today <= currentYearStart ? currentYearStart : new Date(today.getFullYear() + 1, 11, 1);
-    const msPerDay = 24 * 60 * 60 * 1000;
-    const days = Math.round((target.getTime() - today.getTime()) / msPerDay);
-
-    countdownDays.textContent = String(days);
-    countdownUnit.textContent = days === 1 ? "day" : "days";
+  const bar = document.querySelector<HTMLElement>(".reading-progress")!;
+  const anchors = [...document.querySelectorAll<HTMLAnchorElement>(".glass-nav > a")];
+  const sections = anchors.map(a => document.getElementById(a.hash.slice(1)));
+  function updateScroll() {
+    const range = root.scrollHeight - innerHeight;
+    bar.style.transform = "scaleX(" + (range > 0 ? Math.max(0, Math.min(1, scrollY / range)) : 0) + ")";
+    if (!sections[0]) return;
+    let index = 0;
+    sections.forEach((section, i) => {
+      if (section && section.getBoundingClientRect().top < 145) index = i;
+    });
+    if (scrollY >= range - 2) index = sections.length - 1;
+    language.hash = anchors[index].hash;
+    if (!anchors[index].hasAttribute("aria-current")) {
+      anchors.forEach(link => link.removeAttribute("aria-current"));
+      anchors[index].setAttribute("aria-current","location");
+    }
   }
-
-  updateSnowCountdown();
-  window.setInterval(updateSnowCountdown, 60 * 60 * 1000);
+  window.addEventListener("scroll", updateScroll, { passive:true });
+  new ResizeObserver(updateScroll).observe(document.body);
+  updateScroll();
 </script>
