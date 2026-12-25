@@ -34,7 +34,7 @@ export const categories = [
   { key: "conference", label: "Conference Papers", zh: "会议论文" },
   { key: "book-chapter", label: "Book Chapters", zh: "书籍章节" },
   { key: "preprint", label: "Preprints", zh: "预印本" },
-  { key: "other", label: "Other Publications", zh: "其他成果" },
+  { key: "other", label: "Thesis", zh: "学位论文" },
 ];
 
 function mergePublication(base: Publication, patch: Partial<Publication> = {}) {
