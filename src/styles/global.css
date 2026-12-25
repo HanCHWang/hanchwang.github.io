@@ -380,13 +380,24 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon {opacity:0;transform:ro
 .reading-block p {font-size:16.5px;line-height:1.75;margin:12px 0}
 .reading-block details {padding:15px 0;border-bottom:1px solid var(--line)}
 .reading-block summary {color:var(--link);font-size:17px}
-.idea-list {margin:20px 0}
-.idea-list li {display:grid;grid-template-columns:2ch 1fr;gap:16px;padding:20px 0;align-items:baseline}
-.idea-list li + li {border-top:1px solid var(--line)}
-.idea-list span {font-size:15px;font-weight:500;color:var(--topic)}
+.idea-list {display:grid;gap:14px;margin:24px 0 32px}
+.idea-list li {
+  display:grid;grid-template-columns:2rem 1fr;gap:10px 14px;align-items:baseline;
+  padding:18px 20px;border-inline-start:3px solid var(--topic);border-radius:3px 14px 14px 3px;
+  background:color-mix(in srgb,var(--topic) 6%,var(--page));
+}
+.idea-list span {
+  text-align:center;line-height:2rem;border-radius:50%;font-size:15px;
+  font-weight:600;color:var(--page);background:var(--topic);
+}
 .idea-list h2 {color:var(--topic);font-size:clamp(21px,3vw,25px);line-height:1.25;font-weight:500}
 .idea-list p {font-size:16px;line-height:1.7;margin-top:8px}
 .idea-list + .reading-block {margin-top:0}
+@media(max-width:535px) {
+  .idea-list li {padding:14px;column-gap:10px}
+  .idea-list li div {display:contents}
+  .idea-list p {grid-column:1/-1;margin:0}
+}
 .service-card time {color:var(--link);font-size:15px}
 .service-card a {display:inline-block;margin-top:5px}
 .service ul {columns:2;column-gap:32px}
