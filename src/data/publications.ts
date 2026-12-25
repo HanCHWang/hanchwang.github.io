@@ -67,6 +67,9 @@ for (const [id, patch] of Object.entries(publicationOverrides)) {
 }
 
 export const publications = [...publicationsById.values()].sort((a, b) => {
+  // Accepted manuscripts have no issue year yet.
+  const accepted = Number(b.note === "Accepted") - Number(a.note === "Accepted");
+  if (accepted) return accepted;
   const yearDiff = Number(b.year || 0) - Number(a.year || 0);
   if (yearDiff !== 0) return yearDiff;
   return a.title.localeCompare(b.title);

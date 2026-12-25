@@ -186,7 +186,15 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon {opacity:0;transform:ro
   padding:17px 0;border-bottom:1px solid var(--line);
 }
 .updates li,.experience li {display:grid;grid-template-columns:100px 1fr;align-items:baseline;padding:9px 0}
-#news:has(button[aria-expanded=false]:not([hidden])) li:nth-child(n+6) {display:none}
+.news-date {display:grid;justify-items:start;gap:3px}
+.updates .pinned {
+  align-items:center;margin-bottom:8px;padding:13px 12px;
+  background:color-mix(in srgb,var(--link) 6%,var(--page));
+  border:1px solid color-mix(in srgb,var(--link) 15%,var(--page));border-radius:13px;
+}
+.pin-label {display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--link)}
+.pin-label svg {width:15px;height:15px;stroke-width:2}
+#news:has(button[aria-expanded=false]:not([hidden])) .older {display:none}
 .experience li {grid-template-columns:146px 1fr;padding:17px 0}
 .experience p,.research-pillar-card small,.publication-authors,.supervision-with,.supervision-outcome {font-size:14px;color:var(--muted)}
 .more-pages {margin-top:20px}

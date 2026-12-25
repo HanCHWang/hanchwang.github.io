@@ -28,12 +28,11 @@
     },
     {
       "id": "manual:safety-certificates-discrete-time-uncertain-systems",
-      "category": "preprint",
+      "category": "journal",
       "title": "Synthesis of Safety Certificates for Discrete-Time Uncertain Systems via Convex Optimization",
       "authors": ["Marta Fochesato", "Han Wang", "Antonis Papachristodoulou", "Paul Goulart"],
       "venue": "Automatica",
-      "year": "2025",
-      "note": "Under review",
+      "note": "Accepted",
       "links": {
         "arxiv": "https://arxiv.org/abs/2505.08559"
       }

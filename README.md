@@ -20,6 +20,13 @@ English uses the existing URLs. Chinese pages use the same components under `/zh
 - See [publication data](src/data/publications.README.md) for the ORCID refresh command and manual edits. The selected IDs in `src/pages/index.astro` refer to the same merged data as the publication list.
 - The skiing and climbing animation in `public/alpine.js` respects reduced motion and pauses when the page is hidden. Its desktop margins match the 800px reading column in `src/styles/global.css`.
 
+## CV and pinned news
+
+- Add `"pinned": true` to an item in `src/data/news.json` to show it above the five most recent regular updates. Pinned items follow the file order. Remove the field to unpin.
+- `npm run build` generates `dist/cv.pdf` and both CV pages from the merged publication list. Never copy a static PDF into `public/cv.pdf`. An accepted journal paper awaiting publication uses `"category": "journal"` and `"note": "Accepted"` without a publication year. When the issue is available, remove that note and set the year, volume, article number and DOI.
+- CV-only manuscripts, category assignments and equal contributions live in `src/data/cv.ts`. Service and supervision use the same data as the website. The PDF template is `src/pages/cv.pdf.ts`.
+- Publish the source to `main` and the built site including `cv.pdf` and `.nojekyll` to the existing Pages branch `master`.
+
 ## Credits
 
 The layout, glass styling and mountain footer are adapted from
