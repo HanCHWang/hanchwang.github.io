@@ -25,3 +25,5 @@ English uses the existing URLs. Chinese pages use the same components under `/zh
 The layout, glass styling and mountain footer are adapted from
 [Rongsheng Wang’s homepage](https://github.com/w-r-s/w-r-s.github.io).
 The locally hosted Outfit fonts are distributed with their [OFL license](public/fonts/Outfit-OFL.txt).
+
+Mobile pages use two self-hosted [LXGW WenKai Regular v1.530](https://github.com/lxgw/LxgwWenKai/releases/tag/v1.530) web subsets under the [SIL OFL](public/fonts/WenKai-OFL.txt). Desktops prefer the original system KaiTi when available. After adding Chinese characters, install `fonttools[woff]` in a Python environment and run `python3 scripts/subset-wenkai.py /path/to/LXGWWenKai-Regular.ttf` before building. Commit both updated WOFF2 files with the content.

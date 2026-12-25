@@ -14,9 +14,23 @@
   src: url("/fonts/outfit-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* LXGW WenKai Regular, SIL OFL 1.1. See fonts/WenKai-OFL.txt.
+   The English pages need only 中文, 王汉 and 成. */
+@font-face {
+  font-family: WenKai;
+  font-display: swap;
+  src: url("/fonts/wenkai-names.woff2") format("woff2");
+  unicode-range: U+4E2D, U+6210, U+6587, U+6C49, U+738B;
+}
+@font-face {
+  font-family: WenKai;
+  font-display: swap;
+  src: url("/fonts/wenkai-zh.woff2") format("woff2");
+  unicode-range: U+3000-303F, U+3400-4E2C, U+4E2E-620F, U+6211-6586, U+6588-6C48, U+6C4A-738A, U+738C-9FFF, U+FF01-FFEF;
+}
 /* A restrained glass layer for the academic homepage. */
 :root {
-  --font-cjk-display: "Kaiti SC", STKaiti, KaiTi, "Noto Serif CJK SC", serif;
+  --font-cjk-display: "Kaiti SC", STKaiti, KaiTi, WenKai, "Noto Serif CJK SC", serif;
   --site-font: Outfit, "Helvetica Neue", Arial, var(--font-cjk-display);
   color-scheme: light;
   --link:#174b78;
@@ -35,6 +49,9 @@
   --line: rgba(30,30,30,.10);
   --shadow: 0 3px 10px rgba(30,55,85,.06);
   --ease: cubic-bezier(.2,.8,.2,1);
+}
+@media (max-width: 900px), (pointer: coarse) {
+  :root {--font-cjk-display: WenKai, "Kaiti SC", STKaiti, KaiTi, "Noto Serif CJK SC", serif}
 }
 html[data-theme="dark"] {
   color-scheme: dark;
