@@ -98,13 +98,13 @@ h3,.topic-copy h2 {font-weight:500;font-size:18px;line-height:1.35;letter-spacin
 h3 a,.topic-copy h2 a,.blog-card h2 a {color:inherit}
 ol {list-style:none;padding:0}
 .section {margin-top:42px}
-.section-line,.supervision-meta,.service-card-meta,.publication-toolbar,.more-pages,.publication-meta {
+.section-line,.supervision-meta,.publication-toolbar,.more-pages,.publication-meta {
   display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap;
 }
-.section-line,.supervision-meta,.service-card-meta {justify-content:space-between}
+.section-line,.supervision-meta {justify-content:space-between}
 .section-line {margin-bottom:10px}
 .section-line a,.text-link,.publication-toolbar,.more-pages {font-size:14px;font-weight:500}
-time,.blog-meta,.service-card-meta,.eyebrow,#result-count,.supervision-meta {
+time,.blog-meta,.eyebrow,#result-count,.supervision-meta {
   font:12px/1.55 ui-monospace,Menlo,monospace;color:var(--muted);
 }
 #ski-slope {position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
@@ -132,7 +132,7 @@ html[lang="zh-Hans"] {--site-font:Outfit,var(--font-cjk-display)}
 html[lang="zh-Hans"] :is(.biography p,.intro,.research-work-section p,.blog-article-body p,.updates li) {line-height:1.8}
 html[lang="zh-Hans"] :is(h1,h2) {letter-spacing:0;font-weight:500}
 html[lang="zh-Hans"] .profile-names a {letter-spacing:0}
-html[lang="zh-Hans"] :is(time,.blog-meta,.service-card-meta,.eyebrow,#result-count,.supervision-meta) {font-family:var(--site-font)}
+html[lang="zh-Hans"] :is(time,.blog-meta,.eyebrow,#result-count,.supervision-meta) {font-family:var(--site-font)}
 .glass-nav,.theme-toggle,.language,.more-links,.categories {
   border-radius:40px;background:color-mix(in srgb,var(--page) 78%,transparent);
   border:1px solid var(--line);backdrop-filter:blur(16px) saturate(145%);
@@ -195,8 +195,8 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon {opacity:0;transform:ro
 .publication-note {color:var(--accent)}
 .publication-authors {margin:5px 0 2px}
 .author-self {color:var(--ink);font-weight:600}
-.publication-section,.supervision-section,.misc-service,.blog-list,.research-work-section {margin:32px 0}
-.publication-section h2,.supervision-section h2,.research-work-section h2 {font-size:25px}
+.publication-section,.supervision-section,.service,.blog-list,.research-work-section {margin:32px 0}
+.service h2,.publication-section h2,.supervision-section h2,.research-work-section h2 {font-size:25px}
 .filters {margin:25px 0 12px}
 .filters input {
   display:block;width:100%;padding:11px 18px;margin-bottom:14px;
@@ -215,8 +215,12 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon {opacity:0;transform:ro
 .research-sibling-nav small,.overview-label {display:block;color:var(--secondary);font-size:14px}
 .supervision-overview {margin:28px 0}
 .overview-number {font-size:26px;color:var(--ink)}
-.supervision-meta,.service-card-meta,.blog-meta {margin-bottom:7px}
-.supervision-project,.service-card p {margin:5px 0}
+.supervision-meta,.blog-meta {margin-bottom:7px}
+.supervision-project {margin:5px 0}
+.service-card {display:grid;grid-template-columns:4.5em 1fr;align-items:baseline}
+.service ul {margin:12px 0 0;padding-left:1.2em}
+.service li {padding:3px 0}
+.service li::marker {color:var(--accent-soft)}
 .blog-card h2,.blog-article-header h1 {margin:10px 0}
 .blog-card-link {display:inline-block;margin-top:12px}
 .blog-article {margin:24px auto;max-width:700px}

@@ -2,59 +2,60 @@
 import { locale } from "../i18n";
 import MainLayout from "../layouts/MainLayout.astro";
 const { t } = locale(Astro.url);
-
-const description =
-  "Talks, awards, academic service, and other professional activities from Han Wang.";
+const title = t("Academic Service", "学术服务");
+const roles = [
+  { role: t("Area Chair", "领域主席（Area Chair）"), conference: "Learning for Dynamics & Control Conference (L4DC)" },
+  { role: t("Associate Editor", "副编辑（Associate Editor）"), conference: t("European Control Conference (ECC)", "欧洲控制会议（ECC）") },
+];
+const reviews = [
+  {
+    label: t("Journal Reviewing", "期刊审稿"),
+    venues: [
+      "IEEE Transactions on Automatic Control",
+      "Automatica",
+      "IEEE Transactions on Control of Network Systems",
+      "IEEE Transactions on Robotics",
+      "IEEE Control Systems Letters",
+      "IEEE Robotics and Automation Letters",
+      "IEEE Open Journal of Control Systems",
+      "Systems & Control Letters",
+      "International Journal of Robust and Nonlinear Control",
+    ],
+  },
+  {
+    label: t("Conference Reviewing", "会议审稿"),
+    venues: [
+      "IEEE Conference on Decision and Control (CDC)",
+      "American Control Conference (ACC)",
+      "European Control Conference (ECC)",
+      "Learning for Dynamics & Control Conference (L4DC)",
+      "IFAC World Congress",
+    ],
+  },
+];
 ---
-
-<MainLayout title={t("Misc | Han Wang", "其他 | 王汉")} description={t(description,"王汉的学术服务与审稿经历。")} canonicalPath="/misc/">
-  <section class="page-intro misc-intro">
-    <h1>{t("Misc","其他")}</h1>
+<MainLayout
+  title={title + t(" | Han Wang", " | 王汉")}
+  description={t("Han Wang’s conference roles and peer review for journals and conferences.", "王汉的学术会议任职与期刊、会议审稿经历。")}
+  canonicalPath="/misc/"
+>
+  <h1 id="academic-service">{title}</h1>
+  <section class="service">
+    <h2>{t("Conference Roles", "会议任职")}</h2>
+    {roles.map(({ role, conference }) => (
+      <article class="service-card">
+        <time datetime="2027">2027</time>
+        <div>
+          <h3>{role}</h3>
+          <p>{conference}</p>
+        </div>
+      </article>
+    ))}
   </section>
-
-  <section class="misc-service" aria-labelledby="academic-service">
-    <header class="misc-section-heading">
-      <p class="eyebrow">{t("Professional Activities","学术活动")}</p>
-      <h2 id="academic-service">{t("Academic Service","学术服务")}</h2>
-    </header>
-
-    <ol class="service-grid">
-      <li class="service-card service-card-featured">
-        <article>
-          <div class="service-card-meta">
-            <span>{t("Editorial","编辑工作")}</span>
-            <time datetime="2027">2027</time>
-          </div>
-          <h3>{t("Associate Editor","副编辑")}</h3>
-          <p>{t("European Control Conference","欧洲控制会议（ECC）")}</p>
-        </article>
-      </li>
-      <li class="service-card">
-        <article>
-          <div class="service-card-meta">
-            <span>{t("Reviewer","审稿")}</span>
-          </div>
-          <h3>{t("Journals","学术期刊")}</h3>
-          <p>
-            IEEE Transactions on Automatic Control; Automatica; IEEE Transactions on Control of Network
-            Systems; IEEE Transactions on Robotics; IEEE Control Systems Letters; IEEE Robotics and Automation
-            Letters; IEEE Open Journal of Control Systems; Systems &amp; Control Letters; International Journal of
-            Robust and Nonlinear Control{t("; etc.", " 等。")}
-          </p>
-        </article>
-      </li>
-      <li class="service-card">
-        <article>
-          <div class="service-card-meta">
-            <span>{t("Reviewer","审稿")}</span>
-          </div>
-          <h3>{t("Conferences","学术会议")}</h3>
-          <p>
-            IEEE Conference on Decision and Control (CDC); American Control Conference (ACC); European Control
-            Conference (ECC); Learning for Dynamics &amp; Control Conference (L4DC); IFAC World Congress{t("; etc.", " 等。")}
-          </p>
-        </article>
-      </li>
-    </ol>
-  </section>
+  {reviews.map(({ label, venues }) => (
+    <section class="service">
+      <h2>{label}</h2>
+      <ul>{venues.map(venue => <li>{venue}</li>)}</ul>
+    </section>
+  ))}
 </MainLayout>

@@ -4,7 +4,7 @@ import news from "../data/news.json";
 const { t, lang } = locale(Astro.url);
 const dateFormat = new Intl.DateTimeFormat(lang, {month:"short", year:"numeric", timeZone:"UTC"});
 const format = (date: string) => date.length === 4 ? t(date, date + "年") : dateFormat.format(new Date(date));
-const highlight = /(上海交通大学自动化与感知学院|长聘教轨副教授|上海交通大学|Shanghai Jiao Tong University|tenure-track Associate Professor|2027 European Control Conference|Automatica|EuroGNC 2026|IEEE Transactions on Automatic Control|ICLR 2026|European Control Conference|IEEE Control Systems Letters)/g;
+const highlight = /(L4DC 2027|上海交通大学自动化与感知学院|长聘教轨副教授|上海交通大学|Shanghai Jiao Tong University|tenure-track Associate Professor|2027 European Control Conference|Automatica|EuroGNC 2026|IEEE Transactions on Automatic Control|ICLR 2026|European Control Conference|IEEE Control Systems Letters)/g;
 ---
 <section class="section" id="news">
   <div class="section-line">
