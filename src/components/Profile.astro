@@ -1,28 +1,28 @@
 ---
 import { locale } from "../i18n";
+import { contactLabel } from "../contact";
 import config from "../data/publications.config.json";
 const { zh, t, page } = locale(Astro.url);
-const email = "hanwang1@ethz.ch";
 ---
 <section id="about" class="profile" aria-labelledby="profile-name">
   <aside>
     <div class="portrait-frame">
       <img src="/profile.jpg" width="900" height="900" alt={t("Han Wang on the ski slopes", "王汉在滑雪场")} fetchpriority="high" />
-      <nav class="portrait-dock" aria-label={t("Contact and profiles", "联系方式与学术主页")}>
-        <a href={`mailto:${email}`} aria-label={t("Email Han Wang", "给王汉发邮件")} data-hint={t("Email", "邮件")}>
-          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
-        </a>
-        <a href={page("/cv.pdf")} target="_blank" rel="noreferrer" aria-label={t("Curriculum vitae", "个人简历")} data-hint={t("CV (PDF)", "简历（PDF）")}>
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6M8 13h8M8 17h5"/></svg>
-        </a>
-        <a href={config.links.googleScholar} target="_blank" rel="noreferrer" aria-label={t("Google Scholar", "谷歌学术")} data-hint={t("Google Scholar", "谷歌学术")}>
-          <svg viewBox="0 0 24 24"><path d="m1 9 11-6 11 6-11 6Zm4 3v5q7 5 14 0v-5m3-2v6"/></svg>
-        </a>
-      </nav>
     </div>
-    <div class="profile-meta">
-      <a href={`mailto:${email}`}>{email}</a>
-      <button type="button" data-copy={email} aria-label={t("Copy email address", "复制邮箱地址")} title={t("Copy email address", "复制邮箱地址")} hidden>
+    <nav class="portrait-dock" aria-label={t("Contact and profiles", "联系方式与学术主页")}>
+      <a href="#email" data-email aria-label={t("Email Han Wang", "给王汉发邮件")} title={t("Email", "邮件")}>
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+      </a>
+      <a href={page("/cv.pdf")} target="_blank" rel="noreferrer" aria-label={t("Curriculum vitae", "个人简历")} title={t("CV (PDF)", "简历（PDF）")}>
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6M8 13h8M8 17h5"/></svg>
+      </a>
+      <a href={config.links.googleScholar} target="_blank" rel="noreferrer" aria-label={t("Google Scholar", "谷歌学术")} title={t("Google Scholar", "谷歌学术")}>
+        <svg viewBox="0 0 24 24"><path d="m1 9 11-6 11 6-11 6Zm4 3v5q7 5 14 0v-5m3-2v6"/></svg>
+      </a>
+    </nav>
+    <div class="profile-meta" id="email">
+      <a href="#email" data-email>{contactLabel}</a>
+      <button type="button" data-copy aria-label={t("Copy email address", "复制邮箱地址")} title={t("Copy email address", "复制邮箱地址")} hidden>
         <svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>
       </button>
       <span role="status"></span>
@@ -60,20 +60,3 @@ const email = "hanwang1@ethz.ch";
     )}
   </div>
 </section>
-<script>
-  const copy = document.querySelector<HTMLButtonElement>("[data-copy]")!;
-  const status = copy.nextElementSibling!;
-  const chinese = document.documentElement.lang === "zh-Hans";
-  let timer: number;
-  if (navigator.clipboard) copy.hidden = false;
-  copy.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(copy.dataset.copy!);
-      status.textContent = chinese ? "邮箱地址已复制" : "Email copied";
-    } catch {
-      status.textContent = chinese ? "请选中邮箱地址并复制" : "Select the address to copy it";
-    }
-    clearTimeout(timer);
-    timer = window.setTimeout(() => status.textContent = "", 2000);
-  };
-</script>
