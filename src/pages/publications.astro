@@ -1,4 +1,5 @@
 ---
+import LinkArrow from "../components/LinkArrow.astro";
 import { locale } from "../i18n";
 import MainLayout from "../layouts/MainLayout.astro";
 import config from "../data/publications.config.json";
@@ -50,11 +51,11 @@ const publicationsJsonLd = {
 <MainLayout title={t("Publications | Han Wang", "学术论文 | 王汉")} description={t(description,"王汉的期刊论文、会议论文、书籍章节及预印本。")} canonicalPath="/publications/" jsonLd={publicationsJsonLd}>
   <div class="section-line">
     <h1>{t("Publications","学术论文")}</h1>
-    <a href={config.links.googleScholar} target="_blank" rel="noreferrer">{t("Google Scholar","谷歌学术")} ↗</a>
+    <a href={config.links.googleScholar} target="_blank" rel="noreferrer">{t("Google Scholar","谷歌学术")}<LinkArrow /></a>
   </div>
   <div class="publication-toolbar">
-    <a href={`https://orcid.org/${config.orcidId}`}>ORCID ↗</a>
-    <a href={config.links.ethPage}>{t("ETH Page","ETH 个人主页")} ↗</a>
+    <a href={`https://orcid.org/${config.orcidId}`}>ORCID<LinkArrow /></a>
+    <a href={config.links.ethPage}>{t("ETH Page","ETH 个人主页")}<LinkArrow /></a>
   </div>
   <div class="filters" hidden>
     <input type="search" placeholder={t("Search by title, author, venue or year", "按标题、作者、发表刊物或年份搜索")} aria-label={t("Search publications", "搜索论文")} />

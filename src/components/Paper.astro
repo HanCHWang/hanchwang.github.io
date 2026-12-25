@@ -1,4 +1,5 @@
 ---
+import LinkArrow from "./LinkArrow.astro";
 import { locale } from "../i18n";
 import type { Publication } from "../data/publications";
 import config from "../data/publications.config.json";
@@ -61,6 +62,6 @@ const notes: Record<string,string> = { "Accepted":"已接收", "Under review":"�
   <div class="publication-meta">
     {venue && <span>{venue}</span>}
     {publication.note && <span class="publication-note">{t(publication.note,notes[publication.note] ?? publication.note)}</span>}
-    {links.map(link => <a href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>)}
+    {links.map(link => <a href={link.href} target="_blank" rel="noreferrer">{link.label}<LinkArrow /></a>)}
   </div>
 </article>

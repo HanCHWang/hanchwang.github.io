@@ -1,4 +1,5 @@
 ---
+import LinkArrow from "../components/LinkArrow.astro";
 import { locale } from "../i18n";
 import MainLayout from "../layouts/MainLayout.astro";
 import { cvGroups } from "../data/cv";
@@ -8,7 +9,7 @@ const { t } = locale(Astro.url);
 <MainLayout title={t("CV | Han Wang", "个人简历 | 王汉")} description={t("Curriculum vitae of Han Wang", "王汉的个人简历")}>
   <div class="section-line">
     <h1>{t("Curriculum Vitae", "个人简历")}</h1>
-    <a href="/cv.pdf" target="_blank" rel="noopener">{t("Open PDF ↗", "查看简历（PDF）↗")}</a>
+    <a href="/cv.pdf" target="_blank" rel="noopener">{t("Open PDF", "查看简历（PDF）")}<LinkArrow /></a>
   </div>
   <iframe src="/cv.pdf" title={t("Han Wang’s CV","王汉的英文简历")} width="100%" height="760" style="border:1px solid var(--line);border-radius:12px"></iframe>
   <section class="section">
