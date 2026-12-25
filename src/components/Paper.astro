@@ -4,8 +4,8 @@ import type { Publication } from "../data/publications";
 import config from "../data/publications.config.json";
 const { t } = locale(Astro.url);
 
-interface Props { publication: Publication }
-const { publication } = Astro.props;
+interface Props { publication: Publication; highlightAuthor?: string }
+const { publication, highlightAuthor = config.profileName } = Astro.props;
 
 function compact(parts: Array<string | undefined>) {
   return parts.filter(Boolean).join(", ");
@@ -54,7 +54,7 @@ const notes: Record<string,string> = { "Accepted":"已接收", "Under review":"�
   {publication.authors?.length && (
     <p class="publication-authors">
       {publication.authors.map((author, index) => (
-        <>{index > 0 && ", "}<span class:list={{ "author-self": author.toLowerCase().includes(config.profileName.toLowerCase()) }}>{author}</span></>
+        <>{index > 0 && ", "}<span class:list={{ "author-self": author.toLowerCase() === highlightAuthor.toLowerCase() }}>{author}</span></>
       ))}
     </p>
   )}

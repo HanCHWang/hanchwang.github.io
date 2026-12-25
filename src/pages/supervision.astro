@@ -2,7 +2,10 @@
 import { locale } from "../i18n";
 import MainLayout from "../layouts/MainLayout.astro";
 import supervision from "../data/supervision.json";
+import Paper from "../components/Paper.astro";
+import { publications } from "../data/publications";
 const { t } = locale(Astro.url);
+const papers = new Map(publications.map(paper => [paper.id, paper]));
 
 const projects = supervision.groups.flatMap((group) => group.items);
 const masterCount = projects.filter((item) => item.role.includes("Master")).length;
@@ -44,27 +47,45 @@ const description =
         </div>
 
         <ol>
-          {group.items.map((item) => (
-            <li class="supervision-item">
-              <article>
-                <div class="supervision-meta">
-                  <span class="supervision-role">{t(item.role,item.role.includes("Master") ? "硕士生" : "访问博士生（帕多瓦大学）")}</span>
-                  {item.period && <time>{t(item.period,item.period.replace(/(Spring|Fall) (\d+)/, (_, season, year) => year + " 年" + (season === "Spring" ? "春季" : "秋季")))}</time>}
-                </div>
+          {group.items.map((item) => {
+            const id = "publicationId" in item && item.publicationId;
+            const paper = id ? papers.get(id) : undefined;
+            if (id && !paper) throw new Error("Missing supervision publication: " + id);
+            const project = t(item.project, item.zh ?? item.project);
+            return (
+              <li class="supervision-item">
+                <article>
+                  <div class="supervision-meta">
+                    <span class="supervision-role">{t(item.role,item.role.includes("Master") ? "硕士生" : "访问博士生（帕多瓦大学）")}</span>
+                    {item.period && <time>{t(item.period,item.period.replace(/(Spring|Fall) (\d+)/, (_, season, year) => year + " 年" + (season === "Spring" ? "春季" : "秋季")))}</time>}
+                  </div>
 
-                <div class="supervision-body">
-                  <h3>{item.name}</h3>
-                  <p class="supervision-project">{t(item.project,item.zh ?? item.project)}</p>
+                  <div class="supervision-body">
+                    <h3>{item.name}</h3>
+                    {project.toLowerCase() !== paper?.title.toLowerCase() && (
+                      <p class="supervision-project">{project}</p>
+                    )}
 
-                  {item.with && item.with.length > 0 && (
-                    <p class="supervision-with">{t("Co-supervised with ", "共同指导教师 · ")}{item.with.join(t(", ","、")).replace("(University of Oxford)",t("(University of Oxford)","（牛津大学）"))}</p>
-                  )}
+                    {item.with && item.with.length > 0 && (
+                      <p class="supervision-with">{t("Co-supervised with ", "共同指导教师 · ")}{item.with.join(t(", ","、")).replace("(University of Oxford)",t("(University of Oxford)","（牛津大学）"))}</p>
+                    )}
 
-                  {item.outcome && <p class="supervision-outcome">{t(item.outcome,"期刊论文")}</p>}
-                </div>
-              </article>
-            </li>
-          ))}
+                    {paper && (
+                      <div class="supervision-outcome">
+                        <span class="outcome-label">
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/>
+                          </svg>
+                          {paper.category === "journal" ? t("Journal paper", "期刊论文") : t("Publication", "论文")}
+                        </span>
+                        <Paper publication={paper} highlightAuthor={item.name} />
+                      </div>
+                    )}
+                  </div>
+                </article>
+              </li>
+            );
+          })}
         </ol>
       </section>
     ))}

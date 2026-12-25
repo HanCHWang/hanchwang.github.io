@@ -196,7 +196,7 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon {opacity:0;transform:ro
 .pin-label svg {width:15px;height:15px;stroke-width:2}
 #news:has(button[aria-expanded=false]:not([hidden])) .older {display:none}
 .experience li {grid-template-columns:146px 1fr;padding:17px 0}
-.experience p,.research-pillar-card small,.publication-authors,.supervision-with,.supervision-outcome {font-size:14px;color:var(--muted)}
+.experience p,.research-pillar-card small,.publication-authors,.supervision-with {font-size:14px;color:var(--muted)}
 .more-pages {margin-top:20px}
 .publication-meta {font-size:14px;gap:3px 10px}
 .publication-meta a,.publication-note {font-weight:500;font-size:13px}
@@ -225,6 +225,15 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon {opacity:0;transform:ro
 .overview-number {font-size:26px;color:var(--ink)}
 .supervision-meta,.blog-meta {margin-bottom:7px}
 .supervision-project {margin:5px 0}
+.supervision-outcome {
+  margin-top:12px;padding:13px 16px;border-left:3px solid var(--link);border-radius:0 12px 12px 0;
+  background:color-mix(in srgb,var(--link) 6%,var(--page));break-inside:avoid;
+}
+.outcome-label {display:inline-flex;align-items:center;gap:6px;color:var(--link);font-size:13px;font-weight:600}
+.outcome-label svg {width:16px;height:16px}
+.supervision-outcome .paper {padding:4px 0 0;border:0}
+.supervision-outcome .author-self {color:var(--link);font-weight:700}
+.supervision-outcome .publication-meta {margin-top:5px;color:var(--ink)}
 .service-card {display:grid;grid-template-columns:4.5em 1fr;align-items:baseline}
 .service ul {margin:12px 0 0;padding-left:1.2em}
 .service li {padding:3px 0}
