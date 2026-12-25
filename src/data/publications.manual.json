@@ -13,14 +13,16 @@
       }
     },
     {
-      "id": "manual:safe-stable-filter-relaxed-compatibility-cblf",
+      "id": "doi:10.1016/j.automatica.2026.113312",
       "category": "journal",
       "title": "Safe and Stable Filter Design Using a Relaxed Compatibility Control Barrier-Lyapunov Condition",
       "authors": ["Han Wang", "Kostas Margellos", "Antonis Papachristodoulou"],
       "venue": "Automatica",
-      "year": "2026",
-      "note": "Accepted",
+      "year": "2027",
+      "volume": "196",
+      "pages": "113312",
       "links": {
+        "doi": "https://doi.org/10.1016/j.automatica.2026.113312",
         "arxiv": "https://arxiv.org/abs/2407.00414"
       }
     },
@@ -30,7 +32,7 @@
       "title": "Synthesis of Safety Certificates for Discrete-Time Uncertain Systems via Convex Optimization",
       "authors": ["Marta Fochesato", "Han Wang", "Antonis Papachristodoulou", "Paul Goulart"],
       "venue": "Automatica",
-      "year": "2026",
+      "year": "2025",
       "note": "Under review",
       "links": {
         "arxiv": "https://arxiv.org/abs/2505.08559"
@@ -42,7 +44,7 @@
       "title": "Model Predictive Control with Multiple Constraint Horizons",
       "authors": ["Allan Andre do Nascimento", "Han Wang", "Antonis Papachristodoulou", "Kostas Margellos"],
       "venue": "IEEE Transactions on Automatic Control",
-      "year": "2026",
+      "year": "2025",
       "note": "Under review",
       "links": {
         "arxiv": "https://arxiv.org/abs/2511.02114"
@@ -54,7 +56,7 @@
       "title": "On the Design of Rational Polynomial State Feedback Controllers",
       "authors": ["Matthew Newton", "Zuxun Xiong", "Han Wang", "Antonis Papachristodoulou"],
       "venue": "Automatica",
-      "year": "2026",
+      "year": "2025",
       "note": "Under review",
       "links": {
         "arxiv": "https://arxiv.org/abs/2511.18988"

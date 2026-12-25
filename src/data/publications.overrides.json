@@ -13,7 +13,10 @@
     "pages": "1676-1681"
   },
   "orcid:214806117": {
-    "pages": "6498-6503"
+    "pages": "6498-6503",
+    "links": {
+      "doi": "https://doi.org/10.1109/CDC57313.2025.11312522"
+    }
   },
   "doi:10.1016/j.automatica.2025.112393": {
     "volume": "179",
@@ -35,10 +38,17 @@
     "pages": "7104-7123"
   },
   "orcid:214806111": {
-    "pages": "1217-1229"
+    "pages": "1217-1229",
+    "links": {
+      "url": "https://proceedings.mlr.press/v283/miao25a.html"
+    },
+    "volume": "283"
   },
   "orcid:214806121": {
-    "pages": "2623-2629"
+    "pages": "2623-2629",
+    "links": {
+      "doi": "https://doi.org/10.23919/ECC65951.2025.11187291"
+    }
   },
   "doi:10.23919/ccc64809.2025.11179777": {
     "pages": "1598-1603"
@@ -55,7 +65,12 @@
     "pages": "4761-4771"
   },
   "doi:10.1007/978-3-031-38659-6_7": {
-    "pages": "207-234"
+    "pages": "207-234",
+    "authors": [
+      "Han Wang",
+      "Kostas Margellos",
+      "Antonis Papachristodoulou"
+    ]
   },
   "doi:10.1016/j.ifacol.2023.10.1876": {
     "volume": "56",
@@ -71,5 +86,15 @@
   },
   "doi:10.23919/acc.2019.8814369": {
     "pages": "2696-2701"
+  },
+  "orcid:214806125": {
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2511.02398"
+    }
+  },
+  "orcid:214806113": {
+    "links": {
+      "pdf": "https://openreview.net/pdf/3ce6864b8db75bfbd410879da8c1f3c98c92405d.pdf"
+    }
   }
 }

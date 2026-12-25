@@ -25,7 +25,7 @@ function formatVenue(publication: Publication) {
     publication.venue,
     publication.publisher,
     volumeIssue,
-    publication.pages ? `pp. ${publication.pages}` : "",
+    publication.pages && (/^\d{6}$/.test(publication.pages) ? `Art. ${publication.pages}` : `pp. ${publication.pages}`),
     publication.year,
   ]);
 }
