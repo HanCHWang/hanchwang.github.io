@@ -1,0 +1,26 @@
+---
+import { locale } from "../i18n";
+interface Props {
+  media: { type: string; src: string; second?: string; poster?: string; caption: string; captionZh: string };
+  priority?: boolean;
+}
+const { media, priority } = Astro.props;
+const { t } = locale(Astro.url);
+const caption = t(media.caption, media.captionZh);
+---
+<figure class="study-figure">
+  {media.type === "video" ? (
+    <video controls playsinline muted preload="none" poster={media.poster} src={media.src}
+      aria-label={t("Robot arm reaching into a shelf", "机械臂伸入置物架的演示视频")}></video>
+  ) : (
+    <div class="study-images">
+      {[media.src, media.second].map((src, index) => src && (
+        <a href={src} target="_blank" rel="noopener" title={t("Open full-size figure", "查看原图")}>
+          <img src={src} loading={priority ? "eager" : "lazy"}
+            alt={media.second ? (index ? t("Control effort contours", "控制输入等高线") : t("Invariant set and obstacle", "不变集与障碍物")) : caption} />
+        </a>
+      ))}
+    </div>
+  )}
+  <figcaption>{caption}</figcaption>
+</figure>

@@ -7,68 +7,63 @@
       "summary": "Safety verification and control design for dynamical systems.",
       "media": {
         "type": "image",
-        "src": "/research/safe-control.jpg"
+        "src": "/research/safe-control.jpg",
+        "caption": "The first three predicted states lie in the green set. Steps four to six can leave it while remaining inside the larger blue set.",
+        "captionZh": "沿黑线看，前三个预测状态都在绿色区域内。第 4 至 6 步可以离开绿色区域，但仍须留在更大的蓝色区域内。"
       },
       "sections": [
         {
-          "title": "CBF Design",
-          "description": "A central theme of my research is the computational design of control barrier functions for safety-critical control. Although CBFs offer an elegant certificate for forward invariance, designing both the barrier certificate and the controller is generally nonconvex, especially in the presence of input constraints, higher or mixed relative degrees, and model uncertainty. My work develops convex optimization-based methods to overcome this difficulty. I have proposed tractable co-design frameworks for jointly synthesizing CBFs and state-feedback controllers for linear systems with input constraints, extended these ideas to mixed-relative-degree safety constraints, and developed convex and sum-of-squares-based approaches for safety verification and certificate synthesis in uncertain and discrete-time systems. Together, these contributions aim to make CBF design less ad hoc and more systematic, scalable, and certifiable for autonomous systems.",
-          "publications": [
-            {
-              "title": "Convex Co-Design of Control Barrier Functions and State Feedback Controllers for Linear Systems With Input Constraints",
-              "href": "https://doi.org/10.1109/TAC.2025.3638061"
-            },
-            {
-              "title": "Convex Co-Design of Mixed-Relative Degree Control Barrier Functions and Feedback Controllers for Linear Systems",
-              "href": "https://doi.org/10.1109/CDC56724.2024.10886664"
-            },
-            {
-              "title": "Safety Verification and Controller Synthesis for Systems with Input Constraints",
-              "href": "https://doi.org/10.1016/j.ifacol.2023.10.1876"
-            },
-            {
-              "title": "Assessing Safety for Control Systems Using Sum-of-Squares Programming",
-              "href": "https://doi.org/10.1007/978-3-031-38659-6_7"
-            },
-            {
-              "title": "Synthesis of Safety Certificates for Discrete-Time Uncertain Systems via Convex Optimization",
-              "href": "/publications"
-            }
+          "id": "co-design",
+          "title": "Designing the safe set and feedback law together",
+          "titleZh": "联合设计安全集与反馈控制律",
+          "description": "A robot moving towards an obstacle may already be too close to brake. Its safe operating region depends on velocity and actuator limits as well as position. For linear systems, we formulate a convex program that finds both a control barrier function (CBF) and a feedback law that keeps the system inside its certified region. We also study constraints that respond to the input after different numbers of derivatives.",
+          "descriptionZh": "机器人还没碰到障碍物，就可能已经来不及刹车。安全范围取决于位置、速度和执行器的能力。针对线性系统，我们通过凸优化同时设计控制障碍函数（CBF）与反馈控制律，使系统从给定区域出发后始终留在其中。我们还研究了混合相对阶约束，即不同约束需要求导不同次数，控制输入才会显式出现。",
+          "paperIds": [
+            "doi:10.1109/tac.2025.3638061",
+            "doi:10.1109/cdc56724.2024.10886664"
           ],
-          "titleZh": "控制障碍函数设计",
-          "descriptionZh": "控制障碍函数（CBF）可以用来证明安全集的前向不变性。但如果需要同时设计障碍函数和控制器，问题通常是非凸的。输入约束、高相对阶或混合相对阶约束以及模型不确定性，都会增加求解难度。针对带输入约束的线性系统，我提出了联合设计 CBF 和状态反馈控制器的凸优化方法，并将其推广到混合相对阶安全约束。我还利用凸优化与平方和规划，为不确定系统和离散时间系统构造安全证书并验证安全性。"
+          "media": {
+            "type": "image",
+            "src": "/research/omni_invariant_local.png",
+            "second": "/research/omni_local_uvalue.png",
+            "caption": "Two views of the same omnidirectional robot at fixed velocity. The yellow invariant region contains the black initial set and avoids the blue obstacle. The contours show squared control effort, bounded by 4 throughout the certified region.",
+            "captionZh": "固定全向机器人的速度后，黄色不变区域包含黑色初始集，并与蓝色障碍物分离。另一幅图用等高线表示控制输入的范数平方，在整个认证区域内，该值不超过 4。"
+          }
         },
         {
-          "title": "Compatibility of Safety and Optimality",
-          "description": "My work on predictive control develops less conservative and more flexible ways to enforce safety constraints in receding-horizon control. A key idea is the constraint horizon: instead of imposing all constraints over the full prediction horizon, safety and performance requirements can be assigned to different horizons, improving feasibility while maintaining rigorous constraint satisfaction. I extended this perspective to multiple constraint horizons and explored its connection with control barrier functions through predictive control barrier functions, which combine the planning capability of MPC with the certificate-based safety guarantees of CBFs. I have also studied safe and stable filter design via relaxed compatibility conditions between barrier and Lyapunov functions, and data-enabled predictive control for nonlinear systems using Koopman bilinear realizations. These contributions aim to make predictive control more scalable, less conservative, and more compatible with modern learning-based autonomy.",
-          "publications": [
-            {
-              "title": "Constraint Horizon in Model Predictive Control",
-              "href": "https://doi.org/10.1109/LCSYS.2025.3580355"
-            },
-            {
-              "title": "Model Predictive Control with Multiple Constraint Horizons",
-              "href": "/publications"
-            },
-            {
-              "title": "Safe and Stable Filter Design Using a Relaxed Compatibility Control Barrier-Lyapunov Condition",
-              "href": "https://arxiv.org/abs/2407.00414"
-            },
-            {
-              "title": "Predictive Control Barrier Functions: Bridging Model Predictive Control and Control Barrier Functions",
-              "href": "/publications"
-            },
-            {
-              "title": "Data-Enabled Predictive Control for Nonlinear Systems Based on a Koopman Bilinear Realization",
-              "href": "/publications"
-            },
-            {
-              "title": "Distributed safe control design and probabilistic safety verification for multi-agent systems",
-              "href": "https://doi.org/10.1016/j.automatica.2025.112393"
-            }
-          ],
-          "titleZh": "安全性与最优性的相容性",
-          "descriptionZh": "在模型预测控制（MPC）中，是否需要在整个预测时域内施加所有约束？我的研究引入了约束时域，允许安全与性能约束在不同的时域内生效，以改善优化问题的可行性并保证约束得到满足。我进一步研究了多约束时域，并利用预测控制障碍函数将 MPC 的规划能力与 CBF 的安全保证结合起来。相关工作还包括利用障碍函数与李雅普诺夫函数的松弛相容条件设计安全稳定滤波器，以及基于 Koopman 双线性实现的非线性系统数据驱动预测控制。"
+          "id": "horizons",
+          "title": "Planning with multiple constraint horizons",
+          "titleZh": "多约束时域的模型预测控制",
+          "description": "Model predictive control (MPC) plans a sequence of inputs, applies the first one and solves the problem again. Shortening the horizon of a tight constraint gives the planner more options today. The challenge is to ensure that a feasible plan still exists at the next sampling instant. We study conditions for this recursive feasibility and use predictive barrier functions to connect planning with safety filters.",
+          "descriptionZh": "模型预测控制（MPC）每次规划一串输入，只执行第一步，再根据新状态重新求解。缩短严格约束的作用时域，可以增加当前规划的选择。难点在于，执行第一步后，新的优化问题是否还有解？我们研究这种递归可行性成立的条件，并用预测控制障碍函数将多步规划与安全滤波联系起来。",
+          "paperIds": [
+            "manual:mpc-multiple-constraint-horizons",
+            "doi:10.1109/lcsys.2025.3580355",
+            "orcid:214806121"
+          ]
+        },
+        {
+          "id": "certificates",
+          "title": "Safety certificates under uncertainty",
+          "titleZh": "不确定性下的安全证书",
+          "description": "In discrete time, a system can jump across a boundary in a single update. We use convex optimization and sum-of-squares methods to check where the next state can land under uncertainty. For interacting agents, we also study how to design local controllers and quantify the risk of unsafe behaviour from samples.",
+          "descriptionZh": "离散时间系统可能一步就越过安全边界。我们利用凸优化和平方和规划，检查模型存在不确定性时，下一步状态可能落在哪些区域。对于相互影响的多个智能体，我们还研究如何分布式地设计控制器，并用样本评估违反安全约束的风险。",
+          "paperIds": [
+            "manual:safety-certificates-discrete-time-uncertain-systems",
+            "doi:10.1016/j.automatica.2025.112393",
+            "doi:10.1016/j.ifacol.2023.10.1876",
+            "doi:10.1007/978-3-031-38659-6_7"
+          ]
+        },
+        {
+          "id": "filters",
+          "title": "Staying safe while approaching a goal",
+          "titleZh": "避障的同时如何到达目标",
+          "description": "Near an obstacle, the action that most rapidly decreases a Lyapunov function may violate a barrier constraint. We study when the two conditions can be relaxed in a compatible way, so a filter can modify a nominal controller while preserving safety and stability.",
+          "descriptionZh": "靠近障碍物时，让李雅普诺夫函数下降最快的动作可能违反安全约束。我们研究障碍函数与李雅普诺夫函数之间的松弛相容条件，据此设计滤波器，修正原控制器给出的动作，兼顾安全性与稳定性。",
+          "paperIds": [
+            "doi:10.1016/j.automatica.2026.113312"
+          ]
         }
       ],
       "topics": [
@@ -82,7 +77,12 @@
         "控制障碍函数",
         "安全性验证",
         "约束控制"
-      ]
+      ],
+      "question": "How far ahead should a controller enforce each constraint?",
+      "questionZh": "每条约束都要持续到预测末端吗？",
+      "feature": "A robot may need to stay inside a narrow corridor now and have room to manoeuvre later. We give each constraint its own horizon and study when the controller can keep finding feasible plans as it moves.",
+      "featureZh": "机器人穿过狭窄通道后，就能进入开阔区域。我们让不同约束在不同的预测步数内生效，并研究机器人每前进一步后，能否继续找到可行的路径。",
+      "featuredSection": "horizons"
     },
     {
       "id": "certified-learning",
@@ -91,44 +91,58 @@
       "summary": "Ensuring hard constraints in machine learning models.",
       "media": {
         "type": "image",
-        "src": "/research/koopman.jpg"
+        "src": "/research/koopman.jpg",
+        "caption": "The encoder lifts the state into new coordinates. Red brackets mark the free parameters in the structured dynamics. The bottom panel shows how the model predicts a trajectory.",
+        "captionZh": "编码器把状态映射到新坐标。右上角红色括号标出动力学矩阵中可学习的参数，下方展示模型如何预测轨迹。"
       },
       "sections": [
         {
-          "title": "Learning with Projection Layers",
-          "description": "A first line of my work develops neural controllers with embedded optimization layers that enforce safety constraints during learning and deployment. In Opt-ODENet, we integrate differentiable quadratic programming layers with Neural ODE controllers, so that control barrier function constraints can be imposed as hard requirements while the controller is trained end-to-end. Stability is promoted through control Lyapunov function conditions in the learning objective, while safety is enforced by the projection layer in real time. This provides a way to combine the expressive power of neural controllers with certificate-based safety mechanisms.",
-          "publications": [
-            {
-              "title": "Opt-ODENet: Neural ODE Controller Design with Differentiable Optimization Layers for Safety and Stability",
-              "href": "/publications"
-            }
-          ],
-          "titleZh": "带投影层的学习",
-          "descriptionZh": "如何让神经控制器在训练和部署时都满足安全约束？在 Opt-ODENet 中，我们将可微二次规划层嵌入神经常微分方程控制器，在端到端训练中将控制障碍函数条件作为硬约束。训练目标中的控制李雅普诺夫函数条件用于促进闭环稳定性，投影层则实时修正控制输入以保证安全。"
+          "id": "koopman",
+          "title": "Controllable Koopman representations",
+          "titleZh": "可控的 Koopman 表示",
+          "description": "We learn a lifting map in which a nonlinear system admits an approximately linear description. A controllable canonical form and an invertible transformation preserve controllability throughout training. This guarantee applies to the learned model. How well it represents the plant is a separate question, tested through prediction.",
+          "descriptionZh": "我们学习一组新坐标，使非线性系统在其中可以用近似线性模型描述。通过可控规范形和可逆变换，我们让模型在整个训练过程中保持可控。这个保证针对学到的模型。它在多大程度上刻画了真实系统，则需要通过轨迹预测来检验。",
+          "paperIds": [
+            "orcid:214806113",
+            "orcid:214806117"
+          ]
         },
         {
-          "title": "Learning with Certified Parameterizations",
-          "description": "A second line of my work focuses on building structural guarantees directly into the learning architecture. In learning Koopman representations with controllability guarantees, the goal is not only to fit a predictive latent model, but also to ensure that the learned representation preserves a key control-theoretic property: controllability. By parameterizing the Koopman surrogate in controllability-preserving canonical forms, the learned model becomes compatible with downstream control design methods such as MPC. This approach shifts certification from post-hoc verification to by-construction learning.",
-          "publications": [
-            {
-              "title": "Learning Koopman Representations with Controllability Guarantees",
-              "href": "/publications"
-            }
+          "id": "policy-learning",
+          "title": "Learning feedback from closed-loop data",
+          "titleZh": "从闭环数据中学习反馈控制律",
+          "description": "How can we improve a controller while it is running? We use a primal-dual algorithm to update feedback policies from data for problems expressed as semidefinite programs. We compare two ways of using the data, either directly in the optimization or indirectly through an estimated model, on linear quadratic regulation and robust control problems.",
+          "descriptionZh": "控制器运行时，如何用新采集的数据改进反馈策略？针对能够写成半定规划的控制问题，我们提出原始－对偶算法，在线更新反馈策略。在线性二次调节和鲁棒控制问题中，我们比较了两条路径，一条直接将数据用于优化，另一条先估计模型，再更新控制器。",
+          "paperIds": [
+            "manual:data-enabled-primal-dual-adaptive-control"
           ],
-          "titleZh": "具备理论保证的参数化方法",
-          "descriptionZh": "学习 Koopman 表示时，我们既要准确预测潜在空间中的动力学，也要保证模型的可控性。为此，我们采用保持可控性的规范形对 Koopman 近似模型进行参数化。这样，学到的模型从结构上就具备可控性，便于进一步设计模型预测控制器。"
+          "media": {
+            "type": "image",
+            "src": "/research/safe_trajectory.png",
+            "caption": "From the same black starting point, the dashed LQR trajectory leaves the box. The solid trajectory stays inside in this simulation. A single run cannot establish invariance under noise.",
+            "captionZh": "从同一个黑点出发，虚线所示的 LQR 轨迹越过黑色边框，实线所示的学习控制轨迹在本次仿真中始终留在框内。单次仿真无法证明噪声下的不变性。"
+          }
         },
         {
-          "title": "Learning with Neural Certificates and Verification",
-          "description": "A third line of my work studies how neural networks can be trained together with formal certificates of stability and optimality. In learning neural controllers with input-output dissipativity, we use neural storage functions and supply rate functions to certify closed-loop behavior. Since dissipativity generalizes Lyapunov stability and connects naturally to optimal control, this framework allows neural controllers to inherit both stability guarantees and performance-oriented optimality properties. This direction aims to make neural control not only expressive, but also verifiable and certifiable.",
-          "publications": [
-            {
-              "title": "Learning Neural Controllers with Optimality and Stability Guarantees Using Input-Output Dissipativity",
-              "href": "/publications"
-            }
-          ],
-          "titleZh": "神经网络证书与验证",
-          "descriptionZh": "我们研究如何同时训练神经控制器和用于验证稳定性、最优性的证书。在基于输入输出耗散性的工作中，我们用神经网络表示储能函数与供给率函数，并用它们验证闭环性质。耗散性理论推广了李雅普诺夫稳定性理论，也与最优控制密切相关，因此可以在同一框架下研究神经控制器的稳定性与最优性。"
+          "id": "projection",
+          "title": "Projecting neural control inputs onto safe actions",
+          "titleZh": "将神经控制器的输出投影到安全动作集",
+          "description": "In Opt-ODENet, a neural ordinary differential equation proposes a control action. A differentiable quadratic program projects it onto actions that satisfy a barrier condition. We train through this layer and use a Lyapunov condition in the loss to encourage convergence to the goal.",
+          "descriptionZh": "在 Opt-ODENet 中，神经常微分方程先给出候选动作。可微二次规划层将它投影到满足障碍函数条件的动作集上。训练时，梯度可以穿过投影层，同时损失函数中的李雅普诺夫条件鼓励系统向目标收敛。",
+          "paperIds": [
+            "orcid:214806111"
+          ]
+        },
+        {
+          "id": "dissipativity",
+          "title": "Learning certificates for neural controllers",
+          "titleZh": "为神经控制器学习稳定性与最优性证书",
+          "description": "Dissipativity relates changes in stored energy to quantities measured at the input and output. We learn a storage function and a supply rate alongside the neural controller. Their relationship lets us ask both whether the closed loop is stable and which cost the controller minimizes.",
+          "descriptionZh": "耗散性把系统内部储能的变化与输入输出联系起来。我们在训练神经控制器的同时学习储能函数和供给率函数，再利用它们之间的关系分析两个问题：闭环系统是否稳定？这个控制器在什么代价函数下是最优的？",
+          "paperIds": [
+            "orcid:214806114",
+            "arxiv:2312.08293"
+          ]
         }
       ],
       "topics": [
@@ -142,7 +156,12 @@
         "神经网络控制",
         "Koopman 学习",
         "耗散性"
-      ]
+      ],
+      "question": "Can we learn a model that we can also control?",
+      "questionZh": "预测准确的模型，一定可控吗？",
+      "feature": "A model can predict training trajectories accurately yet give a controller no way to steer some of its states. We build controllability into the structure of a learned Koopman model, then train it to predict how the system responds to inputs.",
+      "featureZh": "模型即使能准确复现训练轨迹，也可能有些状态无法通过输入调节。我们先用结构设计保证学到的 Koopman 模型可控，再用数据训练它预测系统对输入的响应。",
+      "featuredSection": "koopman"
     },
     {
       "id": "practical-autonomy",
@@ -152,46 +171,40 @@
       "media": {
         "type": "video",
         "src": "/research/cbf.mp4",
-        "poster": "/research/cbf-poster.jpg"
+        "poster": "/research/cbf-poster.jpg",
+        "caption": "Watch the elbow and wrist as the gripper approaches the shelf. The inset shows the physical setup alongside the simulation.",
+        "captionZh": "当夹爪靠近置物架时，留意肘部和腕部如何移动。左上角为实物画面，主画面为仿真。"
       },
       "sections": [
         {
-          "title": "Robotics",
-          "description": "My work on robotics studies how safety-critical control methods can be integrated into autonomous decision-making and motion planning. This includes online construction of control barrier functions for manipulator safety, safety-aware optimal control for inspection robots operating in constrained and hazardous environments such as nuclear power plants, and LLM-based hierarchical robotic planning with closed-loop self-correction. Across these works, the goal is to move safety beyond offline verification and embed it into the full autonomy stack, from high-level task planning to low-level motion control.",
-          "publications": [
-            {
-              "title": "Online Control Barrier Function Construction for Safety-Critical Motion Control of Manipulators",
-              "href": "https://doi.org/10.1109/TSMC.2024.3387434"
-            },
-            {
-              "title": "Safety-Aware Optimal Control for Motion Planning of Inspection Robots in Nuclear Power Plants Using Backward Receding SCA",
-              "href": "https://doi.org/10.23919/CCC64809.2025.11179777"
-            },
-            {
-              "title": "HiCRISP: An LLM-Based Hierarchical Closed-Loop Robotic Intelligent Self-Correction Planner",
-              "href": "https://doi.org/10.1109/CAC63892.2024.10865457"
-            }
-          ],
-          "titleZh": "机器人",
-          "descriptionZh": "我研究如何把安全关键控制融入机器人的决策和运动规划。相关工作涵盖为机械臂在线构造控制障碍函数、为核电站等高风险受限环境中的巡检机器人设计考虑安全约束的最优控制方法，以及利用大语言模型进行具备闭环自纠错能力的分层规划。我们的目标是让从高层任务规划到底层运动控制的每个环节都考虑安全性。"
+          "id": "robotics",
+          "title": "From task planning to safe arm motion",
+          "titleZh": "从任务规划到机械臂避障",
+          "description": "A high-level planner might tell a robot to retrieve an object. The motion controller must turn that instruction into a safe sequence of joint movements. We construct barrier functions online for manipulators and study motion planning for inspection robots in confined environments. At the task level, we use execution feedback to correct plans generated by language models.",
+          "descriptionZh": "高层规划器给出“取出物体”的指令后，运动控制器需要把它变成一系列安全的关节动作。我们为机械臂在线构造障碍函数，也研究核电站等受限环境中巡检机器人的运动规划。在任务层面，我们利用执行反馈，修正大语言模型生成的计划。",
+          "paperIds": [
+            "doi:10.1109/tsmc.2024.3387434",
+            "doi:10.23919/ccc64809.2025.11179777",
+            "doi:10.1109/cac63892.2024.10865457"
+          ]
         },
         {
-          "title": "Power Systems",
-          "description": "My work on power systems explores how learning-based controllers can improve stability and robustness in large-scale energy networks. In particular, I study model-free power system stability enhancement using dissipativity-based neural control, where neural controllers are trained with system-theoretic certificates rather than purely empirical objectives. This direction connects learning, dissipativity theory, and safety-critical control, with the aim of developing adaptive controllers that can enhance grid stability while retaining certifiable closed-loop behavior.",
-          "publications": [
-            {
-              "title": "Model-Free Power System Stability Enhancement with Dissipativity-Based Neural Control",
-              "href": "/publications"
-            }
-          ],
-          "titleZh": "电力系统",
-          "descriptionZh": "我研究如何通过学习控制提高大规模电网的稳定性和鲁棒性。在基于耗散性神经控制的无模型方法中，我们将系统理论中的稳定性证书引入控制器训练，使控制器在适应电网运行变化的同时，保留可验证的闭环稳定性保证。"
+          "id": "grid",
+          "title": "Stabilizing power systems from data",
+          "titleZh": "从运行数据中学习电网稳定控制",
+          "description": "When a disturbance spreads across a grid, a controller must damp oscillations across interconnected components. We use input-output data to train neural controllers together with dissipativity certificates. This gives us a way to assess closed-loop stability without identifying a detailed model of every component.",
+          "descriptionZh": "电网受到扰动后，各部分的动态相互影响，局部振荡可能传到其他区域。我们利用输入输出数据训练神经控制器，同时学习耗散性证书。这样，即使没有逐一辨识各个部件的详细模型，也能分析闭环系统的稳定性。",
+          "paperIds": [
+            "doi:10.1016/j.epsr.2026.113518"
+          ]
         },
         {
-          "title": "Large-Scale Scientific Infrastructure",
-          "description": "In collaboration with Diamond Light Source, I studied electron beam stabilization for next-generation synchrotron operation, where fast orbit feedback must coordinate hundreds of sensors and actuators under bandwidth and actuator limitations. The proposed mid-ranging control method redesigns internal-model-based actuator coordination for systems with zero direct-current-gain actuators, derives closed-loop stability conditions, and validates the method on the Diamond-II beam stabilization problem. This work reflects a broader goal of bringing rigorous control design to high-performance autonomous infrastructure, where safety, reliability, and implementability are all essential.",
-          "titleZh": "大型科研基础设施",
-          "descriptionZh": "在与英国钻石光源（Diamond Light Source）的合作中，我研究了下一代同步辐射光源的电子束稳定控制。快速轨道反馈系统需要在带宽和执行器受限的条件下协调数百个传感器与执行器。针对直流增益为零的执行器，我们重新设计了基于内模的执行器协调策略，推导了闭环稳定性条件，并在 Diamond-II 电子束稳定控制问题上验证了这一中程控制方法。"
+          "id": "diamond",
+          "title": "Keeping the electron beam steady at Diamond-II",
+          "titleZh": "稳定 Diamond-II 的电子束轨道",
+          "description": "At Diamond Light Source, hundreds of sensors and actuators work together to keep an electron beam on its reference orbit. An actuator with zero DC gain can correct fast deviations but cannot sustain a constant offset. We redesigned the internal-model-based mid-ranging controller to share the correction across actuators, derived closed-loop stability conditions and evaluated the design for Diamond-II.",
+          "descriptionZh": "在英国钻石光源，快速轨道反馈系统需要协调数百个传感器与执行器，将电子束稳定在参考轨道上。直流增益为零的执行器可以响应快速变化，却无法持续补偿恒定偏差。我们重新设计了基于内模的中程控制策略，让不同执行器分担校正任务，推导出闭环稳定性条件，并在 Diamond-II 的轨道反馈问题上验证了该方法。",
+          "paperIds": []
         }
       ],
       "topics": [
@@ -205,7 +218,12 @@
         "机器人",
         "自适应控制",
         "电力系统"
-      ]
+      ],
+      "question": "How does a robot reach into a crowded shelf?",
+      "questionZh": "机械臂怎样伸进狭窄的置物架？",
+      "feature": "A gripper can reach its target while an elbow clips the shelf. We study how to update safety constraints as the arm moves, so that the controller can account for the clearance of the whole arm.",
+      "featureZh": "夹爪能到达目标，肘部却可能先碰到隔板。我们研究如何根据机械臂的实时姿态更新安全约束，让控制器在接近目标时也能考虑各段连杆与障碍物的距离。",
+      "featuredSection": "robotics"
     }
   ]
 }
