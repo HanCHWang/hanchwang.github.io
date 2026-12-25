@@ -1,9 +1,11 @@
 ---
 import LinkArrow from "./LinkArrow.astro";
 import { locale } from "../i18n";
+import { bibtex, summaryFor } from "../data/citation";
+import { sharedFirst } from "../data/publications";
 import type { Publication } from "../data/publications";
 import config from "../data/publications.config.json";
-const { t } = locale(Astro.url);
+const { t, path } = locale(Astro.url);
 
 interface Props { publication: Publication; highlightAuthor?: string }
 const { publication, highlightAuthor = config.profileName } = Astro.props;
@@ -45,8 +47,11 @@ function getLinks(publication: Publication) {
 }
 
 const links = getLinks(publication);
+const summary = summaryFor(publication.id);
+const equal = sharedFirst.has(publication.id);
+const tools = path === "/publications/";
 const venue = formatVenue(publication);
-const notes: Record<string,string> = { "Accepted":"已接收", "Under review":"在审", "DPhil thesis":"博士学位论文" };
+const notes: Record<string,string> = { "In preparation":"准备中", "Accepted":"已接收", "Under review":"在审", "DPhil thesis":"博士学位论文" };
 ---
 <article class="paper">
   <h3 lang="en">
@@ -55,8 +60,9 @@ const notes: Record<string,string> = { "Accepted":"已接收", "Under review":"�
   {publication.authors?.length && (
     <p class="publication-authors">
       {publication.authors.map((author, index) => (
-        <>{index > 0 && ", "}<span class:list={{ "author-self": author.toLowerCase() === highlightAuthor.toLowerCase() }}>{author}</span></>
+        <>{index > 0 && ", "}<span class:list={{ "author-self": author.toLowerCase() === highlightAuthor.toLowerCase() }}>{author}{equal && index < 2 && <sup>*</sup>}</span></>
       ))}
+    {equal && <small> · * {t("Equal contribution","共同一作")}</small>}
     </p>
   )}
   <div class="publication-meta">
@@ -64,4 +70,15 @@ const notes: Record<string,string> = { "Accepted":"已接收", "Under review":"�
     {publication.note && <span class="publication-note">{t(publication.note,notes[publication.note] ?? publication.note)}</span>}
     {links.map(link => <a href={link.href} target="_blank" rel="noreferrer">{link.label}<LinkArrow /></a>)}
   </div>
+  {tools && <div class="paper-tools">
+    {summary && <details><summary>{t("Abstract summary","研究简述")}</summary>
+      <p>{t(summary.en,summary.zh)}</p>
+    </details>}
+    <details><summary>BibTeX</summary>
+      <div><pre>{bibtex(publication)}</pre>
+        <button type="button" data-bib>{t("Copy BibTeX","复制 BibTeX")}</button>
+        <span role="status"></span>
+      </div>
+    </details>
+  </div>}
 </article>

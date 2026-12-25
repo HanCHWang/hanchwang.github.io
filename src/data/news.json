@@ -12,6 +12,12 @@
       "zh": "我担任 L4DC 2027 的领域主席（Area Chair）。"
     },
     {
+      "date": "2026-12",
+      "text": "Automatica has accepted our paper on convex synthesis of safety certificates for discrete-time uncertain systems.",
+      "zh": "我们利用凸优化为离散时间不确定系统构造安全证书的论文已获 Automatica 接收。",
+      "paperId": "manual:safety-certificates-discrete-time-uncertain-systems"
+    },
+    {
       "date": "2026-06",
       "text": "I will serve as an Associate Editor for the 2027 European Control Conference.",
       "zh": "我将担任 2027 年欧洲控制会议（ECC）的副编辑。"
@@ -19,7 +25,8 @@
     {
       "date": "2026-06",
       "text": "Our paper \"Safe and Stable Filter Design Using a Relaxed Compatibility Control Barrier-Lyapunov Condition\" was accepted by Automatica.",
-      "zh": "我们的论文《基于控制障碍函数与李雅普诺夫函数松弛相容条件的安全稳定滤波器设计》获 Automatica 接收。"
+      "zh": "我们的论文《基于控制障碍函数与李雅普诺夫函数松弛相容条件的安全稳定滤波器设计》获 Automatica 接收。",
+      "paperId": "doi:10.1016/j.automatica.2026.113312"
     },
     {
       "date": "2026-05",
@@ -28,33 +35,39 @@
     },
     {
       "date": "2026-05",
-      "text": "One paper was accepted by Automatica.",
-      "zh": "我们的一篇论文获 Automatica 接收。"
+      "text": "Automatica accepted our work on neural controller design using input-output dissipativity.",
+      "zh": "我们关于利用输入输出耗散性设计神经控制器的论文获 Automatica 接收。",
+      "paperId": "orcid:214806114"
     },
     {
       "date": "2026-04",
       "text": "Our paper on convex co-design of control barrier functions and state feedback controllers appeared in IEEE Transactions on Automatic Control.",
-      "zh": "我们关于控制障碍函数与状态反馈控制器凸协同设计的论文发表于 IEEE Transactions on Automatic Control。"
+      "zh": "我们关于控制障碍函数与状态反馈控制器凸协同设计的论文发表于 IEEE Transactions on Automatic Control。",
+      "paperId": "doi:10.1109/tac.2025.3638061"
     },
     {
       "date": "2026-03",
-      "text": "One paper was accepted by ICLR 2026.",
-      "zh": "我们的一篇论文获 ICLR 2026 接收。"
+      "text": "ICLR 2026 accepted our paper on learning controllable Koopman representations.",
+      "zh": "我们关于学习可控 Koopman 表示的论文获 ICLR 2026 接收。",
+      "paperId": "orcid:214806113"
     },
     {
       "date": "2026",
       "text": "Our work on spatially informed Gaussian process UCB for decentralized coverage control appeared at the European Control Conference.",
-      "zh": "我们在欧洲控制会议上发表了利用空间信息和高斯过程置信上界实现分布式覆盖控制的工作。"
+      "zh": "我们在欧洲控制会议上发表了利用空间信息和高斯过程置信上界实现分布式覆盖控制的工作。",
+      "paperId": "orcid:214806125"
     },
     {
       "date": "2025",
       "text": "Our paper on distributed safe control design and probabilistic safety verification for multi-agent systems appeared in Automatica.",
-      "zh": "我们关于多智能体系统分布式安全控制设计与概率安全验证的论文发表于 Automatica。"
+      "zh": "我们关于多智能体系统分布式安全控制设计与概率安全验证的论文发表于 Automatica。",
+      "paperId": "doi:10.1016/j.automatica.2025.112393"
     },
     {
       "date": "2025",
       "text": "Our paper on constraint horizons in model predictive control appeared in IEEE Control Systems Letters.",
-      "zh": "我们关于模型预测控制中约束时域的论文发表于 IEEE Control Systems Letters。"
+      "zh": "我们关于模型预测控制中约束时域的论文发表于 IEEE Control Systems Letters。",
+      "paperId": "doi:10.1109/lcsys.2025.3580355"
     }
   ]
 }

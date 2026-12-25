@@ -1,8 +1,19 @@
 ---
 import { locale } from "../i18n";
 import news from "../data/news.json";
-const { t, lang } = locale(Astro.url);
-const items: { date: string; text: string; zh?: string; pinned?: boolean }[] = news.items;
+import { publications } from "../data/publications";
+import LinkArrow from "./LinkArrow.astro";
+const { t, lang, page } = locale(Astro.url);
+const items: { date: string; text: string; zh?: string; pinned?: boolean; paperId?: string }[] = news.items;
+function source(item: typeof items[number]) {
+  if (item.paperId) {
+    const p = publications.find(p=>p.id===item.paperId);
+    if (!p) throw Error("Missing news paper " + item.paperId);
+    return {label:t("Paper","论文"),url:p.links?.doi || p.links?.arxiv || p.links?.pdf || p.links?.url,title:p.title};
+  }
+  if (item.text.includes("EuroGNC")) return {label:t("Talk","报告"),url:page("/talks/")};
+  if (item.text.includes("Area Chair") || item.text.includes("Associate Editor")) return {label:t("Service","学术服务"),url:page("/misc/")};
+}
 const pinned = items.filter(item => item.pinned);
 const regular = items.filter(item => !item.pinned);
 const previewCount = 5;
@@ -16,7 +27,9 @@ const highlight = /(L4DC 2027|上海交通大学自动化与感知学院|长聘�
     {regular.length > previewCount && <button class="text-link" aria-expanded="false" aria-controls="updates" hidden>{t("All news","全部动态")}</button>}
   </div>
   <ol class="updates" id="updates">
-    {[...pinned, ...regular].map((item, index) => (
+    {[...pinned, ...regular].map((item, index) => {
+      const link = source(item);
+      return (
       <li class:list={{ pinned: item.pinned, older: index >= pinned.length + previewCount }}>
         <div class="news-date">
           {item.pinned && (
@@ -28,10 +41,11 @@ const highlight = /(L4DC 2027|上海交通大学自动化与感知学院|长聘�
             </span>
           )}
           <time datetime={item.date}>{format(item.date)}</time>
+          {link && <a href={link.url} title={link.title} aria-label={link.title ? link.label + " · " + link.title : link.label}>{link.label}<LinkArrow /></a>}
         </div>
         <span>{t(item.text, item.zh ?? item.text).split(highlight).map((s,i) => i % 2 ? <strong>{s}</strong> : s)}</span>
       </li>
-    ))}
+    )})}
   </ol>
 </section>
 <script>

@@ -1,5 +1,6 @@
 ---
 import { locale } from "../i18n";
+import ResearchMap from "../components/ResearchMap.astro";
 import ResearchFigure from "../components/ResearchFigure.astro";
 import LinkArrow from "../components/LinkArrow.astro";
 import MainLayout from "../layouts/MainLayout.astro";
@@ -28,19 +29,19 @@ const researchJsonLd = {
   <section class="page-intro study-intro">
     <h1>{t("Research","研究方向")}</h1>
     <p class="intro">
-      {t("I study how to guarantee safety when controllers learn from data, and how to apply those guarantees to robots, power grids and scientific instruments.", "我的研究关注控制器从数据中学习时的安全性，以及如何将这些安全保证应用于机器人、电网和科研仪器。")}
+      {t("I study how to guarantee safety when controllers learn from data, and how to apply those guarantees to robots and scientific instruments.", "我的研究关注控制器从数据中学习时的安全性，以及如何将这些安全保证应用于机器人和科研仪器。")}
     </p>
   </section>
 
-  <nav class="study-nav study-index" aria-label={t("Research topics","研究方向")}>
-    {researchPillars.items.map(pillar => <a data-topic={pillar.id} href={`#${pillar.id}`}>{t(pillar.title,pillar.titleZh)}</a>)}
-  </nav>
+  <ResearchMap />
+  <p class="map-caption">{t("Control theory sets the safety constraints. Learning adapts the controller. Measurements from the physical system inform the next update.", "控制理论给出安全约束，学习算法调整控制策略，真实系统的测量结果又为下一次更新提供数据。")}</p>
   {researchPillars.items.map((pillar, i) => (
     <article id={pillar.id} class="study-feature" data-topic={pillar.id}>
       <h2><span aria-hidden="true">0{i + 1}</span><a href={page(`/research/${pillar.slug}/`)}>{t(pillar.title,pillar.titleZh)}</a></h2>
       <div>
         <h3>{t(pillar.question,pillar.questionZh)}</h3>
         <p class="intro">{t(pillar.feature,pillar.featureZh)}</p>
+        {i===1 && <a class="study-more data-track" href={page("/research/certified-learning/#policy-learning")}>{t("Data-driven control and online learning","数据驱动控制与在线学习")}</a>}
         <a class="study-more" href={page(`/research/${pillar.slug}/`)}>
           {t("Explore " + pillar.title, "深入了解" + pillar.titleZh)}<LinkArrow />
         </a>

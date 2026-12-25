@@ -54,7 +54,16 @@ for (const item of generated.items as Publication[]) {
   publicationsById.set(item.id, item);
 }
 
+const titleKey = (p: Publication) => p.title.toLowerCase().replace(/[^a-z0-9]/g, "");
 for (const item of manual.items as Publication[]) {
+  if (item.id === "manual:high-order-cdc26") {
+    const indexed = (generated.items as Publication[]).find(p => titleKey(p) === titleKey(item));
+    if (indexed) {
+      publicationsById.delete(indexed.id);
+      publicationsById.set(item.id, mergePublication(item, {...indexed, id:item.id}));
+      continue;
+    }
+  }
   const existing = publicationsById.get(item.id);
   publicationsById.set(item.id, existing ? mergePublication(existing, item) : item);
 }
@@ -74,3 +83,7 @@ export const publications = [...publicationsById.values()].sort((a, b) => {
   if (yearDiff !== 0) return yearDiff;
   return a.title.localeCompare(b.title);
 });
+
+export const sharedFirst = new Set([
+  "orcid:214806113", "doi:10.1109/lcsys.2025.3580355", "manual:mpc-multiple-constraint-horizons",
+]);

@@ -50,3 +50,15 @@ editing the generated file. Use the publication `id` as the key:
   }
 }
 ```
+
+## Research summaries and navigation
+
+The year bar is derived from publication years. Leave the year empty for an
+accepted item awaiting assignment to an issue and set its note to Accepted.
+The public list and CV share published work. Keep unpublished drafts that
+are only intended for the CV in the additional list in cv.ts.
+
+For each record, use its stable id in paper-notes.json with a short summary
+in en and zh and a topic of safe, learn, robots or grid. Add verified code
+repositories in links.code. The public page generates BibTeX on build.
+Filters can be shared with URLs such as /publications/?year=2026&type=conference.

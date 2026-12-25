@@ -4,6 +4,9 @@ const site = "https://hanchwang.github.io";
 
 const staticPages = [
   { path: "/", priority: "1.0" },
+  { path: "/join/", priority: "0.9" },
+  { path: "/talks/", priority: "0.7" },
+  { path: "/teaching/", priority: "0.7" },
   { path: "/research/", priority: "0.9" },
   { path: "/publications/", priority: "0.9" },
   { path: "/supervision/", priority: "0.7" },

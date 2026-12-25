@@ -4,7 +4,7 @@ import MainLayout from "../layouts/MainLayout.astro";
 import supervision from "../data/supervision.json";
 import Paper from "../components/Paper.astro";
 import { publications } from "../data/publications";
-const { t } = locale(Astro.url);
+const { t, page } = locale(Astro.url);
 const papers = new Map(publications.map(paper => [paper.id, paper]));
 
 const projects = supervision.groups.flatMap((group) => group.items);
@@ -22,6 +22,7 @@ const description =
       {t("I supervise master’s theses in safe learning, adaptive control, optimization and autonomy applications.",
         "我指导的硕士课题涵盖安全学习、自适应控制、优化方法及其在自主系统中的应用。")}
     </p>
+    <a class="study-more" href={page("/join/")}>{t("Interested in a project? Join us", "想参与研究？了解招生与合作")}</a>
   </section>
 
   <section class="supervision-overview" aria-label={t("Supervision overview", "指导概况")}>
@@ -31,7 +32,7 @@ const description =
     </div>
     <div>
       <span class="overview-number">{masterCount}</span>
-      <span class="overview-label">{t("master students", "硕士生")}</span>
+      <span class="overview-label">{t("master’s students", "硕士生")}</span>
     </div>
     <div>
       <span class="overview-number">{visitingCount}</span>
@@ -66,6 +67,7 @@ const description =
                       <p class="supervision-project">{project}</p>
                     )}
 
+                    <p class="project-question">{t(item.question,item.questionZh)}</p>
                     {item.with && item.with.length > 0 && (
                       <p class="supervision-with">{t("Co-supervised with ", "共同指导教师 · ")}{item.with.join(t(", ","、")).replace("(University of Oxford)",t("(University of Oxford)","（牛津大学）"))}</p>
                     )}

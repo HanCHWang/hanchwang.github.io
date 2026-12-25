@@ -3,6 +3,7 @@ import LinkArrow from "../components/LinkArrow.astro";
 import { locale } from "../i18n";
 import MainLayout from "../layouts/MainLayout.astro";
 import config from "../data/publications.config.json";
+import { summaryFor } from "../data/citation";
 import Paper from "../components/Paper.astro";
 import { categories, publications } from "../data/publications";
 const { t, page } = locale(Astro.url);
@@ -13,10 +14,11 @@ const groupedPublications = categories.map((category) => ({
   items: publications.filter((publication) => (publication.category || "other") === category.key),
 }));
 
+const years = [...new Set(publications.map(p=>p.year || "accepted"))].sort().reverse();
 const totalCount = publications.length;
 const description =
   "Publications by Han Wang on safety-critical control, control barrier functions, certified learning, predictive control, robotics, and autonomous systems.";
-const scholarlyArticles = publications.slice(0, 25).map((publication) => ({
+const scholarlyArticles = publications.map((publication) => ({
   "@type": "ScholarlyArticle",
   headline: publication.title,
   name: publication.title,
@@ -58,7 +60,20 @@ const publicationsJsonLd = {
     <a href={config.links.ethPage}>{t("ETH Page","ETH 个人主页")}<LinkArrow /></a>
   </div>
   <div class="filters" hidden>
+    <div class="year-list" role="group" aria-label={t("Year","年份")}>
+      <button data-year="all" aria-pressed="true">{t("All years","全部年份")}</button>
+      {years.map(year=><button data-year={year} aria-pressed="false">{year === "accepted" ? t("Accepted","已接收") : year}</button>)}
+    </div>
+    <div class="lookup">
     <input type="search" placeholder={t("Search by title, author, venue or year", "按标题、作者、发表刊物或年份搜索")} aria-label={t("Search publications", "搜索论文")} />
+    <select aria-label={t("Research topic","研究主题")}>
+      <option value="all">{t("All topics","全部主题")}</option>
+      <option value="safe">{t("Safe control","安全控制")}</option>
+      <option value="learn">{t("Learning & data","学习与数据驱动控制")}</option>
+      <option value="robots">{t("Autonomous systems","自主系统应用")}</option>
+      <option value="grid">{t("Power systems","电力系统")}</option>
+    </select>
+    </div>
     <div class="categories" role="group" aria-label={t("Publication type", "论文类别")}>
       <button type="button" data-category="all" aria-pressed="true">{t("All","全部")}</button>
       {groupedPublications.filter(g => g.items.length).map(group => (
@@ -66,12 +81,12 @@ const publicationsJsonLd = {
       ))}
     </div>
   </div>
-  <p id="result-count" role="status">{t(`${totalCount} publications`,`共 ${totalCount} 项`)}</p>
+  <div class="result-line"><p id="result-count" role="status">{t(`${totalCount} publications`,`共 ${totalCount} 项`)}</p><button hidden id="reset-search">{t("Clear filters","清除筛选")}</button></div>
   {groupedPublications.map(group => group.items.length > 0 && (
     <section class="publication-section" data-group={group.key} aria-labelledby={group.key}>
       <h2 id={group.key}>{group.label}</h2>
       <ol>
-        {group.items.map(publication => <li><Paper publication={publication}/></li>)}
+        {group.items.map(publication => <li data-year={publication.year || "accepted"} data-topic={summaryFor(publication.id)?.topic} data-search={[publication.title,...(publication.authors||[]),publication.venue,publication.year,publication.note,publication.links?.doi,summaryFor(publication.id)?.en,summaryFor(publication.id)?.zh].join(" ").toLowerCase()}><Paper publication={publication}/></li>)}
       </ol>
     </section>
   ))}
@@ -81,38 +96,67 @@ const publicationsJsonLd = {
   const search = filters.querySelector("input")!;
   const buttons = [...filters.querySelectorAll("button")];
   const groups = [...document.querySelectorAll<HTMLElement>("[data-group]")];
-  const params = new URLSearchParams(location.search);
+  const topic = filters.querySelector("select")!;
+  const reset = document.querySelector<HTMLButtonElement>("#reset-search")!;
   const language = document.querySelector<HTMLAnchorElement>(".language")!;
-  let category = buttons.find(button => button.dataset.category === params.get("type"))?.dataset.category ?? "all";
-  search.value = params.get("q") ?? "";
-
-  function filter() {
-    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.category === category)));
-    const queryParams = new URLSearchParams();
-    if (search.value) queryParams.set("q",search.value);
-    if (category !== "all") queryParams.set("type",category);
-    language.search = queryParams.toString();
+  const zh = document.documentElement.lang === "zh-Hans";
+  let year = "all", category = "all";
+  function apply() {
+    const params = new URLSearchParams();
+    for (const [key,value] of Object.entries({year,type:category,topic:topic.value,q:search.value.trim()})) {
+      if (value && (key === "q" || value !== "all")) params.set(key,value);
+    }
+    language.search = params.toString();
+    if (location.protocol !== "file:") history.replaceState(null,"",location.pathname + language.search + location.hash);
+    reset.hidden = !params.toString();
+    for (const b of buttons) b.setAttribute("aria-pressed",String(b.dataset.year===year || b.dataset.category===category));
+    const terms = search.value.trim().toLowerCase().split(/\s+/);
     let total = 0;
-    const query = search.value.trim().toLowerCase().split(/\s+/);
     for (const group of groups) {
       let count = 0;
-      for (const row of group.querySelectorAll("li")) {
-        const text = row.textContent!.toLowerCase();
-        row.hidden = !query.every(word => text.includes(word));
+      for (const row of group.querySelectorAll<HTMLElement>("li[data-year]")) {
+        row.hidden = (category !== "all" && category !== group.dataset.group)
+          || (year !== "all" && row.dataset.year !== year)
+          || (topic.value !== "all" && topic.value !== row.dataset.topic)
+          || !terms.every(word=>row.dataset.search!.includes(word));
         if (!row.hidden) count++;
       }
-      group.hidden = !count || (category !== "all" && group.dataset.group !== category);
-      if (!group.hidden) total += count;
+      group.hidden = count === 0;
+      total += count;
     }
-    document.getElementById("result-count")!.textContent = document.documentElement.lang === "zh-Hans"
+    document.getElementById("result-count")!.textContent = zh
       ? (total ? `共 ${total} 项` : "未找到匹配的论文")
       : total === 0 ? "No matching publications" : total + (total === 1 ? " publication" : " publications");
   }
-  buttons.forEach(button => button.onclick = () => {
-    category = button.dataset.category!;
-    filter();
+  function load(params:URLSearchParams) {
+    year = buttons.find(b=>b.dataset.year===params.get("year"))?.dataset.year || "all";
+    category = buttons.find(b=>b.dataset.category===params.get("type"))?.dataset.category || "all";
+    topic.value = [...topic.options].find(o=>o.value===params.get("topic"))?.value || "all";
+    search.value=params.get("q") || "";
+    apply();
+  }
+  buttons.forEach(b=>b.onclick=()=>{
+    year=b.dataset.year || year;
+    category=b.dataset.category || category;
+    apply();
   });
-  search.oninput = filter;
-  filters.hidden = false;
-  filter();
+  search.oninput=topic.onchange=apply;
+  reset.onclick=()=>{load(new URLSearchParams());search.focus()};
+  window.addEventListener("popstate",()=>load(new URLSearchParams(location.search)));
+  filters.hidden=false;
+  load(new URLSearchParams(location.search));
+  for (const b of document.querySelectorAll<HTMLButtonElement>("[data-bib]")) {
+    b.onclick=async()=>{
+      const pre=b.previousElementSibling!;
+      const status=b.nextElementSibling!;
+      try {
+        await navigator.clipboard.writeText(pre.textContent!);
+        status.textContent=zh?"已复制":"Copied";
+      } catch {
+        window.getSelection()?.selectAllChildren(pre);
+        status.textContent=zh?"已选中，请手动复制":"Selected for manual copy";
+      }
+      setTimeout(()=>status.textContent="",2500);
+    };
+  }
 </script>

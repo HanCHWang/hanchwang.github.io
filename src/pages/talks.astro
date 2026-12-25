@@ -1,0 +1,21 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { locale } from "../i18n";
+import LinkArrow from "../components/LinkArrow.astro";
+const { t,page } = locale(Astro.url);
+const title = t("Selected Talks","学术报告");
+const talks=[
+  {date:t("May 2026","2026 年 5 月"),event:"EuroGNC · CBF Workshop",name:t("Designing Control Barrier Functions with Convex Optimization","用凸优化设计控制障碍函数"),body:t("How do input limits change the set of states from which a robot can stay safe? This tutorial develops the barrier function and the feedback law together.","执行器的输入上限如何改变机器人的安全区域？这场教程报告从这个问题出发，介绍如何同时设计障碍函数和反馈控制律。"),path:"/research/safe-control/#co-design",url:"https://eurognc.ceas.org/pre-conference-workshops/"},
+  {date:t("October 2025","2025 年 10 月"),event:t("Adaptive Control Group Meeting","自适应控制组会"),name:t("Data-enabled SDP for Adaptive Control","自适应控制中的数据驱动半定规划"),body:t("The talk examines how closed-loop observations can be used to update a policy through semidefinite programming.","报告讨论如何利用闭环观测数据，通过半定规划更新反馈控制策略。"),path:"/research/certified-learning/#policy-learning"},
+  {date:t("May 2025","2025 年 5 月"),event:"CSCG",name:t("Sum-of-Squares Optimization","平方和优化"),body:t("How can a polynomial inequality be checked with a matrix constraint? The talk introduces sum-of-squares decompositions and their use in verification.","如何用矩阵约束检验多项式不等式？报告介绍平方和分解的基本原理及其在系统验证中的应用。"),path:"/research/safe-control/#certificates"},
+];
+---
+<MainLayout title={title+t(" | Han Wang"," | 王汉")} description={t("Talks on safe control, optimization and learning.","安全控制、优化和学习方向的学术报告。")} canonicalPath="/talks/">
+  <h1>{title}</h1>
+  {talks.map(talk=><article class="reading-block">
+    <div class="eyebrow">{talk.date} · {talk.event}</div>
+    <h2>{talk.name}</h2><p>{talk.body}</p>
+    <div class="publication-toolbar"><a href={page(talk.path)}>{t("Related research and papers","相关研究与论文")}</a>
+    {talk.url && <a href={talk.url}>{t("Workshop programme","研讨会议程")}<LinkArrow /></a>}</div>
+  </article>)}
+</MainLayout>

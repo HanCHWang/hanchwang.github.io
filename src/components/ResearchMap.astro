@@ -1,0 +1,13 @@
+---
+import {locale} from "../i18n";
+const {t}=locale(Astro.url);
+---
+<nav class="research-map" aria-label={t("Research connections","研究方向之间的联系")}>
+  <a data-topic="safe-control" href="#safe-control"><strong>{t("Safe Control","安全控制")}</strong>{t("Certify safe actions","验证安全动作")}</a>
+  <a data-topic="certified-learning" href="#certified-learning"><strong>{t("Certified Learning","可验证学习")}</strong>{t("Learn from data","从数据中学习")}</a>
+  <svg viewBox="0 0 320 42" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M80 0v7q0 9 9 9h142q9 0 9-9V0M160 16V40m-5-6 5 6 5-6"/>
+    <path stroke-dasharray="3 4" d="M245 41h29q12 0 12-12V2m-4 5 4-5 4 5M75 41H46q-12 0-12-12V2m-4 5 4-5 4 5"/>
+  </svg>
+  <a data-topic="practical-autonomy" href="#practical-autonomy"><strong>{t("Practical Autonomy","自主系统应用")}</strong>{t("Robots · Accelerators","机器人 · 加速器")}</a>
+</nav>

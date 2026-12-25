@@ -52,7 +52,8 @@
             "manual:safety-certificates-discrete-time-uncertain-systems",
             "doi:10.1016/j.automatica.2025.112393",
             "doi:10.1016/j.ifacol.2023.10.1876",
-            "doi:10.1007/978-3-031-38659-6_7"
+            "doi:10.1007/978-3-031-38659-6_7",
+            "doi:10.1109/cdc49753.2023.10383473"
           ]
         },
         {
@@ -88,7 +89,7 @@
       "id": "certified-learning",
       "slug": "certified-learning",
       "title": "Certified Learning",
-      "summary": "Ensuring hard constraints in machine learning models.",
+      "summary": "Learning dynamical models and feedback policies with guarantees on controllability, safety and stability.",
       "media": {
         "type": "image",
         "src": "/research/koopman.jpg",
@@ -146,15 +147,15 @@
         }
       ],
       "topics": [
-        "Neural control",
-        "Koopman learning",
+        "Data-driven control",
+        "Online policy learning",
         "Dissipativity"
       ],
       "titleZh": "可验证学习",
-      "summaryZh": "研究如何让机器学习模型严格满足约束，并为闭环系统提供可验证的性能保证。",
+      "summaryZh": "从数据中学习动力学模型和反馈策略，研究可控性、安全性与稳定性保证。",
       "topicsZh": [
-        "神经网络控制",
-        "Koopman 学习",
+        "数据驱动控制",
+        "在线策略学习",
         "耗散性"
       ],
       "question": "Can we learn a model that we can also control?",
@@ -189,16 +190,6 @@
           ]
         },
         {
-          "id": "grid",
-          "title": "Stabilizing power systems from data",
-          "titleZh": "从运行数据中学习电网稳定控制",
-          "description": "When a disturbance spreads across a grid, a controller must damp oscillations across interconnected components. We use input-output data to train neural controllers together with dissipativity certificates. This gives us a way to assess closed-loop stability without identifying a detailed model of every component.",
-          "descriptionZh": "电网受到扰动后，各部分的动态相互影响，局部振荡可能传到其他区域。我们利用输入输出数据训练神经控制器，同时学习耗散性证书。这样，即使没有逐一辨识各个部件的详细模型，也能分析闭环系统的稳定性。",
-          "paperIds": [
-            "doi:10.1016/j.epsr.2026.113518"
-          ]
-        },
-        {
           "id": "diamond",
           "title": "Keeping the electron beam steady at Diamond-II",
           "titleZh": "稳定 Diamond-II 的电子束轨道",
@@ -210,14 +201,14 @@
       "topics": [
         "Robotics",
         "Adaptive control",
-        "Power systems"
+        "Motion planning"
       ],
       "titleZh": "自主系统应用",
       "summaryZh": "面向真实环境中的不确定性，为自主系统开发优化与学习方法。",
       "topicsZh": [
         "机器人",
         "自适应控制",
-        "电力系统"
+        "运动规划"
       ],
       "question": "How does a robot reach into a crowded shelf?",
       "questionZh": "机械臂怎样伸进狭窄的置物架？",

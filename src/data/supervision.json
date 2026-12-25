@@ -5,7 +5,7 @@
       "items": [
         {
           "name": "Yifei Wang",
-          "role": "Master Student",
+          "role": "Master’s Student",
           "project": "Model-Free Power System Stability Enhancement with Dissipativity-Based Neural Control",
           "with": [
             "K. Zhuang",
@@ -14,44 +14,52 @@
           ],
           "period": "Spring 2025",
           "publicationId": "doi:10.1016/j.epsr.2026.113518",
-          "zh": "基于耗散性神经控制的无模型电力系统稳定性提升"
+          "zh": "基于耗散性神经控制的无模型电力系统稳定性提升",
+          "question": "Can a neural controller damp grid oscillations using measurements in place of a detailed network model?",
+          "questionZh": "能否用测量数据代替详细电网模型，让神经控制器抑制振荡？"
         },
         {
           "name": "Xian Li",
-          "role": "Master Student",
+          "role": "Master’s Student",
           "project": "Gradient Flow for Online Semi-definite Programming",
           "with": [
             "J. Eising",
             "Florian Dörfler"
           ],
           "period": "Fall 2025",
-          "zh": "在线半定规划的梯度流方法"
+          "zh": "在线半定规划的梯度流方法",
+          "question": "How can a gradient flow track the solution of a semidefinite program as its data change?",
+          "questionZh": "半定规划的数据变化时，如何用梯度流跟踪最优解？"
         },
         {
           "name": "Papa Kwabena Nyameskye Odum",
-          "role": "Master Student",
+          "role": "Master’s Student",
           "project": "Remote Monitoring and Control of Medium Voltage Cells at the 90kV Cimencam Cement Plant Electrical Inlet Station",
           "with": [
             "V. Häberle",
             "Florian Dörfler"
           ],
           "period": "Fall 2025",
-          "zh": "Cimencam 水泥厂 90 kV 进线站中压开关柜的远程监测与控制"
+          "zh": "Cimencam 水泥厂 90 kV 进线站中压开关柜的远程监测与控制",
+          "question": "Which switchgear measurements and commands need to be available remotely at a plant substation?",
+          "questionZh": "变电站的中压开关柜需要远程监测哪些信号、执行哪些操作？"
         },
         {
           "name": "Emmanuel Korankye",
-          "role": "Master Student",
+          "role": "Master’s Student",
           "project": "Direct Adaptive Control for Racing Cars",
           "with": [
             "F. Zhao",
             "Florian Dörfler"
           ],
           "period": "Fall 2025",
-          "zh": "赛车的直接自适应控制"
+          "zh": "赛车的直接自适应控制",
+          "question": "How can steering inputs adapt to changing vehicle dynamics on the track?",
+          "questionZh": "赛车动力学发生变化时，如何在线调整转向控制？"
         },
         {
           "name": "Marius Baumann",
-          "role": "Master Student",
+          "role": "Master’s Student",
           "project": "Enhancing Stability of Large-Scale Power Systems via Learning Dissipativity",
           "with": [
             "T. Nakanto",
@@ -59,7 +67,9 @@
             "Florian Dörfler"
           ],
           "period": "Spring 2026",
-          "zh": "基于耗散性学习的大规模电力系统稳定性提升"
+          "zh": "基于耗散性学习的大规模电力系统稳定性提升",
+          "question": "Can stability conditions learned for individual subsystems help assess a large interconnected grid?",
+          "questionZh": "从子系统学到的稳定性条件如何用于分析互联电网？"
         },
         {
           "name": "Lorenzo Pasini",
@@ -70,45 +80,53 @@
             "Florian Dörfler"
           ],
           "period": "Spring 2026",
-          "zh": "非线性系统的自适应策略梯度控制"
+          "zh": "非线性系统的自适应策略梯度控制",
+          "question": "How should a policy gradient adapt as a nonlinear system generates new observations?",
+          "questionZh": "获得非线性系统的新观测后，如何自适应地更新控制策略？"
         },
         {
           "name": "Anshuman Barnwal",
-          "role": "Master Student",
+          "role": "Master’s Student",
           "project": "Safe Manipulation in Complex Environment",
           "with": [
             "P. Stocco",
             "L. Lindemann"
           ],
           "period": "Spring 2026",
-          "zh": "复杂环境中的安全机器人操作"
+          "zh": "复杂环境中的安全机器人操作",
+          "question": "How can an arm reach a target while keeping each link clear of nearby objects?",
+          "questionZh": "机械臂接近目标时，怎样避免各段连杆与周围物体碰撞？"
         },
         {
           "name": "Nilesh Balu",
-          "role": "Master Student",
+          "role": "Master’s Student",
           "project": "Safe Flow Matching Using Control Barrier Functions",
           "with": [
             "K. Miao (University of Oxford)",
             "L. Lindemann"
           ],
           "period": "Spring 2026",
-          "zh": "基于控制障碍函数的安全流匹配"
+          "zh": "基于控制障碍函数的安全流匹配",
+          "question": "Can a barrier function keep a learned flow inside its admissible region?",
+          "questionZh": "怎样利用障碍函数使学习得到的流留在允许区域内？"
         }
       ],
       "zh": "苏黎世联邦理工学院"
     },
     {
-      "label": "At University of Oxford",
+      "label": "At the University of Oxford",
       "items": [
         {
           "name": "Jacob Holmes",
-          "role": "Master Student",
+          "role": "Master’s Student",
           "project": "Safe Motion Planning for Racing Drones",
           "with": [
             "Antonis Papachristodoulou"
           ],
           "period": "Spring 2023",
-          "zh": "竞速无人机的安全运动规划"
+          "zh": "竞速无人机的安全运动规划",
+          "question": "How can a drone plan a fast path through gates while maintaining clearance?",
+          "questionZh": "无人机怎样在保持安全间距的同时快速穿越赛道门？"
         }
       ],
       "zh": "牛津大学"

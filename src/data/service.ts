@@ -1,7 +1,7 @@
 export function academicService(t: (en: string, zh: string) => string) {
   const roles = [
-    { role: t("Area Chair", "领域主席（Area Chair）"), conference: "Learning for Dynamics & Control Conference (L4DC)" },
-    { role: t("Associate Editor", "副编辑（Associate Editor）"), conference: t("European Control Conference (ECC)", "欧洲控制会议（ECC）") },
+    { url: "https://l4dc2027.control.ee.ethz.ch/home", role: t("Area Chair", "领域主席（Area Chair）"), conference: "Learning for Dynamics & Control Conference (L4DC)" },
+    { url: "https://ecc27.euca-ecc.org/", role: t("Associate Editor", "副编辑（Associate Editor）"), conference: t("European Control Conference (ECC)", "欧洲控制会议（ECC）") },
   ];
   const reviews = [
     {

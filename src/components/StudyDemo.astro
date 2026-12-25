@@ -1,0 +1,77 @@
+---
+import {locale} from "../i18n";
+const {t}=locale(Astro.url);
+const {id}=Astro.props;
+const labels:Record<string,string>={
+  filters:t("A safety filter near a wall","靠近墙面时的安全滤波"),
+  horizons:t("Two constraint horizons","两个约束时域"),
+  koopman:t("Prediction in lifted coordinates","升维坐标中的预测"),
+  diamond:t("Orbit feedback in a storage ring","储存环中的轨道反馈")
+};
+const captions:Record<string,string>={
+  filters:t("A point moves toward a wall at x = 1. With unit requested speed, the filter limits speed to 1 − x. Compare the filtered motion with the dashed, unfiltered path.", "质点以单位速度向 x = 1 的墙面运动。滤波器将速度限制为 1 − x。对比实线表示的滤波运动和虚线表示的原始运动。"),
+  horizons:t("Move the slider to set how many of the six steps must stay in the narrow band. Red points violate the selected horizon for this fixed plan.", "拖动滑块，设置六步中有几步必须留在窄带内。红点表示当前固定轨迹中违反该约束的状态。"),
+  koopman:t("For dx/dt = −x, the observable z = x² obeys dz/dt = −2z. The lifted prediction and exact z samples coincide in this example.", "当 dx/dt = −x 时，观测量 z = x² 满足 dz/dt = −2z。此例中，升维模型预测与 z 的精确采样点重合。"),
+  diamond:t("Beam position monitors measure the orbit error. Feedback drives corrector magnets to steer the electron beam back toward the reference orbit. Schematic, not to scale.", "束流位置监测器测量轨道偏差。反馈控制器据此驱动校正磁铁，使电子束回到参考轨道附近。此图仅示意反馈原理。")
+};
+const lines=(fn:(s:number)=>number)=>Array.from({length:161},(_,i)=>[28+i*2,fn(i/160)].join(",")).join(" ");
+const trajectory=[105,96,103,82,60,41,55];
+---
+{labels[id] && <figure class="study-demo" data-model={id}>
+  <strong>{t("Illustration","原理示意")} · {labels[id]}</strong>
+  <svg viewBox="0 0 376 158" role="img" aria-label={labels[id]}>
+    {id==="diamond" ? <>
+      <ellipse cx="188" cy="84" rx="145" ry="56" stroke-dasharray="5 4"/>
+      <path d="M43 84C43 11 145 8 188 28S333 28 333 84S43 169 43 84" stroke-width="2.5"/>
+      <rect x="36" y="76" width="14" height="16"/><rect x="325" y="76" width="16" height="16"/>
+      <path d="M50 84H137m-6-4 6 4-6 4M239 84H325m-6-4 6 4-6 4"/>
+      <rect x="137" y="69" width="102" height="30" rx="6"/>
+      <text x="188" y="89">{t("Controller","控制器")}</text>
+      <text x="79" y="70">{t("Sensor","监测器")}</text><text x="292" y="70">{t("Corrector","校正磁铁")}</text>
+    </> : <>
+      <path d="M22 14V132H354" opacity=".45"/>
+      {id==="filters" && <>
+        <path d="M22 64H350" stroke="#bf6645"/><text x="295" y="54">{t("Wall","墙面")} · x = 1</text>
+        <path d="M28 132L208 10" stroke-dasharray="4 5"/>
+        <polyline points={lines(s=>64+68*Math.exp(-3.2*s))} stroke-width="2.6"/>
+        <circle class="demo-dot" cx="28" cy="132" r="5"/>
+      </>}
+      {id==="horizons" && <>
+        <rect x="28" y="18" width="320" height="110" rx="5" fill="currentColor" opacity=".08"/>
+        <rect class="band" x="28" y="74" width="166" height="54" fill="currentColor" opacity=".23"/>
+        <polyline points={trajectory.map((y,i)=>[30+i*52,y].join(",")).join(" ")}/>
+        {trajectory.map((y,i)=><><circle cx={30+i*52} cy={y} r="4"/><text x={30+i*52} y="149">{i}</text></>)}
+      </>}
+      {id==="koopman" && <>
+        <polyline points={lines(s=>132-110*Math.exp(-2*s))} stroke-dasharray="5 4"/>
+        <polyline points={lines(s=>132-110*Math.exp(-4*s))} stroke-width="2.5"/>
+        {Array.from({length:11},(_,i)=><circle cx={28+32*i} cy={132-110*Math.exp(-.4*i)} r="3"/>)}
+        <text x="190" y="65">x(t)</text><text x="98" y="114">z(t)</text>
+      </>}
+      {id!=="horizons" && <text x="320" y="149">{t("Time","时间")}</text>}
+    </>}
+  </svg>
+  {id==="horizons" && <label>{t("Horizon","约束时域")} <input type="range" min="1" max="6" value="3"/><output>3</output></label>}
+  {id==="filters" && <button type="button">{t("Play trajectory","播放轨迹")}</button>}
+  <figcaption>{captions[id]}</figcaption>
+</figure>}
+<script>
+  for (const model of document.querySelectorAll<HTMLElement>(".study-demo")) {
+    const input=model.querySelector("input");
+    if(input) input.oninput=()=>{
+      const n=input.valueAsNumber;
+      model.querySelector("output")!.value=String(n);
+      model.querySelector(".band")!.setAttribute("width",String(10+n*52));
+      model.querySelectorAll("circle").forEach((dot,i)=>{
+        dot.classList.toggle("violation",i<=n && Number(dot.getAttribute("cy"))<74);
+      });
+    };
+    const play=model.querySelector("button");
+    if(play) play.onclick=()=>{
+      const dot=model.querySelector("circle")!;
+      dot.getAnimations().forEach(a=>a.cancel());
+      const points=Array.from({length:81},(_,i)=>({transform:`translate(${i*4}px,${68*(Math.exp(-.04*i)-1)}px)`}));
+      dot.animate(points,{duration:matchMedia("(prefers-reduced-motion: reduce)").matches?0:3000,fill:"forwards"});
+    };
+  }
+</script>

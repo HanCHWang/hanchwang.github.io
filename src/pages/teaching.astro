@@ -1,0 +1,19 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import LinkArrow from "../components/LinkArrow.astro";
+import { locale } from "../i18n";
+const { t,page } = locale(Astro.url);
+const title=t("Teaching Resources","教学资源");
+const intro=t("Explore convex optimization with lecture notes and small numerical experiments.","通过课件和小型数值实验学习凸优化。");
+---
+<MainLayout title={title+t(" | Han Wang"," | 王汉")} description={intro} canonicalPath="/teaching/">
+  <h1>{title}</h1><p class="intro">{intro}</p>
+  <section class="reading-block"><h2>{t("Convex Optimization · AIMS","凸优化 · AIMS")}</h2>
+    <p>{t("Start with the lecture slides and coursework, then explore alternating projections, character recognition and Sudoku in the accompanying notebooks.","可以先阅读课程讲义与习题，再用配套的 Jupyter 笔记本探索交替投影、字符识别和数独问题。")}</p>
+    <a href="https://github.com/HanCHWang/AIMS-Convex-Optimization">{t("Slides, coursework and notebooks","下载课件、习题与示例代码")}<LinkArrow /></a>
+  </section>
+  <section class="reading-block"><h2>{t("From optimization to safety","从优化到安全控制")}</h2>
+    <p>{t("Try implementing a barrier constraint in MATLAB. How does the trajectory change when you lower the input limit?","尝试用 MATLAB 实现一个障碍函数约束。逐渐降低控制输入上限时，闭环轨迹会怎样变化？")}</p>
+    <div class="publication-toolbar"><a href="https://github.com/HanCHWang/CBF">{t("MATLAB examples","MATLAB 示例")}<LinkArrow /></a><a href={page("/talks/")}>{t("Related talks","相关报告")}</a></div>
+  </section>
+</MainLayout>

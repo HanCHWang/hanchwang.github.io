@@ -1,4 +1,5 @@
 ---
+import LinkArrow from "../components/LinkArrow.astro";
 import { locale } from "../i18n";
 import MainLayout from "../layouts/MainLayout.astro";
 const { t } = locale(Astro.url);
@@ -14,12 +15,12 @@ const { roles, reviews } = academicService(t);
   <h1 id="academic-service">{title}</h1>
   <section class="service">
     <h2>{t("Conference Roles", "会议任职")}</h2>
-    {roles.map(({ role, conference }) => (
+    {roles.map(({ role, conference, url }) => (
       <article class="service-card">
         <time datetime="2027">2027</time>
         <div>
           <h3>{role}</h3>
-          <p>{conference}</p>
+          <a href={url}>{conference}<LinkArrow /></a>
         </div>
       </article>
     ))}

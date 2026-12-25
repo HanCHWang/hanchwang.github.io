@@ -3,14 +3,6 @@ import { publications, type Publication } from "./publications";
 // Entries from the original CV that were not in the public publication feed.
 // A matching paper in the feed takes precedence once indexed.
 const additional: Publication[] = [
-  { id: "cv:high-order", category: "conference", year: "2026",
-    title: "Compatibility of High Order Barrier Functions with Control Lyapunov Functions",
-    authors: ["N. Marchese", "Han Wang", "J. Carrasco", "A. Papachristodoulou", "K. Margellos", "K. Zhang"],
-    venue: "IEEE Conference on Decision and Control (CDC)" },
-  { id: "cv:distributed", category: "conference", year: "2023",
-    title: "Distributed Safety Verification for Multi-Agent Systems",
-    authors: ["Han Wang", "A. Papachristodoulou", "K. Margellos"],
-    venue: "IEEE Conference on Decision and Control (CDC)" },
   { id: "cv:decentralized", category: "preprint", note: "In preparation",
     title: "Decentralized Power Systems Stabilization with Dissipativity-Based Neural Control",
     authors: ["M. Baumann", "Han Wang", "K. Zhuang", "V. Häberle", "F. Dörfler"],
@@ -20,9 +12,7 @@ const additional: Publication[] = [
 const key = (p: Publication) => p.title.toLowerCase().replace(/[^a-z0-9]/g, "");
 const titles = new Set(publications.map(key));
 const entries = [...publications, ...additional.filter(p => !titles.has(key(p)))];
-export const sharedFirst = new Set([
-  "orcid:214806113", "doi:10.1109/lcsys.2025.3580355", "manual:mpc-multiple-constraint-horizons",
-]);
+export { sharedFirst } from "./publications";
 
 function group(p: Publication) {
   if (p.category === "book-chapter") return "B";

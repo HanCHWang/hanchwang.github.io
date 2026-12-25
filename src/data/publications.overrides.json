@@ -57,7 +57,10 @@
     "pages": "8158-8163"
   },
   "doi:10.1109/cac63892.2024.10865457": {
-    "pages": "4310-4315"
+    "pages": "4310-4315",
+    "links": {
+      "code": "https://github.com/ming-bot/HiCRISP"
+    }
   },
   "doi:10.1109/tsmc.2024.3387434": {
     "volume": "54",

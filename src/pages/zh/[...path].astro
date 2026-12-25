@@ -1,4 +1,7 @@
 ---
+import Join from "../join.astro";
+import Talks from "../talks.astro";
+import Teaching from "../teaching.astro";
 import Home from "../index.astro";
 import Publications from "../publications.astro";
 import Research from "../research.astro";
@@ -12,7 +15,7 @@ import research from "../../data/research-pillars.json";
 
 export function getStaticPaths() {
   const pages = {
-    "": Home, publications: Publications, research: Research, supervision: Students,
+    "": Home, join: Join, talks: Talks, teaching: Teaching, publications: Publications, research: Research, supervision: Students,
     blog: Blog, "blog/why-hanchwang": Story, misc: Misc, cv: CV,
   };
   return [

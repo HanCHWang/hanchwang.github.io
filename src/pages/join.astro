@@ -1,0 +1,60 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { locale } from "../i18n";
+import { contactLabel } from "../contact";
+const { t, page } = locale(Astro.url);
+const title = t("Join Us", "加入我们");
+const intro = t(
+  "I will join the School of Automation and Intelligent Sensing at Shanghai Jiao Tong University in spring 2027. I’m interested in exploring three questions with students working at the intersection of control, machine learning and robotics.",
+  "我将于 2027 年春季加入上海交通大学自动化与感知学院。欢迎对控制理论、机器学习与机器人交叉研究感兴趣的同学，一起探索以下三个方向。"
+);
+const ideas = [
+  {
+    title: t("Safety of Generative Models", "生成模型的安全性"),
+    description: t(
+      "When a diffusion model or a flow matching model generates a robot trajectory, how can we enforce safety constraints during sampling while preserving the diversity of feasible motions?",
+      "当扩散模型或流匹配模型生成机器人运动轨迹时，如何在采样过程中施加安全约束，让生成的轨迹满足避障等要求，同时保留可行动作的多样性？"
+    ),
+  },
+  {
+    title: t("Safety in the Latent Space of World Models", "世界模型的潜在空间安全性"),
+    description: t(
+      "A robot can use a world model to predict the consequences of its actions in latent space. How can we define safe regions in that space and verify that they correspond to physical safety, even when predictions are imperfect?",
+      "机器人可以利用世界模型（World Model）在潜在空间中预测动作的后果。如何在这个空间里刻画安全区域？当模型存在预测误差时，怎样验证潜在空间中的安全约束仍能保障真实机器人的安全？"
+    ),
+  },
+  {
+    title: t("Safe Robot Control in Unknown Environments", "未知环境下的机器人安全控制"),
+    description: t(
+      "How can embodied robots, including mobile manipulators and robotic arms, move and interact safely in unfamiliar surroundings? We want to use real-time observations to update safety constraints as obstacles appear or contact conditions change.",
+      "具身机器人在未知环境中如何安全地移动和操作物体？以移动操作机器人和机械臂为例，我们希望利用实时感知，在发现新障碍物或接触条件发生变化时，在线更新安全约束并调整控制动作。"
+    ),
+  },
+];
+---
+<MainLayout title={title+t(" | Han Wang"," | 王汉")} description={intro} canonicalPath="/join/">
+  <h1>{title}</h1><p class="intro">{intro}</p>
+  <ol class="idea-list" aria-label={t("Research opportunities","研究选题")}>
+    {ideas.map(({title, description}, i) => (
+      <li>
+        <span aria-hidden="true">0{i + 1}</span>
+        <div><h2>{title}</h2><p>{description}</p></div>
+      </li>
+    ))}
+  </ol>
+  <section class="reading-block">
+    <h2>{t("Ways to get involved","参与方式")}</h2>
+    <h3>{t("PhD and master’s research","博士与硕士研究")}</h3>
+    <p>{t("Choose a paper that interests you. What assumption would you like to relax, and what experiment could test your idea?", "可以从一篇感兴趣的论文出发。你想放宽其中哪条假设？打算用什么实验检验自己的想法？")}</p>
+    <h3>{t("Undergraduate projects and research visits","本科科研与访问交流")}</h3>
+    <p>{t("A first project could reproduce a figure and test what happens when the model changes. For a visit, a useful starting point is a specific question and the time you expect to spend on it.", "本科科研可以从复现一张论文图开始，再观察模型变化后结果如何改变。计划访问的同学可以介绍已有的工作、想合作解决的问题和预计访问时间。")}</p>
+    <a href={page("/supervision/")}>{t("Browse previous student projects","查看往届学生课题")}</a>
+  </section>
+  <section class="reading-block">
+    <h2>{t("Get in touch","如何联系")}</h2>
+    <p>{t("A short introduction, your research interests and a link to a project or CV are helpful. Please mention your preferred start date and the kind of collaboration you have in mind.", "邮件中可以简要介绍自己的背景、感兴趣的问题、希望参与的方式和预计开始时间，也可以附上简历或项目链接。")}</p>
+    <a class="contact-inline" href={page("/#email")} data-email>{contactLabel}</a>
+    <details><summary>{t("What background is useful?", "需要哪些基础？")}</summary><p>{t("Linear algebra, dynamical systems and optimization are good starting points. Python or MATLAB is helpful for testing a control design in simulation.", "线性代数、动力系统与优化是很好的起点。熟悉 Python 或 MATLAB 有助于通过仿真检验控制器的设计。")}</p></details>
+    <details><summary>{t("Are positions and deadlines confirmed?", "招生名额和时间确定了吗？")}</summary><p>{t("Specific openings and deadlines will be posted here when confirmed. Please follow SJTU’s official admissions announcements for formal requirements and application procedures.", "具体名额与时间确认后会在这里更新。正式申请条件和流程请以学校、学院的招生通知为准。")}</p></details>
+  </section>
+</MainLayout>

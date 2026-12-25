@@ -5,13 +5,14 @@ const { t, path, zh, page } = locale(Astro.url);
 const home = path === "/";
 const sections = [
   { label: t("About", "简介"), href: "/#about" },
-  { label: t("Publications", "论文"), href: home ? "/#publications" : "/publications/" },
-  { label: t("Research", "研究"), href: home ? "/#research" : "/research/" },
-  { label: t("Experience", "经历"), href: "/#experience" },
+  { label: t("Publications", "论文"), href: "/publications/" },
+  { label: t("Research", "研究"), href: "/research/" },
+  { label: t("Join Us", "加入我们"), href: "/join/" },
 ];
 const pages = [
-  [t("All publications", "全部论文"), "/publications/"],
-  [t("Research topics", "研究方向"), "/research/"],
+  [t("Experience", "经历"), "/#experience"],
+  [t("Talks", "学术报告"), "/talks/"],
+  [t("Teaching", "教学资源"), "/teaching/"],
   [t("Supervision", "学生指导"), "/supervision/"],
   [t("Blog", "随笔"), "/blog/"],
   [t("Academic Service", "学术服务"), "/misc/"],
@@ -33,7 +34,7 @@ const active = home ? sections[0] : sections.find(({ href }) => path.startsWith(
         </svg>
       </summary>
       <div class="more-links">
-        <a class="mobile-experience" href={page("/#experience")}>{t("Experience", "经历")}</a>
+        <a class="mobile-experience" href={page("/join/")}>{t("Join Us", "加入我们")}</a>
         {pages.map(([label, href]) => <a href={page(href)} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</a>)}
       </div>
     </details>
@@ -97,7 +98,7 @@ const active = home ? sections[0] : sections.find(({ href }) => path.startsWith(
     sections.forEach((section, i) => {
       if (section && section.getBoundingClientRect().top < 145) index = i;
     });
-    if (scrollY >= range - 2) index = sections.length - 1;
+
     language.hash = anchors[index].hash;
     if (!anchors[index].hasAttribute("aria-current")) {
       anchors.forEach(link => link.removeAttribute("aria-current"));

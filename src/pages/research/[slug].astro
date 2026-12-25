@@ -1,6 +1,7 @@
 ---
 import { locale } from "../../i18n";
 import { publications } from "../../data/publications";
+import StudyDemo from "../../components/StudyDemo.astro";
 import ResearchFigure from "../../components/ResearchFigure.astro";
 import LinkArrow from "../../components/LinkArrow.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
@@ -59,12 +60,14 @@ const researchWorkJsonLd = {
     {pillar.sections.map(section => <a href={`#${section.id}`}>{t(section.title,section.titleZh)}</a>)}
   </nav>
   {pillar.sections.map((section, index) => {
-    const media = section.id === pillar.featuredSection ? pillar.media : section.media;
+    const media = section.id === pillar.featuredSection ? pillar.media : ("media" in section ? section.media : undefined);
     return (
       <section class="research-work-section" data-topic={pillar.id} id={section.id}>
         <h2><span aria-hidden="true">0{index + 1}</span>{t(section.title,section.titleZh)}</h2>
         <p>{t(section.description,section.descriptionZh)}</p>
         {media && <ResearchFigure media={media} priority={index === 0} />}
+        <StudyDemo id={section.id} />
+        {section.id==="policy-learning" && <ResearchFigure media={{type:"image",src:"/research/lqr-gap.png",caption:"Average LQR cost gap over 2,000 updates. Orange shows the primal-dual method and blue shows DeePO. The bands indicate one standard deviation across 20 trials.",captionZh:"2,000 次更新中的 LQR 平均代价差距。橙色代表原始－对偶方法，蓝色代表 DeePO。阴影为 20 次试验的一个标准差。"}} />}
         {section.paperIds.length > 0 && (
           <div class="research-publications">
             <h3 class="eyebrow">{t("Selected publications","代表性论文")}</h3>

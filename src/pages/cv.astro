@@ -4,6 +4,7 @@ import { locale } from "../i18n";
 import MainLayout from "../layouts/MainLayout.astro";
 import { cvGroups } from "../data/cv";
 import Paper from "../components/Paper.astro";
+const zhLabels: Record<string,string> = {B:"书籍章节",J:"期刊与人工智能会议论文",C:"会议论文",W:"工作论文",P:"预印本",D:"学位论文",O:"其他成果"};
 const { t } = locale(Astro.url);
 ---
 <MainLayout title={t("CV | Han Wang", "个人简历 | 王汉")} description={t("Curriculum vitae of Han Wang", "王汉的个人简历")}>
@@ -16,7 +17,7 @@ const { t } = locale(Astro.url);
     <h2>{t("Publications and manuscripts", "论文与手稿")}</h2>
     {cvGroups.map(group => (
       <details class="cv-group">
-        <summary>{group.label} ({group.papers.length})</summary>
+        <summary>{t(group.label,zhLabels[group.code])} ({group.papers.length})</summary>
         {group.papers.map(({paper}) => <Paper publication={paper}/>)}
       </details>
     ))}

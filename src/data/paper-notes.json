@@ -1,0 +1,172 @@
+{
+  "doi:10.1016/j.epsr.2026.113518": {
+    "topic": "grid",
+    "en": "How can a grid controller damp oscillations without a detailed model of each component? We use dissipativity to relate measured inputs and outputs to the stability of a learned neural controller.",
+    "zh": "如何在缺少详细部件模型时抑制电网振荡？我们利用耗散性，将可测量的输入输出与神经控制器的闭环稳定性联系起来。"
+  },
+  "orcid:214806125": {
+    "topic": "robots",
+    "en": "Agents must decide where to sample while covering an unknown field. A spatially informed confidence bound balances exploration with coverage in a decentralized policy.",
+    "zh": "多个智能体需要一边采样一边覆盖未知区域。我们把空间信息引入高斯过程置信上界，让各智能体分散地权衡探索与覆盖。"
+  },
+  "doi:10.1109/tac.2025.3638061": {
+    "topic": "safe",
+    "en": "A safe position may still leave too little room to brake. We jointly design a barrier function and a linear feedback law using convex optimization, accounting for limits on the available input.",
+    "zh": "位置安全时，系统也可能已经来不及制动。我们利用凸优化联合设计障碍函数与线性反馈控制律，在计算安全区域时考虑输入限制。"
+  },
+  "orcid:214806113": {
+    "topic": "learn",
+    "en": "A predictor can fit the data yet be uncontrollable. We parameterize the lifted dynamics in controllable canonical form and learn an invertible transformation so that training preserves controllability of the model.",
+    "zh": "拟合准确的预测模型也可能不可控。我们利用可控规范形和可逆变换，使升维模型在训练过程中保持可控。"
+  },
+  "doi:10.1109/lcsys.2025.3580355": {
+    "topic": "safe",
+    "en": "We distinguish the number of steps used to predict the future from the number over which a constraint is imposed. This distinction lets us examine the trade-off between feasibility and constraint satisfaction.",
+    "zh": "我们把预测步数和约束生效的步数分开设计，研究如何在保持优化问题可行的同时满足控制约束。"
+  },
+  "orcid:214806117": {
+    "topic": "learn",
+    "en": "A Koopman lifting represents nonlinear dynamics through a bilinear interaction between inputs and lifted states. We use this structure to construct predictions from measured trajectories for feedback control.",
+    "zh": "利用 Koopman 升维后输入与状态间的双线性结构，我们从测量轨迹构造非线性系统的预测，用于反馈控制。"
+  },
+  "doi:10.1016/j.automatica.2025.112393": {
+    "topic": "safe",
+    "en": "How can agents coordinate without solving one large safety problem centrally? We combine distributed controller design with a probabilistic assessment of safety for the interconnected system.",
+    "zh": "多个智能体如何在分散决策时保障整体安全？我们结合分布式控制器设计和概率安全验证，分析智能体相互作用带来的风险。"
+  },
+  "orcid:214806114": {
+    "topic": "learn",
+    "en": "We learn a neural controller together with a storage function and supply rate. Their dissipation inequality relates stability of the closed loop to the cost for which the controller is optimal.",
+    "zh": "我们联合学习神经控制器、储能函数与供给率，通过耗散不等式将闭环稳定性与控制器对应的最优代价联系起来。"
+  },
+  "doi:10.1002/rnc.6933": {
+    "topic": "learn",
+    "en": "For an unknown linear system, errors in estimated dynamics can persist even as data accumulate. We study how this bias affects the number of samples needed for observer design.",
+    "zh": "估计动力学中的偏差可能随数据增加仍然存在。我们研究这种偏差对未知线性系统观测器所需样本量的影响。"
+  },
+  "orcid:214806111": {
+    "topic": "learn",
+    "en": "Opt-ODENet embeds a differentiable quadratic program in a neural ODE. It projects candidate actions onto barrier constraints and uses a Lyapunov condition to encourage stability during training.",
+    "zh": "Opt-ODENet 将可微二次规划嵌入神经常微分方程，用障碍约束修正候选动作，并在训练中利用李雅普诺夫条件促进稳定。"
+  },
+  "orcid:214806121": {
+    "topic": "safe",
+    "en": "We connect the look-ahead capability of model predictive control with the invariance conditions used by barrier functions, allowing future constraints to inform the current safety decision.",
+    "zh": "我们把模型预测控制的多步规划与障碍函数的不变性条件联系起来，让未来约束参与当前时刻的安全决策。"
+  },
+  "doi:10.23919/ccc64809.2025.11179777": {
+    "topic": "robots",
+    "en": "An inspection robot must move through confined spaces while respecting safety constraints. We use backward receding successive convex approximation to break up the motion planning problem.",
+    "zh": "核电站巡检机器人需要在狭窄空间中安全移动。我们采用反向滚动的逐次凸近似方法求解带安全约束的运动规划问题。"
+  },
+  "doi:10.1109/cdc56724.2024.10886664": {
+    "topic": "safe",
+    "en": "Different safety constraints may depend on the input after different numbers of derivatives. We account for these relative degrees in a convex design of barrier functions and feedback controllers.",
+    "zh": "不同安全约束可能需要求导不同次数才显含输入。我们在联合设计障碍函数和反馈控制器的凸优化中考虑这种差异。"
+  },
+  "doi:10.1109/cac63892.2024.10865457": {
+    "topic": "robots",
+    "en": "HiCRISP closes the loop between a language model and a robot. Feedback about execution errors lets the planner revisit the relevant level of a hierarchical task plan.",
+    "zh": "HiCRISP 将机器人执行结果反馈给语言模型。当动作失败时，规划器可以回到分层计划中对应的层级进行修正。"
+  },
+  "doi:10.1109/tsmc.2024.3387434": {
+    "topic": "robots",
+    "en": "A collision-free end effector does not guarantee clearance along the whole arm. We construct barrier functions online to incorporate changing obstacle geometry into manipulator control.",
+    "zh": "末端执行器没有碰撞，并不意味着整条机械臂安全。我们在线构造障碍函数，让机械臂控制器考虑变化的避障需求。"
+  },
+  "doi:10.1007/978-3-031-38659-6_7": {
+    "topic": "safe",
+    "en": "This chapter introduces polynomial safety certificates and explains how sum-of-squares programming turns nonnegativity conditions into optimization problems.",
+    "zh": "本章介绍多项式安全证书，说明如何用平方和规划把非负性条件转化为优化问题。"
+  },
+  "doi:10.1016/j.ifacol.2023.10.1876": {
+    "topic": "safe",
+    "en": "Safety certificates must be consistent with the actions an actuator can deliver. We study verification and controller synthesis when inputs are constrained.",
+    "zh": "安全证书依赖的控制动作必须在执行器能力之内。我们研究带输入限制的安全验证与控制器综合。"
+  },
+  "doi:10.1016/j.ejcon.2022.100692": {
+    "topic": "robots",
+    "en": "We study how to reduce the dimension of a task assignment problem at scheduled times as the assignment algorithm evolves.",
+    "zh": "我们研究如何按时间触发任务分配问题的降维步骤，以减小后续求解的规模。"
+  },
+  "doi:10.1109/cdc51059.2022.9993181": {
+    "topic": "safe",
+    "en": "We study when safety constraints expressed through control barrier functions admit explicit control solutions, so the dependence of a safe action on the state can be inspected directly.",
+    "zh": "我们研究控制障碍函数约束在什么条件下允许显式解，从而直接刻画安全动作与系统状态的关系。"
+  },
+  "doi:10.23919/acc.2019.8814369": {
+    "topic": "robots",
+    "en": "Moving around an obstacle can disrupt the interaction network of a robot team. We consider obstacle avoidance and recovery of the team topology together.",
+    "zh": "绕开移动障碍物可能破坏机器人之间的交互网络。我们把避障和恢复团队拓扑放在一起研究。"
+  },
+  "manual:high-order-cdc26": {
+    "topic": "safe",
+    "en": "We examine when a high-order barrier condition and a Lyapunov decrease condition can be satisfied by the same control action.",
+    "zh": "我们研究同一控制动作何时能同时满足高阶障碍条件与李雅普诺夫下降条件。"
+  },
+  "doi:10.1109/cdc49753.2023.10383473": {
+    "topic": "safe",
+    "en": "Agents sample scenarios and solve a distributed optimization problem to quantify safety of the joint system without centralizing every constraint.",
+    "zh": "各智能体通过场景采样和分布式优化评估联合系统的安全性，减少集中处理全部约束的需求。"
+  },
+  "manual:data-enabled-primal-dual-adaptive-control": {
+    "topic": "learn",
+    "en": "We use primal and dual updates to learn feedback policies for control problems with semidefinite formulations. Direct and model-based implementations are compared on quadratic and robust control tasks.",
+    "zh": "我们通过原始变量和对偶变量的更新学习反馈策略，比较直接使用数据和先估计模型两种方法在线性二次调节及鲁棒控制中的表现。"
+  },
+  "doi:10.1016/j.automatica.2026.113312": {
+    "topic": "safe",
+    "en": "Near an obstacle, moving toward a goal can conflict with staying safe. We relax compatibility conditions between barrier and Lyapunov functions to design a filter for nominal control actions.",
+    "zh": "在障碍物附近，接近目标的动作可能与避障要求冲突。我们通过放松障碍函数与李雅普诺夫函数的相容条件设计控制滤波器。"
+  },
+  "manual:safety-certificates-discrete-time-uncertain-systems": {
+    "topic": "safe",
+    "en": "An uncertain discrete-time system may cross a safety boundary in one step. We use convex optimization to construct certificates that account for the possible successor states.",
+    "zh": "不确定离散时间系统可能一步跨越安全边界。我们通过凸优化构造安全证书，考虑不确定性下可能到达的下一步状态。"
+  },
+  "manual:mpc-multiple-constraint-horizons": {
+    "topic": "safe",
+    "en": "We assign separate horizons to different constraints within a predictive controller. We study when a feasible plan remains available after applying the first input and replanning.",
+    "zh": "我们为预测控制器中的不同约束分别设置作用时域，分析执行第一步输入并重新规划后仍有可行解的条件。"
+  },
+  "manual:rational-polynomial-state-feedback-controllers": {
+    "topic": "safe",
+    "en": "We consider state feedback laws expressed as ratios of polynomials and study how to design the numerator and denominator for control.",
+    "zh": "我们研究以两个多项式之比表示的状态反馈控制律，分析如何设计分子与分母。"
+  },
+  "manual:convex-distributed-safety-analysis-thesis": {
+    "topic": "safe",
+    "en": "This doctoral thesis develops convex and distributed approaches to safety analysis and controller design, with an emphasis on barrier functions and interacting agents.",
+    "zh": "这篇博士论文研究安全分析与控制器设计的凸优化和分布式方法，重点关注障碍函数与多智能体系统。"
+  },
+  "arxiv:2312.08293": {
+    "topic": "learn",
+    "en": "We study how to verify a system controlled by a neural network when a model of the plant is unavailable.",
+    "zh": "我们研究在缺少被控对象模型时，如何验证采用神经网络控制器的闭环系统。"
+  },
+  "arxiv:2204.08265": {
+    "topic": "robots",
+    "en": "A mobile base and an articulated arm can reach the same point in many configurations. We incorporate the configuration into barrier constraints for safe control.",
+    "zh": "移动底座和机械臂可以用多种构型到达同一目标。我们将构型信息纳入控制障碍函数约束。"
+  },
+  "arxiv:2204.13380": {
+    "topic": "robots",
+    "en": "We formulate motion planning as an optimal control problem in which the trajectory must also satisfy safety conditions.",
+    "zh": "我们将运动规划写成带安全约束的最优控制问题，在优化轨迹性能时考虑安全条件。"
+  },
+  "doi:10.23919/acc50511.2021.9483081": {
+    "topic": "robots",
+    "en": "We study how nodes in a network can combine local information through consensus and approximation to estimate distribution statistics.",
+    "zh": "我们研究网络中的节点如何利用一致性和近似方法汇总局部信息，估计分布统计量。"
+  },
+  "arxiv:2103.04391": {
+    "topic": "robots",
+    "en": "Robopheus connects virtual environments with physical mobile robots so that experiments can combine simulated interactions and real hardware.",
+    "zh": "Robopheus 将虚拟环境和实体移动机器人连接起来，让同一实验同时包含仿真交互和硬件操作。"
+  },
+  "doi:10.1109/isie.2019.8781433": {
+    "topic": "robots",
+    "en": "When links in a formation are lost, the remaining robots must restore their network. We formulate the choice of recovery topology as an optimization problem.",
+    "zh": "编队中的连接丢失后，机器人需要重建交互网络。我们将恢复拓扑的选择表述为优化问题。"
+  }
+}

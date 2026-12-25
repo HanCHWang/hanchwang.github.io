@@ -1,6 +1,37 @@
 {
   "items": [
     {
+      "id": "manual:high-order-cdc26",
+      "category": "conference",
+      "year": "2026",
+      "title": "Compatibility of High Order Barrier Functions with Control Lyapunov Functions",
+      "authors": [
+        "N. Marchese",
+        "Han Wang",
+        "J. Carrasco",
+        "A. Papachristodoulou",
+        "K. Margellos",
+        "K. Zhang"
+      ],
+      "venue": "IEEE Conference on Decision and Control (CDC)"
+    },
+    {
+      "id": "doi:10.1109/cdc49753.2023.10383473",
+      "category": "conference",
+      "year": "2023",
+      "title": "Distributed Safety Verification for Multi-Agent Systems",
+      "authors": [
+        "Han Wang",
+        "Antonis Papachristodoulou",
+        "Kostas Margellos"
+      ],
+      "venue": "IEEE Conference on Decision and Control (CDC)",
+      "pages": "5481-5486",
+      "links": {
+        "doi": "https://doi.org/10.1109/CDC49753.2023.10383473"
+      }
+    },
+    {
       "id": "manual:data-enabled-primal-dual-adaptive-control",
       "category": "preprint",
       "title": "A Data-Enabled Primal-Dual Approach for Policy Learning with SDP Formulations",
