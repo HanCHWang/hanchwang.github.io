@@ -33,25 +33,17 @@ const { zh, t, page } = locale(Astro.url);
       <h1 id="profile-name">{t("Han Wang","王汉")}</h1>
       <a href={page("/blog/why-hanchwang/")} lang={t("zh-Hans","en")} title={t("The story behind my name", "我的名字由来")}>{t("王汉","Han Wang")}</a>
     </div>
-    <div class="profile-roles">
-      <a href={config.links.ethPage}>{t("Postdoctoral Researcher · ETH Zürich","苏黎世联邦理工学院 · 博士后")}</a>
-      <a href="#news">{t("Incoming tenure-track Associate Professor · Shanghai Jiao Tong University, spring 2027","上海交通大学 · 长聘教轨副教授（2027 年春季入职）")}</a>
-    </div>
-    <p class="vision">{t("How can autonomous systems keep learning while staying provably safe?", "自主系统怎样在持续学习的同时，保持可证明的安全性？")}</p>
-    {zh ? (
-      <p>我与 <a href="https://dorfler.ethz.ch/">Florian Dörfler</a> 教授在自动控制实验室合作，研究如何用<a href={page("/research/safe-control/")}>控制理论与凸优化</a>为<a href={page("/research/certified-learning/")}>数据驱动的控制器</a>提供安全保证，并应用于<a href={page("/research/practical-autonomy/")}>机器人运动控制</a>。</p>
-    ) : (
-      <p>At the Automatic Control Laboratory, I work with <a href="https://dorfler.ethz.ch/">Florian Dörfler</a> on
-      <a href={page("/research/safe-control/")}> safe control</a> and <a href={page("/research/certified-learning/")}>learning from data</a>.
-      I use convex optimization to design and verify controllers for <a href={page("/research/practical-autonomy/")}>robots</a>.</p>
-    )}
-    <div class="degrees">
-      <span><strong>{t("PhD","博士")}</strong> {t("University of Oxford","牛津大学")}</span>
-      <span><strong>{t("BSc","学士")}</strong> {t("Shanghai Jiao Tong University","上海交通大学")}</span>
-    </div>
+    <p class="appointment">{t(
+      "I will join Shanghai Jiao Tong University as a tenure-track Associate Professor in spring 2027.",
+      "我将于 2027 年春季加入上海交通大学，担任长聘教轨副教授。"
+    )}</p>
+    <p>{t(
+      "I study how robots can learn from experience and move safely in unfamiliar environments. My work combines control theory, optimization and machine learning.",
+      "我研究如何让机器人从经验中学习，在未知环境中安全地行动。我的研究结合了控制理论、优化与机器学习。"
+    )}</p>
     <nav class="profile-actions">
+      <a href={page("/research/")}>{t("Research","研究方向")}</a>
       <a href={page("/join/")}>{t("Join Us","加入我们")}</a>
-      <a href="#experience">{t("Experience & education","工作与教育经历")}</a>
     </nav>
   </div>
 </section>

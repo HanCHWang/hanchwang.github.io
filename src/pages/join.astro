@@ -34,14 +34,14 @@ const ideas = [
 ---
 <MainLayout title={title+t(" | Han Wang"," | 王汉")} description={intro} canonicalPath="/join/">
   <h1>{title}</h1><p class="intro">{intro}</p>
-  <ol class="idea-list" aria-label={t("Research opportunities","研究选题")}>
-    {ideas.map(({title, description}, i) => (
-      <li>
-        <span aria-hidden="true">0{i + 1}</span>
-        <div><h2>{title}</h2><p>{description}</p></div>
-      </li>
+  <section class="opportunities" aria-label={t("Research opportunities","研究选题")}>
+    {ideas.map((idea, i) => (
+      <article data-topic={["safe-control", "certified-learning", "practical-autonomy"][i]}>
+        <h2>{idea.title}</h2>
+        <p>{idea.description}</p>
+      </article>
     ))}
-  </ol>
+  </section>
   <section class="reading-block">
     <h2>{t("Ways to get involved","参与方式")}</h2>
     <h3>{t("PhD and master’s research","博士与硕士研究")}</h3>

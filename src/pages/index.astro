@@ -16,7 +16,7 @@ const selectedIds = [
 ];
 const selected = publications.filter(p => selectedIds.includes(p.id));
 const description =
-  "Han Wang is a postdoctoral researcher at ETH Zurich developing safety-critical control and certified learning methods for autonomous systems.";
+  "Han Wang studies safe control and machine learning for robotics. He will join Shanghai Jiao Tong University in spring 2027.";
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -58,7 +58,7 @@ const personJsonLd = {
 };
 ---
 
-<MainLayout title={t("Han Wang | Safety-Critical Control and Certified Learning", "王汉 | 安全关键控制与可验证学习")} description={t(description,"王汉，苏黎世联邦理工学院博士后，研究方向为安全关键控制与可验证学习。")} canonicalPath="/" image="/profile.jpg" jsonLd={personJsonLd}>
+<MainLayout title={t("Han Wang | Safety-Critical Control and Certified Learning", "王汉 | 安全关键控制与可验证学习")} description={t(description,"王汉，研究机器人安全控制与机器学习，2027 年春季加入上海交通大学。")} canonicalPath="/" image="/profile.jpg" jsonLd={personJsonLd}>
   <Profile />
   <News />
   <section class="section" id="publications">

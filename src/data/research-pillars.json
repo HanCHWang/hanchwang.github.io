@@ -191,6 +191,14 @@
         },
         {
           "id": "diamond",
+          "media": {
+            "type": "image",
+            "src": "/research/diamond-accelerator.jpg",
+            "caption": "A section of the Diamond storage ring in November 2016, before the Diamond-II upgrade.",
+            "captionZh": "Diamond 电子储存环局部，摄于 2016 年 11 月，早于 Diamond-II 升级。",
+            "photoSource": "https://www.diamond.ac.uk/Home/Corporate-Literature/Annual-Review/Review2017/Machine-Operation-and-Development.html",
+            "photoCredit": "Diamond Light Source"
+          },
           "title": "Keeping the electron beam steady at Diamond-II",
           "titleZh": "稳定 Diamond-II 的电子束轨道",
           "description": "At Diamond Light Source, hundreds of sensors and actuators work together to keep an electron beam on its reference orbit. An actuator with zero DC gain can correct fast deviations but cannot sustain a constant offset. We redesigned the internal-model-based mid-ranging controller to share the correction across actuators, derived closed-loop stability conditions and evaluated the design for Diamond-II.",

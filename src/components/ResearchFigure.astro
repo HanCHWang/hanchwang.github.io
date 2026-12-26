@@ -1,7 +1,7 @@
 ---
 import { locale } from "../i18n";
 interface Props {
-  media: { type: string; src: string; second?: string; poster?: string; caption: string; captionZh: string };
+  media: { type: string; src: string; second?: string; poster?: string; caption: string; captionZh: string; photoSource?: string; photoCredit?: string };
   priority?: boolean;
 }
 const { media, priority } = Astro.props;
@@ -22,5 +22,7 @@ const caption = t(media.caption, media.captionZh);
       ))}
     </div>
   )}
-  <figcaption>{caption}</figcaption>
+  <figcaption>{caption}{media.photoSource && media.photoCredit && (
+    <span class="figure-credit">{t("Photo credit: ", "图片来源：")}<a href={media.photoSource}>{media.photoCredit}</a></span>
+  )}</figcaption>
 </figure>

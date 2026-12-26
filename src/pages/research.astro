@@ -1,6 +1,5 @@
 ---
 import { locale } from "../i18n";
-import ResearchMap from "../components/ResearchMap.astro";
 import ResearchFigure from "../components/ResearchFigure.astro";
 import LinkArrow from "../components/LinkArrow.astro";
 import MainLayout from "../layouts/MainLayout.astro";
@@ -33,8 +32,6 @@ const researchJsonLd = {
     </p>
   </section>
 
-  <ResearchMap />
-  <p class="map-caption">{t("Control theory sets the safety constraints. Learning adapts the controller. Measurements from the physical system inform the next update.", "控制理论给出安全约束，学习算法调整控制策略，真实系统的测量结果又为下一次更新提供数据。")}</p>
   {researchPillars.items.map((pillar, i) => (
     <article id={pillar.id} class="study-feature" data-topic={pillar.id}>
       <h2><span aria-hidden="true">0{i + 1}</span><a href={page(`/research/${pillar.slug}/`)}>{t(pillar.title,pillar.titleZh)}</a></h2>
