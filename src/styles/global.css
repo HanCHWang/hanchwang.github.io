@@ -168,8 +168,26 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon {opacity:0;transform:ro
   padding:2px 5px;border:1px solid var(--line);border-radius:40px;
   background:var(--surface);box-shadow:var(--shadow);
 }
-.portrait-dock a {display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink);transition:background .2s,color .2s}
+.portrait-dock a {position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink);transition:background .2s,color .2s}
 .portrait-dock a:is(:hover,:focus-visible) {background:var(--highlight);color:var(--link)}
+.dock-tip {
+  position:absolute;bottom:calc(100% + 6px);left:50%;z-index:1;
+  padding:4px 10px;border:1px solid var(--line);border-radius:9px;
+  background:color-mix(in srgb,var(--surface) 90%,transparent);color:var(--ink);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--shadow);
+  font-size:13px;line-height:1.5;white-space:nowrap;pointer-events:none;
+  opacity:0;visibility:hidden;transform:translate(-50%,3px);
+  transition:opacity .12s,transform .12s,visibility 0s .12s;
+}
+.portrait-dock:not([data-dismissed]) a:focus-visible .dock-tip {
+  opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s;
+}
+@media (hover:hover) {
+  .portrait-dock:not([data-dismissed]) a:hover .dock-tip {
+    opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:.15s;
+  }
+  .portrait-dock:has(a:hover) a:focus-visible:not(:hover) .dock-tip {opacity:0;visibility:hidden}
+}
 .profile-meta {display:flex;justify-content:center;align-items:center;gap:4px;margin-top:7px;position:relative;scroll-margin-top:120px}
 .profile-meta a {font-size:13px;color:var(--secondary);overflow-wrap:anywhere;text-align:center}
 .profile-meta button {flex-shrink:0;display:grid;place-items:center;width:24px;height:24px}
