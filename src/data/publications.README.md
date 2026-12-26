@@ -62,3 +62,13 @@ For each record, use its stable id in paper-notes.json with a short summary
 in en and zh and a topic of safe, learn, robots or grid. Add verified code
 repositories in links.code. The public page generates BibTeX on build.
 Filters can be shared with URLs such as /publications/?year=2026&type=conference.
+
+## Bilingual CV
+
+Run `npm run build` after updating publications. Both /cv.pdf and /zh/cv.pdf
+are generated from cvGroups by src/lib/cv-pdf.ts. The homepage and CV preview
+select the PDF for the current language. Keep titles and author names in their
+original language. For new publication statuses, add the Chinese translation
+to publicationNotes in publications.ts. If new Chinese characters are needed
+in CV text, regenerate the font subsets with scripts/subset-wenkai.py and
+LXGWWenKai-Regular.ttf. The embedded font license is in public/fonts/WenKai-OFL.txt.

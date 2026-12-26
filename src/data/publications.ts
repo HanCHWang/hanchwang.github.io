@@ -87,3 +87,5 @@ export const publications = [...publicationsById.values()].sort((a, b) => {
 export const sharedFirst = new Set([
   "orcid:214806113", "doi:10.1109/lcsys.2025.3580355", "manual:mpc-multiple-constraint-horizons",
 ]);
+
+export const publicationNotes: Record<string,string> = { "In preparation":"准备中", "Accepted":"已接收", "Under review":"在审", "DPhil thesis":"博士学位论文" };

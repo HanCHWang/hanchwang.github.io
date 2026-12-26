@@ -2,17 +2,16 @@
 import LinkArrow from "../components/LinkArrow.astro";
 import { locale } from "../i18n";
 import MainLayout from "../layouts/MainLayout.astro";
-import { cvGroups } from "../data/cv";
+import { cvGroups, zhLabels } from "../data/cv";
 import Paper from "../components/Paper.astro";
-const zhLabels: Record<string,string> = {B:"书籍章节",J:"期刊与人工智能会议论文",C:"会议论文",W:"工作论文",P:"预印本",D:"学位论文",O:"其他成果"};
-const { t } = locale(Astro.url);
+const { t, page } = locale(Astro.url);
 ---
 <MainLayout title={t("CV | Han Wang", "个人简历 | 王汉")} description={t("Curriculum vitae of Han Wang", "王汉的个人简历")}>
   <div class="section-line">
     <h1>{t("Curriculum Vitae", "个人简历")}</h1>
-    <a href="/cv.pdf" target="_blank" rel="noopener">{t("Open PDF", "查看简历（PDF）")}<LinkArrow /></a>
+    <a href={page("/cv.pdf")} target="_blank" rel="noopener">{t("Open PDF", "查看简历（PDF）")}<LinkArrow /></a>
   </div>
-  <iframe src="/cv.pdf" title={t("Han Wang’s CV","王汉的英文简历")} width="100%" height="760" style="border:1px solid var(--line);border-radius:12px"></iframe>
+  <iframe src={page("/cv.pdf")} title={t("Han Wang’s CV","王汉的中文简历")} width="100%" height="760" style="border:1px solid var(--line);border-radius:12px"></iframe>
   <section class="section">
     <h2>{t("Publications and manuscripts", "论文与手稿")}</h2>
     {cvGroups.map(group => (

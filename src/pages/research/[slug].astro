@@ -84,7 +84,7 @@ const researchWorkJsonLd = {
     <p class="eyebrow" id="other-research-heading">{t("Other Research Topics","其他研究方向")}</p>
     <div class="research-sibling-nav" aria-label={t("Other research topics","其他研究方向")}>
       {otherPillars.map((item) => (
-        <a href={page(`/research/${item.slug}/`)}>
+        <a data-topic={item.id} href={page(`/research/${item.slug}/`)}>
           <span>{t(item.title,item.titleZh)}</span>
           <small>{t(item.summary,item.summaryZh)}</small>
         </a>

@@ -10,6 +10,7 @@ const intro = t(
 );
 const ideas = [
   {
+    id: "generative",
     title: t("Safety of Generative Models", "生成模型的安全性"),
     description: t(
       "When a diffusion model or a flow matching model generates a robot trajectory, how can we enforce safety constraints during sampling while preserving the diversity of feasible motions?",
@@ -17,6 +18,7 @@ const ideas = [
     ),
   },
   {
+    id: "world-models",
     title: t("Safety in the Latent Space of World Models", "世界模型的潜在空间安全性"),
     description: t(
       "A robot can use a world model to predict the consequences of its actions in latent space. How can we define safe regions in that space and verify that they correspond to physical safety, even when predictions are imperfect?",
@@ -24,6 +26,7 @@ const ideas = [
     ),
   },
   {
+    id: "robotics",
     title: t("Safe Robot Control in Unknown Environments", "未知环境下的机器人安全控制"),
     description: t(
       "How can embodied robots, including mobile manipulators and robotic arms, move and interact safely in unfamiliar surroundings? We want to use real-time observations to update safety constraints as obstacles appear or contact conditions change.",
@@ -35,8 +38,8 @@ const ideas = [
 <MainLayout title={title+t(" | Han Wang"," | 王汉")} description={intro} canonicalPath="/join/">
   <h1>{title}</h1><p class="intro">{intro}</p>
   <section class="opportunities" aria-label={t("Research opportunities","研究选题")}>
-    {ideas.map((idea, i) => (
-      <article data-topic={["safe-control", "certified-learning", "practical-autonomy"][i]}>
+    {ideas.map(idea => (
+      <article data-opportunity={idea.id}>
         <h2>{idea.title}</h2>
         <p>{idea.description}</p>
       </article>

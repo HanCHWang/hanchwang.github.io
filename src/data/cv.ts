@@ -32,3 +32,5 @@ export const cvGroups = Object.entries({
   papers.sort((a, b) => rank(b) - rank(a));
   return { code, label, papers: papers.map((paper, i) => ({ paper, number: code + "-" + (papers.length - i) })) };
 }).filter(g => g.papers.length);
+
+export const zhLabels: Record<string,string> = {B:"书籍章节",J:"期刊与人工智能会议论文",C:"会议论文",W:"工作论文",P:"预印本",D:"学位论文",O:"其他成果"};

@@ -2,7 +2,7 @@
 import LinkArrow from "./LinkArrow.astro";
 import { locale } from "../i18n";
 import { bibtex, summaryFor } from "../data/citation";
-import { sharedFirst } from "../data/publications";
+import { sharedFirst, publicationNotes as notes } from "../data/publications";
 import type { Publication } from "../data/publications";
 import config from "../data/publications.config.json";
 const { t, path } = locale(Astro.url);
@@ -51,7 +51,6 @@ const summary = summaryFor(publication.id);
 const equal = sharedFirst.has(publication.id);
 const tools = path === "/publications/";
 const venue = formatVenue(publication);
-const notes: Record<string,string> = { "In preparation":"准备中", "Accepted":"已接收", "Under review":"在审", "DPhil thesis":"博士学位论文" };
 ---
 <article class="paper">
   <h3 lang="en">

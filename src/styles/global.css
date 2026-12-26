@@ -248,6 +248,7 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon {opacity:0;transform:ro
 .mountain img,.mountain::before {position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:center 45%}
 .mountain::before {content:"";z-index:-1;background:linear-gradient(var(--page),transparent 44%,#09172477 62%,#071625e8)}
 .mountain div {padding:0 18px 24px;text-shadow:0 1px 4px #0008}
+.mountain p:first-child {font-size:clamp(20px,calc(17px + .65vw),26px);line-height:1.35;text-wrap:balance;margin-bottom:6px}
 .mountain a {color:inherit}
 .contact {display:inline-block;border:1px solid #ffffff73;background:#1d374840;border-radius:35px;padding:8px 21px;margin:12px 0 20px;backdrop-filter:blur(8px)}
 .credit {font-size:13px}
@@ -329,12 +330,14 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon {opacity:0;transform:ro
 .study-back,.study-more {display:inline-block;font-size:15px}
 .study-back {margin-bottom:12px}
 .study-more {margin-top:14px;font-weight:500}
-[data-topic="safe-control"] {--topic:#225c92}
-[data-topic="certified-learning"] {--topic:#087467}
-[data-topic="practical-autonomy"] {--topic:#a04d2a}
-[data-theme="dark"] [data-topic="safe-control"] {--topic:#94c7fa}
-[data-theme="dark"] [data-topic="certified-learning"] {--topic:#75d9c2}
-[data-theme="dark"] [data-topic="practical-autonomy"] {--topic:#ffb38d}
+/* Banknote-inspired inks for research and recruitment headings. */
+:is([data-topic="safe-control"],[data-opportunity="generative"]) {--topic:#a63748}
+:is([data-topic="certified-learning"],[data-opportunity="world-models"]) {--topic:#705083}
+:is([data-topic="practical-autonomy"],[data-opportunity="robotics"]) {--topic:#346549}
+[data-theme="dark"] :is([data-topic="safe-control"],[data-opportunity="generative"]) {--topic:#ed9a9f}
+[data-theme="dark"] :is([data-topic="certified-learning"],[data-opportunity="world-models"]) {--topic:#c8addb}
+[data-theme="dark"] :is([data-topic="practical-autonomy"],[data-opportunity="robotics"]) {--topic:#98c7a5}
+.topic-copy :is(h2,h3),.research-sibling-nav a {color:var(--topic)}
 .study-intro h1 {font-size:clamp(40px,5vw,52px);color:var(--topic,var(--ink))}
 .study-more {color:var(--topic);font-weight:500}
 .study-intro + .study-feature {margin-top:28px}

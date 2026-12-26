@@ -6,7 +6,7 @@ const Heading = path === "/" ? "h3" : "h2";
 ---
   <section class="research-pillar-grid" aria-label={t("Research topics","研究方向")}>
     {researchPillars.items.map((pillar) => (
-      <article id={pillar.id} class="research-pillar-card">
+      <article id={pillar.id} class="research-pillar-card" data-topic={pillar.id}>
         <div class="research-pillar-media">
           {pillar.media?.type === "video" ? (
             <video

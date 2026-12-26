@@ -26,3 +26,14 @@ for name, chars in [("wenkai-names", names), ("wenkai-zh", characters - names)]:
     dest = root / "public" / "fonts" / f"{name}.woff2"
     font.save(dest)
     print(f"{dest.name}: {len(chars)} characters, {dest.stat().st_size} bytes")
+
+# PDFKit needs a TrueType font, including names, punctuation and Latin names.
+font = TTFont(sys.argv[1], recalcTimestamp=False)
+pdf_chars = characters | set(map(chr, range(32, 127))) | set("·–’öüéäÖÜÄ")
+missing = pdf_chars - set(map(chr, font.getBestCmap()))
+if missing:
+    raise ValueError(f"Missing CV glyphs: {sorted(missing)}")
+subsetter = subset.Subsetter()
+subsetter.populate(text="".join(sorted(pdf_chars)))
+subsetter.subset(font)
+font.save(root / "src/lib/wenkai-cv.ttf")
