@@ -281,8 +281,7 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon {opacity:0;transform:ro
   .glass-header::before {height:75px}
   /* On phones, confine both runs to the whitespace next to the photo. */
   body:has(.profile) #ski-slope {
-    position:absolute;top:134px;height:clamp(176px,49vw,208px);
-    mask-image:linear-gradient(transparent,black 12%,black 88%,transparent);
+    position:absolute;top:var(--route-top,126px);height:calc(clamp(176px,49vw,208px) + 20px);
   }
   .profile {display:flex;flex-direction:column;gap:0;margin-bottom:0}
   .profile aside {width:100%;max-width:255px}

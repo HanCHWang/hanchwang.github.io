@@ -16,6 +16,12 @@
     w = canvas.clientWidth;
     h = canvas.clientHeight;
     compact = portrait && w <= 700;
+    if (compact) {
+      // Layout offsets ignore the portrait's entrance animation.
+      let top = -10;
+      for (let el = portrait; el; el = el.offsetParent) top += el.offsetTop;
+      canvas.style.setProperty("--route-top", top + "px");
+    }
     margin = (w - (compact ? portrait.clientWidth : 800)) / 2;
     const dpr = Math.min(devicePixelRatio, 2);
     canvas.width = Math.round(w * dpr);
@@ -41,37 +47,70 @@
     ctx.fill();
   }
 
-  function skier(ink, accent) {
+  // Both sides arrive together. During the exchange, the two trails round
+  // the corners and travel in opposite directions outside the portrait.
+  const steps = 6, clipSeconds = 1.45;
+  function relay(ink, skiColor, rockColor, dark) {
+    const scale = compact ? Math.min(.56, margin/182) : Math.min(1.19, margin/230);
+    const inset = Math.min(h*.24, Math.max(compact ? 36 : 72, 84*scale));
+    const distance = h - 2*inset;
+    const count = Math.max(6, Math.round(distance/(pitch*scale)));
+    const duration = count + Math.floor((count-1)/steps)*clipSeconds;
+    const exchange = compact ? 1.15 : 1.75;
+    const clock = (time + duration*.55) % (duration+exchange);
+    const progress = Math.min(clock/duration,1);
+    const fade = Math.min(duration/3, compact ? 1.25 : 2);
+    const opacity = ease(Math.min(clock,duration-clock),0,fade);
+    if (opacity) {
+      skier(ink,skiColor,inset+distance*progress,opacity);
+      climb(ink,rockColor,dark,clock,count,scale,inset,distance,opacity);
+    }
+    if (opacity === 1) return;
+    const t = clock < fade ? clock+exchange : clock-duration;
+    const edge = compact ? 4 : 7;
+    for (const bottom of [true,false]) {
+      const start = bottom ? [skiX(h-inset),h-inset] : [w-margin/2,inset];
+      const end = bottom ? [w-margin/2,h-inset] : [skiX(inset),inset];
+      const y = bottom ? h-edge : edge;
+      const color = bottom ? skiColor : rockColor;
+      for (let i=0;i<24;i++) {
+        const u = ease(t-i*.018,-.35,exchange+.35);
+        const x = start[0]+(end[0]-start[0])*u;
+        const bend = Math.min(1,margin*.32/Math.max(1,Math.abs(end[0]-start[0])));
+        const height = y+(start[1]-y)*(1-ease(u,0,bend))+(end[1]-y)*ease(u,1-bend,1);
+        ctx.globalAlpha = (1-opacity)*(1-i/24)*.85;
+        dot(color,i ? 1.2 : 2.5,[x,height]);
+      }
+    }
+  }
+
+  const skiAmplitude = () => margin * (compact ? .16 : .23);
+  const skiFrequency = () => tau / (compact ? 170 : 380 + margin * .47);
+  const skiAngle = y => y * skiFrequency() - .4;
+  const skiX = y => margin/2 + skiAmplitude()*Math.sin(skiAngle(y));
+
+  function skier(ink, accent, y, opacity) {
     const scale = compact ? Math.min(.54, margin / 200) : Math.min(1.18, margin / 268);
-    const speed = compact ? 16 : 40;
-    const pad = compact ? 45 : 130;
-    const run = h + (compact ? 110 : 420);
-    const y = (time * speed + .7 * h + pad) % run - pad;
-    const center = margin / 2;
-    const amplitude = margin * (compact ? .16 : .23);
-    const frequency = tau / (compact ? 170 : 380 + margin * .47);
-    const phase = -.4;
-    const angle = t => t * frequency + phase;
-    const track = t => center + amplitude * Math.sin(angle(t));
-    const slope = t => amplitude * frequency * Math.cos(angle(t));
-    const x = track(y);
+    const frequency = skiFrequency();
+    const slope = t => skiAmplitude()*frequency*Math.cos(skiAngle(t));
+    const x = skiX(y);
     const direction = Math.atan(slope(y));
-    const lean = -Math.sin(angle(y));
+    const lean = -Math.sin(skiAngle(y));
     // Two fading ski edges follow the normal to the same path as the boots.
     ctx.fillStyle = ink;
     ctx.font = "11px monospace";
     for (let i = 0; i < 61; i++) {
       const t = y - i * (compact ? 1.6 : 4);
       const dx = 9 * scale * Math.hypot(1, slope(t));
-      ctx.globalAlpha = .42 * (1 - i / 61);
-      ctx.fillText("·", track(t) - dx, t);
-      ctx.fillText("·", track(t) + dx, t);
+      ctx.globalAlpha = opacity * .42 * (1 - i / 61);
+      ctx.fillText("·", skiX(t) - dx, t);
+      ctx.fillText("·", skiX(t) + dx, t);
     }
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(scale, scale);
     ctx.lineCap = ctx.lineJoin = "round";
-    ctx.globalAlpha = .77;
+    ctx.globalAlpha = opacity * .77;
     // The skis align with the tangent. Knees and hips move into each turn.
     const hip = [lean * 14, -27 + 4 * lean ** 2];
     const shoulder = [lean * 27 + direction * 5, hip[1] - 23];
@@ -100,11 +139,11 @@
     // A knit pattern rendered in type, with a contrasting visor.
     ctx.font = "bold 8px monospace";
     ctx.fillStyle = "#fff";
-    ctx.globalAlpha = .68;
+    ctx.globalAlpha = opacity * .68;
     for (let i = 0; i < 4; i++) {
       ctx.fillText(i % 2 ? "x+x" : "+x+", shoulder[0] - i*lean*3, shoulder[1] + i*5);
     }
-    ctx.globalAlpha = .85;
+    ctx.globalAlpha = opacity * .85;
     dot(ink, 10, head);
     line(accent, 6, [head[0]-6+direction*4,head[1]+2], [head[0]+6+direction*4,head[1]+2]);
     line("#fff", 1.6, [head[0]-5,head[1]-5], [head[0]-1,head[1]-7]);
@@ -112,7 +151,7 @@
     ctx.font = "11px monospace";
     for (let i=0; i<22; i++) {
       const age = (time*1.45 + i*.618) % 1;
-      ctx.globalAlpha = .6*(1-age);
+      ctx.globalAlpha = opacity * .6*(1-age);
       ctx.fillText(i%4 ? "·" : "°", -lean*(12+age*(24+i)) - direction*18*age, -age*(18+i*1.7));
     }
     ctx.restore();
@@ -157,26 +196,22 @@
     return [x+dy*bend/d, y-dx*bend/d];
   }
 
-  function climb(ink, accent, dark) {
-    const scale = compact ? Math.min(.56, margin/182) : Math.min(1.19, margin/230);
-    const stepSeconds = 1.04, steps = 6, clipSeconds = 1.8;
-    const duration = steps*stepSeconds + clipSeconds;
-    const clock = time + 2.03;
+  function climb(ink, accent, dark, clock, count, scale, inset, distance, opacity) {
+    // One second per move, with a pause every six moves to clip.
+    const duration = steps + clipSeconds;
     const cycle = Math.floor(clock/duration);
     const elapsed = clock % duration;
-    const phase = Math.min(steps, elapsed/stepSeconds);
+    const phase = Math.min(steps, elapsed);
     const n = cycle*steps + Math.floor(phase);
     const beat = phase % 1;
-    const clip = Math.max(0,(elapsed - steps*stepSeconds)/clipSeconds);
+    const clip = Math.max(0,(elapsed - steps)/clipSeconds);
     const rise = ease(beat,.23,.9);
     const stretch = ease(beat,.4,.84);
     const level = n+rise;
     const lead = sideAt(n);
     const hip = [centerAt(level)+lead*5*(1-2*ease(beat,.16,.7)), -level*pitch-28];
     const shoulders = [centerAt(level+4.5)+lead*(4*ease(beat,.28,.77)-2),hip[1]-22];
-    const pad = 64*scale;
-    const screenY = h+pad - (((compact ? .25 : .47)*h+pad-hip[1]*scale) % (h+2*pad));
-    const opacity = ease(Math.min(screenY,h-screenY),-pad,0);
+    const screenY = h-inset-distance*level/count;
     const tie = [hip[0]+8,hip[1]+1];
     const anchor = index => [37+centerAt(index),-index*pitch-47];
     const draw = anchor((cycle+1)*steps);
@@ -297,8 +332,7 @@
       ctx.fillText(i%6 ? "·" : "°", x, (flake.y*h+time*flake.speed)%h);
     }
     if (compact || margin >= 105) {
-      skier(ink,dark ? "#ffa49a" : "#d6443e");
-      climb(ink,dark ? "#ffc878" : "#db722e",dark);
+      relay(ink,dark ? "#ffa49a" : "#d6443e",dark ? "#ffc878" : "#db722e",dark);
     }
     ctx.globalAlpha = 1;
   }
