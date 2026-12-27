@@ -140,6 +140,7 @@ html[lang="zh-Hans"] :is(time,.blog-meta,.eyebrow,#result-count,.supervision-met
   box-shadow:inset 0 -1px 2px #28456612,0 3px 10px #1524370d;
 }
 .glass-nav,.categories {display:flex;padding:5px}
+.short-label,.more-links .mobile-join {display:none}
 .glass-nav > a,.more summary,.categories button {
   font-size:14px;font-weight:500;display:flex;gap:5px;align-items:center;justify-content:center;
   padding:0 17px;min-height:42px;color:var(--secondary);border-radius:40px;transition:background .2s;
@@ -283,13 +284,6 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon {opacity:0;transform:ro
     position:absolute;top:134px;height:clamp(176px,49vw,208px);
     mask-image:linear-gradient(transparent,black 12%,black 88%,transparent);
   }
-  .glass-header {top:10px;left:10px;right:10px;gap:5px}
-  .glass-nav {flex:1;justify-content:space-between;padding:4px}
-  .glass-nav > a,.more summary {font-size:13px;min-height:39px;padding:0 6px}
-  .more summary span {display:none}
-  .loop-logo svg {width:65px}
-  .language,.theme-toggle {width:36px;height:36px;font-size:13px}
-  .preferences {gap:4px}
   .profile {display:flex;flex-direction:column;gap:0;margin-bottom:0}
   .profile aside {width:100%;max-width:255px}
   .profile-names {order:-1;margin-bottom:15px}
@@ -307,8 +301,6 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon {opacity:0;transform:ro
   .supervision-overview {gap:12px}
 }
 @media (max-width:535px) {
-  .loop-logo svg {width:54px}
-  .glass-nav > a {padding:0 4px;font-size:clamp(11px,3.1vw,12px)}
   .research-pillar-card {grid-template-columns:1fr}
   .research-pillar-media :is(img,video) {max-height:205px}
   .research-sibling-nav {flex-direction:column}
@@ -316,25 +308,52 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon {opacity:0;transform:ro
   .section-line a,.text-link {font-size:13px}
   .section-line h2 {font-size:24px}
 }
-@media (min-width:481px) {
-  .more-links .mobile-experience {display:none}
+/* One floating bar on phones, with a shared surface and full-height tap targets. */
+@media (max-width:760px) {
+  .glass-header {
+    top:10px;left:12px;right:12px;max-width:580px;gap:4px;padding:5px 6px;
+    pointer-events:auto;
+  }
+  .glass-header::after {
+    content:"";position:absolute;inset:0;z-index:-1;border-radius:28px;
+    background:color-mix(in srgb,var(--page) 88%,transparent);
+    border:1px solid var(--line);box-shadow:var(--shadow);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  }
+  .glass-nav,.language,.theme-toggle {
+    border:0;background:transparent;box-shadow:none;
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+  .loop-logo {padding-inline:5px}
+  .loop-logo svg {width:clamp(44px,12vw,62px)}
+  .glass-nav {flex:1;padding:0}
+  .glass-nav > a,.more summary {
+    min-height:44px;min-width:44px;padding:0;font-size:14px;white-space:nowrap;
+  }
+  .glass-nav > a {flex:1 0 auto}
+  html[lang="zh-Hans"] .glass-nav > a {font-size:16px}
+  .full-label,.more summary span {display:none}
+  .short-label {display:inline}
+  .more svg {width:18px}
+  .more-links {right:-6px;top:calc(100% + 10px)}
+  .more-links a {display:flex;align-items:center;min-height:44px;font-size:15px}
+  .preferences {gap:0}
+  .preferences::before {content:"";width:1px;height:20px;background:var(--line)}
+  .language,.theme-toggle {width:44px;height:44px;font-size:14px}
 }
 @media (max-width:480px) {
   .glass-nav > a:nth-of-type(4) {display:none}
-  .glass-nav > a,.more summary {padding:0 4px}
-  .glass-header {left:6px;right:6px}
-  .language,.theme-toggle {height:34px;width:34px;font-size:12px}
-  .loop-logo svg {width:50px}
+  .more-links .mobile-join {display:flex}
+  .more .join-current {color:var(--ink);background:var(--highlight)}
 }
-@media (max-width:365px) {
-  .loop-logo svg {width:44px}
-  .glass-nav > a,.glass-nav .more summary {padding-inline:2px;font-size:10.5px}
-  .glass-header {gap:3px}
-  .more-links {width:165px}
-  .language,.theme-toggle {height:31px;width:31px}
+@media (max-width:400px) {
+  .glass-header {left:8px;right:8px;gap:2px}
+  .loop-logo {padding-inline:3px}
+}
+@media (max-width:374px) {
+  .loop-logo {display:none}
 }
 @media (max-width:380px) {
-  .glass-header {left:5px;right:5px}
   .updates li {grid-template-columns:1fr;gap:2px}
 }
 @media(prefers-reduced-motion:reduce) {
