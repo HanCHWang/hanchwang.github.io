@@ -1,6 +1,6 @@
 import researchPillars from "../data/research-pillars.json";
 
-const site = "https://hanchwang.github.io";
+const site = "https://hanch.wang";
 
 const staticPages = [
   { path: "/", priority: "1.0" },

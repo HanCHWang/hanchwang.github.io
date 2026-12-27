@@ -18,7 +18,7 @@ const articleJsonLd = {
   author: {
     "@type": "Person",
     name: "Han Wang",
-    url: "https://hanchwang.github.io/",
+    url: "https://hanch.wang/",
   },
   mainEntityOfPage: new URL(page("/blog/why-hanchwang/"), Astro.site).href,
 };
@@ -43,9 +43,8 @@ const articleJsonLd = {
     </header>
 
     <div class="blog-article-body">
-      <p>{zh ? <>你可能注意到了，我在网上很多地方都用 <strong>hanchwang</strong>，就连这个网站的网址也是 <a href="https://hanchwang.github.io/">hanchwang.github.io</a>。</> : <>
-        You may have noticed that I use <strong>hanchwang</strong> in many places online, including
-        the address of this website: <a href="https://hanchwang.github.io/">hanchwang.github.io</a>.
+      <p>{zh ? <>你可能注意到了，我在网上很多地方都用 <strong>hanchwang</strong>，在这个网站的网址里，我把姓氏放在了点号后面： <a href="https://hanch.wang/">hanch.wang</a>。</> : <>
+        You may have noticed that I use <strong>hanchwang</strong> in many places online. On this site, my surname comes after the dot in <a href="https://hanch.wang/">hanch.wang</a>.
       </>}</p>
 
       <p>{zh ? <>我现在住在苏黎世，也在这里工作，所以很多人一看到“CH”，就会想到瑞士的国家代码。其实，这两个字母取自“成”的拼音 <em>Cheng</em>。</> : <>

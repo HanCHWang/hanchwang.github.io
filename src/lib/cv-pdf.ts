@@ -58,7 +58,7 @@ export async function renderCV(language: "en" | "zh") {
 
   font(zh ? "WenKai" : regular, 25).text(name,left,y,{width,align:"center"});
   y += zh ? 36 : 30;
-  font(regular,10.5,blue).text("(+41) 7679-68607   |   " + contactLabel + "   |   hanchwang.github.io",left,y,{width,align:"center"});
+  font(regular,10.5,blue).text("(+41) 7679-68607   |   " + contactLabel + "   |   hanch.wang",left,y,{width,align:"center"});
   y += 14;
   font(regular,10).text("Physikstrasse 3, 8092 Zürich, Switzerland",left,y,{width,align:"center"});
   y += 13;

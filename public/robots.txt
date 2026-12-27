@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hanchwang.github.io/sitemap.xml
+Sitemap: https://hanch.wang/sitemap.xml

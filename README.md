@@ -1,6 +1,6 @@
 # Han Wang · Academic homepage
 
-Astro static site for [hanchwang.github.io](https://hanchwang.github.io/).
+Astro static site for [hanch.wang](https://hanch.wang/).
 
 ## Development
 

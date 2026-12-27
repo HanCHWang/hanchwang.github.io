@@ -33,11 +33,11 @@ const researchWorkJsonLd = {
   name: `${title} | Han Wang`,
   description,
   url: new URL(page(`/research/${pillar.slug}/`), Astro.site).href,
-  image: new URL(image, "https://hanchwang.github.io").toString(),
+  image: new URL(image, "https://hanch.wang").toString(),
   author: {
     "@type": "Person",
     name: "Han Wang",
-    url: "https://hanchwang.github.io/",
+    url: "https://hanch.wang/",
   },
   keywords: zh ? pillar.topicsZh : pillar.topics,
   hasPart: (pillar.sections || []).map((section) => ({

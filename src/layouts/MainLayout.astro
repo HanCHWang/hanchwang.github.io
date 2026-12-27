@@ -23,7 +23,7 @@ const {
   jsonLd,
 } = Astro.props;
 
-const site = Astro.site ?? new URL("https://hanchwang.github.io");
+const site = Astro.site ?? new URL("https://hanch.wang");
 const canonicalUrl = new URL(page(canonicalPath), site).toString();
 const imageUrl = new URL(image, site).toString();
 const structuredData = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
