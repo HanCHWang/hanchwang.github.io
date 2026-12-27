@@ -47,40 +47,114 @@
     ctx.fill();
   }
 
-  // Both sides arrive together. During the exchange, the two trails round
-  // the corners and travel in opposite directions outside the portrait.
+  // The two athletes stay in their own margins. A mirrored second leg
+  // brings each one back to their original sport and starting position.
   const steps = 6, clipSeconds = 1.45;
-  function relay(ink, skiColor, rockColor, dark) {
-    const scale = compact ? Math.min(.56, margin/182) : Math.min(1.19, margin/230);
-    const inset = Math.min(h*.24, Math.max(compact ? 36 : 72, 84*scale));
+  function seasons(ink, dark) {
+    const scale = compact ? Math.min(.54, margin/200) : Math.min(1.18, margin/268);
+    const inset = Math.min(h*.28, Math.max(compact ? 31 : 140, 64*scale));
     const distance = h - 2*inset;
     const count = Math.max(6, Math.round(distance/(pitch*scale)));
     const duration = count + Math.floor((count-1)/steps)*clipSeconds;
-    const exchange = compact ? 1.15 : 1.75;
-    const clock = (time + duration*.55) % (duration+exchange);
-    const progress = Math.min(clock/duration,1);
-    const fade = Math.min(duration/3, compact ? 1.25 : 2);
-    const opacity = ease(Math.min(clock,duration-clock),0,fade);
-    if (opacity) {
-      skier(ink,skiColor,inset+distance*progress,opacity);
-      climb(ink,rockColor,dark,clock,count,scale,inset,distance,opacity);
+    const leg = duration + 2.6;
+    const clock = time + duration*.58;
+    const elapsed = clock % leg;
+    const run = Math.min(duration,elapsed);
+    const change = (elapsed-duration)/2.6;
+    const summer = dark ? "#9acdb3" : "#387765";
+    const jacket = dark ? "#ffa49a" : "#d6443e";
+    const helmet = dark ? "#ffc878" : "#db722e";
+    ctx.save();
+    if (Math.floor(clock/leg)%2) {
+      ctx.translate(w,0);
+      ctx.scale(-1,1);
     }
-    if (opacity === 1) return;
-    const t = clock < fade ? clock+exchange : clock-duration;
-    const edge = compact ? 4 : 7;
-    for (const bottom of [true,false]) {
-      const start = bottom ? [skiX(h-inset),h-inset] : [w-margin/2,inset];
-      const end = bottom ? [w-margin/2,h-inset] : [skiX(inset),inset];
-      const y = bottom ? h-edge : edge;
-      const color = bottom ? skiColor : rockColor;
-      for (let i=0;i<24;i++) {
-        const u = ease(t-i*.018,-.35,exchange+.35);
-        const x = start[0]+(end[0]-start[0])*u;
-        const bend = Math.min(1,margin*.32/Math.max(1,Math.abs(end[0]-start[0])));
-        const height = y+(start[1]-y)*(1-ease(u,0,bend))+(end[1]-y)*ease(u,1-bend,1);
-        ctx.globalAlpha = (1-opacity)*(1-i/24)*.85;
-        dot(color,i ? 1.2 : 2.5,[x,height]);
+    for (const downhill of [true,false]) {
+      const x = downhill ? margin/2 : w-margin/2;
+      const y = downhill ? h-inset : inset;
+      const warmth = downhill ? change : 1-change;
+      const winter = 1-ease(warmth,.06,.36);
+      const summerGear = ease(warmth,.59,.88);
+      const stance = ease(warmth,.73,1);
+      weather(x,1-ease(warmth,.2,.8),dark);
+      // Both costumes share a hip anchor. The moving seam reveals just
+      // one silhouette, with the skis stowed before the harness appears.
+      const seam = y + (ease(warmth,.18,.82)*144-72)*scale;
+      if (warmth < .82) {
+        ctx.save();
+        if (warmth > .18) {
+          ctx.beginPath();
+          ctx.rect(0,seam,w,h);
+          ctx.clip();
+        }
+        if (!downhill) { ctx.translate(w,0); ctx.scale(-1,1); }
+        const u = downhill ? run/duration : 0;
+        const turn = ease(Math.min(u,1-u),0,.14);
+        skier(ink,jacket,inset+distance*u,turn,winter,scale);
+        ctx.restore();
       }
+      if (warmth > .18) {
+        ctx.save();
+        if (warmth < .82) {
+          ctx.beginPath();
+          ctx.rect(0,0,w,seam);
+          ctx.clip();
+        }
+        if (downhill) { ctx.translate(w,0); ctx.scale(-1,1); }
+        climb(summer,helmet,dark,downhill ? 0 : run,count,scale,inset,distance,summerGear,stance);
+        ctx.restore();
+      }
+      if (change > 0) flurry(x,y,seam,scale,warmth,dark);
+    }
+    ctx.restore();
+  }
+
+  function seasonMark(x,y,size,angle,leaf,dark) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(angle);
+    ctx.scale(size,size);
+    ctx.lineCap = "round";
+    if (leaf) {
+      ctx.fillStyle = dark ? "#afd49b" : "#699653";
+      ctx.beginPath();
+      ctx.moveTo(-1,0);
+      ctx.quadraticCurveTo(-.4,-1.08,1,0);
+      ctx.quadraticCurveTo(-.35,1.13,-1,0);
+      ctx.fill();
+      line(dark ? "#548668" : "#d1e5bd",.12,[-1,0],[.5,0]);
+    } else {
+      for (let i=0;i<3;i++) {
+        line(dark ? "#c7e8ff" : "#76aace",.25,[-1,0],[1,0]);
+        ctx.rotate(Math.PI/3);
+      }
+    }
+    ctx.restore();
+  }
+
+  function weather(x,winter,dark) {
+    const total = compact ? 4 : 11;
+    for (let i=0;i<total;i++) {
+      const flake = snow[i];
+      const angle = i*2.4+time*.8;
+      const px = x+margin*((flake.x-.5)*.72+.06*Math.sin(angle));
+      const v = (flake.y+time*flake.speed/h)%1;
+      const leaf = i/total+.04 > winter;
+      ctx.globalAlpha = .46*Math.sin(Math.PI*v)*Math.abs(2*winter-1);
+      seasonMark(px,v*h,(compact ? 3 : 4.7)*(leaf ? 1.23 : 1),angle,leaf,dark);
+    }
+  }
+
+  function flurry(x,y,seam,scale,warmth,dark) {
+    const visibility = Math.sin(Math.PI*warmth);
+    const radius = Math.min(margin*.39,64*scale);
+    for (let i=0;i<15;i++) {
+      const angle = i*2.4+warmth*tau;
+      const leaf = warmth > .28+.44*(i%5)/4;
+      const px = x+Math.cos(angle)*radius*(.5+.5*visibility);
+      const py = y+(seam-y)*.72+Math.sin(angle)*radius*.38;
+      ctx.globalAlpha = visibility*(.54+.39*Math.sin(angle)**2);
+      seasonMark(px,py,scale*(4+i%4),angle+warmth*3,leaf,dark);
     }
   }
 
@@ -89,20 +163,20 @@
   const skiAngle = y => y * skiFrequency() - .4;
   const skiX = y => margin/2 + skiAmplitude()*Math.sin(skiAngle(y));
 
-  function skier(ink, accent, y, opacity) {
-    const scale = compact ? Math.min(.54, margin / 200) : Math.min(1.18, margin / 268);
+  function skier(ink, accent, hipY, turn, gear, scale) {
+    const y = hipY+27*scale;
     const frequency = skiFrequency();
     const slope = t => skiAmplitude()*frequency*Math.cos(skiAngle(t));
-    const x = skiX(y);
-    const direction = Math.atan(slope(y));
-    const lean = -Math.sin(skiAngle(y));
+    const x = margin/2 + (skiX(y)-margin/2)*turn - (1-turn)*5*scale;
+    const direction = Math.atan(slope(y))*turn;
+    const lean = -Math.sin(skiAngle(y))*turn;
     // Two fading ski edges follow the normal to the same path as the boots.
     ctx.fillStyle = ink;
     ctx.font = "11px monospace";
     for (let i = 0; i < 61; i++) {
       const t = y - i * (compact ? 1.6 : 4);
       const dx = 9 * scale * Math.hypot(1, slope(t));
-      ctx.globalAlpha = opacity * .42 * (1 - i / 61);
+      ctx.globalAlpha = turn * .42 * (1 - i / 61);
       ctx.fillText("·", skiX(t) - dx, t);
       ctx.fillText("·", skiX(t) + dx, t);
     }
@@ -110,7 +184,7 @@
     ctx.translate(x, y);
     ctx.scale(scale, scale);
     ctx.lineCap = ctx.lineJoin = "round";
-    ctx.globalAlpha = opacity * .77;
+    ctx.globalAlpha = .87;
     // The skis align with the tangent. Knees and hips move into each turn.
     const hip = [lean * 14, -27 + 4 * lean ** 2];
     const shoulder = [lean * 27 + direction * 5, hip[1] - 23];
@@ -118,6 +192,8 @@
     for (const side of [-1,1]) {
       ctx.save();
       ctx.rotate(-direction);
+      ctx.globalAlpha *= gear;
+      ctx.scale(1,Math.max(.01,gear));
       const offset = 9 * side;
       line(ink, 4, [offset,-24],[offset,27],[offset + side,30]);
       line(accent, 3, [offset,22],[offset,28]);
@@ -128,9 +204,12 @@
       line(accent, 6, [boot[0],boot[1]-3], boot);
       const elbow = [shoulder[0]+side*19, shoulder[1]+9+side*lean*6];
       const hand = [elbow[0]+side*10, elbow[1]+7+side*lean*4];
-      const pole = [hand[0]+side*15-direction*26,hand[1]-27];
+      const pole = [hand[0]+gear*(side*15-direction*26),hand[1]-gear*27];
+      ctx.save();
+      ctx.globalAlpha *= gear;
       line(ink, 1.8, hand, pole);
       dot(ink, 2.3, pole);
+      ctx.restore();
       line(ink, 8, [shoulder[0]+9*side,shoulder[1]], elbow, hand);
       dot(accent, 4.5, hand);
     }
@@ -139,11 +218,11 @@
     // A knit pattern rendered in type, with a contrasting visor.
     ctx.font = "bold 8px monospace";
     ctx.fillStyle = "#fff";
-    ctx.globalAlpha = opacity * .68;
+    ctx.globalAlpha = .78;
     for (let i = 0; i < 4; i++) {
       ctx.fillText(i % 2 ? "x+x" : "+x+", shoulder[0] - i*lean*3, shoulder[1] + i*5);
     }
-    ctx.globalAlpha = opacity * .85;
+    ctx.globalAlpha = .96;
     dot(ink, 10, head);
     line(accent, 6, [head[0]-6+direction*4,head[1]+2], [head[0]+6+direction*4,head[1]+2]);
     line("#fff", 1.6, [head[0]-5,head[1]-5], [head[0]-1,head[1]-7]);
@@ -151,7 +230,7 @@
     ctx.font = "11px monospace";
     for (let i=0; i<22; i++) {
       const age = (time*1.45 + i*.618) % 1;
-      ctx.globalAlpha = opacity * .6*(1-age);
+      ctx.globalAlpha = turn * .6*(1-age);
       ctx.fillText(i%4 ? "·" : "°", -lean*(12+age*(24+i)) - direction*18*age, -age*(18+i*1.7));
     }
     ctx.restore();
@@ -196,7 +275,7 @@
     return [x+dy*bend/d, y-dx*bend/d];
   }
 
-  function climb(ink, accent, dark, clock, count, scale, inset, distance, opacity) {
+  function climb(ink, accent, dark, clock, count, scale, inset, distance, opacity, stance) {
     // One second per move, with a pause every six moves to clip.
     const duration = steps + clipSeconds;
     const cycle = Math.floor(clock/duration);
@@ -209,8 +288,11 @@
     const stretch = ease(beat,.4,.84);
     const level = n+rise;
     const lead = sideAt(n);
+    // Match the upright skier through the wardrobe wipe. Only reach for
+    // the holds once the harness is on, then lock each foot to its hold.
     const hip = [centerAt(level)+lead*5*(1-2*ease(beat,.16,.7)), -level*pitch-28];
-    const shoulders = [centerAt(level+4.5)+lead*(4*ease(beat,.28,.77)-2),hip[1]-22];
+    const shoulders = mix([hip[0],hip[1]-23],
+      [centerAt(level+4.5)+lead*(4*ease(beat,.28,.77)-2),hip[1]-22],stance);
     const screenY = h-inset-distance*level/count;
     const tie = [hip[0]+8,hip[1]+1];
     const anchor = index => [37+centerAt(index),-index*pitch-47];
@@ -220,12 +302,12 @@
     clipHand[0] += 4*Math.sin(lift*Math.PI);
 
     ctx.save();
-    ctx.translate(w-margin/2,screenY-hip[1]*scale);
+    ctx.translate(w-margin/2+(5-hip[0])*(1-stance)*scale,screenY-hip[1]*scale);
     ctx.scale(scale,scale);
     ctx.lineCap = ctx.lineJoin = "round";
     const chalk = dark ? "#fff0d7" : "#f2b48b";
     const shade = dark ? "#5790b6" : "#244765";
-    const light = dark ? "#d2ecfa" : "#7baec1";
+    const light = dark ? "#d6ead0" : "#8eb6a1";
 
     for (let i=n-6;i<=n+10;i++) {
       ctx.globalAlpha = opacity*.73*(1-ease(Math.abs(hold(i)[1]-hip[1]),49,124));
@@ -269,16 +351,17 @@
       ctx.stroke();
     }
 
-    ctx.globalAlpha = opacity*.98;
+    ctx.globalAlpha = .98;
     for (const side of [-1,1]) {
       const lifting = side !== lead;
       const u = lifting ? ease(beat,.02,.35) : 0;
-      const toe = lifting ? mix(hold(n-1),hold(n+1),u) : hold(n);
+      let toe = lifting ? mix(hold(n-1),hold(n+1),u) : hold(n);
       toe[0] += side*6*Math.sin(Math.PI*u);
       toe[1] -= 3+4*Math.sin(Math.PI*u);
-      const ankle = [toe[0]-side*3,toe[1]-2];
+      toe = mix([hip[0]+12*side,hip[1]+27],toe,stance);
+      const ankle = [toe[0]-side*3,toe[1]-2*stance];
       const thigh = [hip[0]+side*5,hip[1]];
-      const knee = joint(thigh,ankle,side,22.5);
+      const knee = mix([hip[0]+9*side,hip[1]+15],joint(thigh,ankle,side,22.5),stance);
       line(shade,8.4,thigh,knee,ankle);
       line(accent,2.3,...[.24,.31].map(t=>mix(thigh,knee,t)));
       line(shade,6,[toe[0]-side*7,toe[1]-1],toe);
@@ -291,10 +374,12 @@
       hand[0] += side*5*Math.sin(u*Math.PI);
       hand[1] += 1;
       if (side===1 && clip) hand = mix(hand,clipHand,reach*(1-back));
+      hand = mix([hip[0]+29*side,hip[1]-7],hand,stance);
       const shoulder = [shoulders[0]+side*8,shoulders[1]-side*lead*(4*stretch-2)];
       // Keep the elbow out as the hand comes down past the shoulder.
       const outside = [shoulder[0]+side*14,shoulder[1]+12];
-      const elbow = mix(joint(shoulder,hand,-side,18.5),outside,ease(hand[1]-shoulder[1],-12,0));
+      const bent = mix(joint(shoulder,hand,-side,18.5),outside,ease(hand[1]-shoulder[1],-12,0));
+      const elbow = mix([hip[0]+19*side,hip[1]-14],bent,stance);
       line(ink,7.8,shoulder,elbow);
       line(chalk,5.8,elbow,hand);
       line(ink,7.3,elbow,mix(elbow,hand,.25));
@@ -332,7 +417,7 @@
       ctx.fillText(i%6 ? "·" : "°", x, (flake.y*h+time*flake.speed)%h);
     }
     if (compact || margin >= 105) {
-      relay(ink,dark ? "#ffa49a" : "#d6443e",dark ? "#ffc878" : "#db722e",dark);
+      seasons(ink,dark);
     }
     ctx.globalAlpha = 1;
   }
