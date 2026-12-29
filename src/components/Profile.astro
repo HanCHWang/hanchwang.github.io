@@ -7,7 +7,7 @@ const { zh, t, page } = locale(Astro.url);
 <section id="about" class="profile" aria-labelledby="profile-name">
   <aside>
     <div class="portrait-frame">
-      <img src="/profile.jpg" width="900" height="900" alt={t("Han Wang on the ski slopes", "王汉在滑雪场")} fetchpriority="high" />
+      <img src="/profile.jpg?v=coast" width="900" height="900" alt={t("Han Wang by the sea", "王汉在海边")} fetchpriority="high" />
     </div>
     <nav class="portrait-dock" aria-label={t("Contact and profiles", "联系方式与学术主页")}>
       <a href="#email" data-email aria-label={t("Email Han Wang", "给王汉发邮件")}>

@@ -24,7 +24,7 @@ const personJsonLd = {
   name: "Han Wang",
   alternateName: "王汉",
   url: "https://hanch.wang/",
-  image: "https://hanch.wang/profile.jpg",
+  image: "https://hanch.wang/profile.jpg?v=coast",
   jobTitle: "Postdoctoral Researcher",
   affiliation: {
     "@type": "CollegeOrUniversity",
@@ -58,7 +58,7 @@ const personJsonLd = {
 };
 ---
 
-<MainLayout title={t("Han Wang | Safety-Critical Control and Certified Learning", "王汉 | 安全关键控制与可验证学习")} description={t(description,"王汉，研究机器人安全控制与机器学习，2027 年春季加入上海交通大学。")} canonicalPath="/" image="/profile.jpg" jsonLd={personJsonLd}>
+<MainLayout title={t("Han Wang | Safety-Critical Control and Certified Learning", "王汉 | 安全关键控制与可验证学习")} description={t(description,"王汉，研究机器人安全控制与机器学习，2027 年春季加入上海交通大学。")} canonicalPath="/" image="/profile.jpg?v=coast" jsonLd={personJsonLd}>
   <Profile />
   <News />
   <section class="section" id="publications">
