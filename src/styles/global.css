@@ -41,11 +41,11 @@
   --accent-soft:#81959a;
   --muted:#686865;
   --highlight:#eef1f1;
-  --page: #fff;
-  --ink: #181818;
-  --secondary: #565656;
+  --page: #f8f7f4;
+  --ink: #22211f;
+  --secondary: #53524e;
   --glass: rgba(255,255,255,.24);
-  --surface: #ffffff;
+  --surface: #fffefa;
   --line: rgba(30,30,30,.10);
   --shadow: 0 3px 10px rgba(30,55,85,.06);
   --ease: cubic-bezier(.2,.8,.2,1);
@@ -367,7 +367,7 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon {opacity:0;transform:ro
   *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 @media print,(forced-colors:active) {#ski-slope {display:none}}
-@media print {.mountain,.glass-header,.filters,.reading-progress {display:none}body {padding:0}.paper {break-inside:avoid}}
+@media print {.mountain,.glass-header,.filters,.reading-progress {display:none}body {padding:0;background:white}.paper {break-inside:avoid}}
 
 /* Illustrated research overview and project pages */
 .study-nav {display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0;font-size:15px}
