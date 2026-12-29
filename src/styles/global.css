@@ -145,6 +145,7 @@ html[lang="zh-Hans"] :is(time,.blog-meta,.eyebrow,#result-count,.supervision-met
   font-size:14px;font-weight:500;display:flex;gap:5px;align-items:center;justify-content:center;
   padding:0 17px;min-height:42px;color:var(--secondary);border-radius:40px;transition:background .2s;
 }
+html[lang="zh-Hans"] .glass-nav :is(a,summary) {font-weight:700}
 .glass-nav a:hover,.more summary:hover,.categories button:hover {text-decoration:none;background:var(--highlight)}
 .glass-nav [aria-current],.more .current,.categories button[aria-pressed=true] {
   color:var(--ink);background:linear-gradient(145deg,#d7e6f380,#a2bdd533);
