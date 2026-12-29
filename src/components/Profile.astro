@@ -6,9 +6,13 @@ const { zh, t, page } = locale(Astro.url);
 ---
 <section id="about" class="profile" aria-labelledby="profile-name">
   <aside>
-    <div class="portrait-frame">
+    <figure class="portrait-frame">
       <img src="/profile.jpg?v=coast" width="900" height="900" alt={t("Han Wang by the sea", "王汉在海边")} fetchpriority="high" />
-    </div>
+      <figcaption lang="en">
+        <span>Tenerife 2026</span>
+        <span>Credit: Cheryl Hou <svg viewBox="0 0 24 24" role="img" aria-label="Love"><path d="M12 21S2 14.8 2 8.3C2 2.5 9 1 12 6c3-5 10-3.5 10 2.3C22 14.8 12 21 12 21Z"/></svg></span>
+      </figcaption>
+    </figure>
     <nav class="portrait-dock" aria-label={t("Contact and profiles", "联系方式与学术主页")}>
       <a href="#email" data-email aria-label={t("Email Han Wang", "给王汉发邮件")}>
         <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>

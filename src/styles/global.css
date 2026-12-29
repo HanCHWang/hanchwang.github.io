@@ -162,7 +162,15 @@ html:not([data-theme=dark]) .sun,[data-theme=dark] .moon {opacity:0;transform:ro
 @keyframes hero-arrive {from {opacity:0;transform:translateY(10px)} to {opacity:1;transform:none}}
 .profile {display:grid;grid-template-columns:31% minmax(0,1fr);gap:7%;align-items:center;scroll-margin-top:32px;margin-bottom:42px}
 .profile aside {min-width:0;animation:hero-arrive .7s var(--ease) both}
-.portrait-frame {position:relative;isolation:isolate}
+.portrait-frame {position:relative;isolation:isolate;margin:0}
+.portrait-frame figcaption {
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 7px;
+  margin-top:8px;font-size:12px;line-height:1.5;color:var(--muted);
+}
+.portrait-frame figcaption span {white-space:nowrap}
+.portrait-frame figcaption span + span {border-inline-start:1px solid var(--accent-soft);padding-inline-start:7px;line-height:1.1}
+.portrait-frame figcaption svg {width:12px;height:12px;vertical-align:-1.5px;fill:#bf4354;stroke:none}
+[data-theme="dark"] .portrait-frame figcaption svg {fill:#ff95a1}
 .portrait-frame>img {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:21px}
 .portrait-dock {
   display:flex;justify-content:space-between;width:min(100%,160px);margin:12px auto 0;
