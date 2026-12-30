@@ -55,21 +55,22 @@
 }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --page: #101010;
-  --ink: #f3f3f2;
-  --secondary: #bbb;
-  --glass: rgba(28,30,33,.35);
-  --surface: #222;
-  --line: rgba(255,255,255,.15);
-  --shadow: 0 8px 32px rgba(0,0,0,.2);
-  --link:#95cbff;
-  --link-hover:#d0e8ff;
-  --accent: #b5d1e1;
-  --accent-hover: #c1ddf4;
-  --accent-soft: #6e97bb;
-  --accent-rgb: 189,204,211;
-  --muted: #bbb;
-  --highlight: #252626;
+  --page: #151513;
+  --ink: #f0ede5;
+  --secondary: #ccc9c1;
+  --glass: rgba(36,36,33,.4);
+  --surface: #21211e;
+  --line: rgba(235,229,214,.13);
+  --shadow: 0 4px 16px rgba(0,0,0,.22);
+  --link: #abc6db;
+  --link-hover: #dae8f2;
+  --accent: #b7c8d2;
+  --accent-hover: #d7e3e9;
+  --accent-soft: #778996;
+  --accent-rgb: 183,200,210;
+  --muted: #aaa79f;
+  --highlight: #2a2a26;
+  --selected: #353530;
 }
 
 * {box-sizing:border-box}
@@ -148,7 +149,7 @@ html[lang="zh-Hans"] :is(time,.blog-meta,.eyebrow,#result-count,.supervision-met
 html[lang="zh-Hans"] .glass-nav :is(a,summary) {font-weight:700}
 .glass-nav a:hover,.more summary:hover,.categories button:hover {text-decoration:none;background:var(--highlight)}
 .glass-nav [aria-current],.more .current,.categories button[aria-pressed=true] {
-  color:var(--ink);background:linear-gradient(145deg,#d7e6f380,#a2bdd533);
+  color:var(--ink);background:var(--selected,linear-gradient(145deg,#d7e6f380,#a2bdd533));
   box-shadow:inset 0 1px 2px var(--surface),0 1px 4px #14243515;
 }
 .more {position:relative}
